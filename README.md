@@ -21,9 +21,9 @@ The v1.0 release will include a matching source archive for rebuilding the firmw
 
 ## Play in the Browser
 
-Choose **Sound** to play freely, or **Tour** to start with a drum rhythm, add voice and material loops, then move the listener into the chamber. The tour uses the instrument’s own controls and restores your session when you leave it. The browser runs on its own using WebAssembly and Web Audio. It has dedicated Mute Loop, Clear Layer and Sí Phrases buttons.
+Choose **Sound** to play freely, or **Tour** to start with a drum rhythm, add voice and material loops, then move the listener into the chamber. Finish Tour to keep your loops playing, or choose Explore Controls for an optional walkthrough. Open Manual from the header for the browser controls and sound pad map. The browser runs on its own using WebAssembly and Web Audio. It has dedicated Mute Loop, Clear Layer and Sí Phrases buttons.
 
-The [online manual](https://squarewave-studio.github.io/glor-na-si/manual.html) includes a clickable board diagram. The browser instrument, tour and manuals are served from `web/` by the GitHub Pages workflow. To preview locally from the repository root, run `python3 -m http.server 8000 --directory web` and open [localhost:8000](http://localhost:8000/).
+The [online hardware manual](https://squarewave-studio.github.io/glor-na-si/manual.html#hardware) includes a clickable board diagram. The browser instrument, tour and manuals are served from `web/` by the GitHub Pages workflow. To preview locally from the repository root, run `python3 -m http.server 8000 --directory web` and open [localhost:8000](http://localhost:8000/).
 
 ## About
 

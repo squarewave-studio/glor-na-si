@@ -2,7 +2,7 @@
 
 Voice of the Mound by Joe Holland. For Synthux Simple Touch with Glór na Sí v1.0 firmware (Build 33).
 
-[Quick Manual and board photo (PDF)](../web/Glor-na-Si-Quick-Manual.pdf) · [Interactive board diagram](https://squarewave-studio.github.io/glor-na-si/manual.html) · [Browser instrument](https://squarewave-studio.github.io/glor-na-si/)
+[Quick Manual and board photo (PDF)](../web/Glor-na-Si-Quick-Manual.pdf) · [Interactive board diagram](https://squarewave-studio.github.io/glor-na-si/manual.html#hardware) · [Browser instrument](https://squarewave-studio.github.io/glor-na-si/)
 
 ## Install the Firmware
 
@@ -71,4 +71,4 @@ In Voice, hold **P10 + P11** for about two seconds, then tap a sound pad to play
 
 ## Play in the Browser
 
-Choose **Sound** to play or **Tour** to build a scene through Drum, Voice and Material. Follow the highlighted controls to place and record each layer, then move **Listen** through the passage. The tour opens a separate audio session and restores your playing session when it ends. It uses dedicated buttons for muting, clearing and Sí Phrases. The P10 latch gesture above is specific to the hardware.
+Choose **Sound** to play or **Tour** to build a scene through Drum, Voice and Material. Follow the highlighted controls to place and record each layer, then move **Listen** through the passage. Finish Tour to keep your new mix playing. Stop Tour restores your earlier session. The browser’s Manual button opens the sound pad map and a guide to all the controls. It uses dedicated buttons for muting, clearing and Sí Phrases. The P10 latch gesture above is specific to the hardware.

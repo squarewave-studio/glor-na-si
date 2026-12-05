@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hardware Manual · Glór na Sí</title>
-<script>if (localStorage.getItem('glor-theme') === 'light') document.documentElement.dataset.theme = 'light';</script>
+<title>Manual · Glór na Sí</title>
+<script>
+if (localStorage.getItem('glor-theme') === 'light') document.documentElement.dataset.theme = 'light';
+if (new URLSearchParams(location.search).has('embed')) document.documentElement.dataset.embed = '';
+</script>
 <style>
 :root{color-scheme:dark;--bg:#151816;--card:#202420;--board:#101612;--ink:#f0ebdf;--soft:#bdb9ae;--accent:#ed9c87;--edge:#7a8379;--rule:#444d44}
 :root[data-theme=light]{color-scheme:light;--bg:#e4dfd4;--card:#f4f0e6;--board:#e7e3d9;--ink:#242521;--soft:#57554e;--accent:#8c332b;--edge:#746f62;--rule:#b9ae9c}
@@ -20,11 +23,18 @@ main{padding:28px 0 56px}
 h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}
 h1{font-size:clamp(2.4rem,7vw,4rem);margin:2px 0 10px}
 h2{font-size:1.7rem;margin:0 0 14px}
-h3{font-size:1rem;margin:0}
+h3{font-size:1rem;margin:16px 0 8px}
 p{margin:0 0 12px}
 .eyebrow,figcaption,.note,.credit{color:var(--soft)}
 .eyebrow{margin:0;font-size:.875rem}
 .intro{max-width:66ch}
+.browser-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.browser-grid section{margin-bottom:0}
+.layer-reference th:first-child{width:4.7em}
+.layer-reference .note{margin-top:8px}
+#pads,#hardware{border-top:1px solid var(--rule);padding-top:18px}
+:root[data-embed] header,:root[data-embed] h1,:root[data-embed] .eyebrow{display:none}
+:root[data-embed] main{width:calc(100% - 24px);padding-top:4px}
 .jump{display:flex;flex-wrap:wrap;column-gap:18px;margin:6px 0 18px}
 .manual-grid{display:grid;grid-template-columns:minmax(300px, .82fr) minmax(0,1.38fr);gap:clamp(16px,3.5vw,46px);align-items:start}
 figure{margin:0}
@@ -51,12 +61,19 @@ dd{margin:3px 0 0}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem}
 th,td{text-align:left;vertical-align:top;padding:8px 5px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
 thead th:first-child{width:13%}
+#pads thead th:first-child{width:3.25em}
+#pads th{white-space:nowrap}
 tbody th{color:var(--accent)}
 :target{scroll-margin-top:12px}
 dl > div:target,tr:target{background:var(--card)}
 .credit{font-size:.875rem;border-top:1px solid var(--rule);padding-top:15px}
-@media(max-width:680px){.manual-grid{grid-template-columns:1fr}.board{max-width:340px}main{padding-top:18px}}
-@media(max-width:360px){header,main{width:calc(100% - 24px)}header{column-gap:10px}}
+@media(max-width:680px){.manual-grid,.browser-grid{grid-template-columns:1fr}.board{max-width:340px}main{padding-top:18px}}
+@media(max-width:360px){
+  header,main{width:calc(100% - 24px)}
+  header{column-gap:10px}
+  .layer-reference table,#pads table{font-size:.8125rem}
+  .layer-reference th,.layer-reference td,#pads th,#pads td{padding-inline:3px}
+}
 </style>
 </head>
 <body>
@@ -67,9 +84,72 @@ dl > div:target,tr:target{background:var(--card)}
 </header>
 <main>
 <p class="eyebrow"><span lang="ga">Glór na Sí</span> · Voice of the Mound</p>
-<h1>Hardware Manual</h1>
-<p class="intro">For the upcoming Glór na Sí v1.0 firmware on Synthux Simple Touch. Select an ID on the board diagram to find its control.</p>
-<nav class="jump" aria-label="Manual sections"><a href="#first-sounds">First Sounds</a><a href="#controls">Knobs, Faders and Switches</a><a href="#pads">Sound Pads</a><a href="#sequence">Sequencer</a></nav>
+<h1>Manual</h1>
+<nav class="jump" aria-label="Manual sections">
+  <a href="#browser">Browser Controls</a>
+  <a href="#pads">Sound Pads</a>
+  <a href="#hardware">Simple Touch</a>
+</nav>
+<section id="browser">
+  <h2>Play in the Browser</h2>
+  <p class="intro">Choose <strong>Sound</strong>, select a layer and try a pad. Use <strong>Tour</strong> to record Drum, Voice and Material loops with the instrument’s controls. <strong>Finish Tour</strong> keeps the mix playing so you can keep working on it.</p>
+  <div class="browser-grid">
+    <section aria-labelledby="position-title">
+      <h3 id="position-title">Position and Sound</h3>
+      <dl>
+        <div><dt>Play From · Diamond</dt><dd>Places your next sound. Sounds already playing and notes in a loop stay where you placed them.</dd></div>
+        <div><dt>Listen · Ring</dt><dd>Moves where you hear from. Try placing a sound in the chamber and listening from the entrance.</dd></div>
+        <div><dt>Layer and Level</dt><dd>Layer selects the pad sounds and knob settings. Level sets that layer’s volume. Other layers keep playing.</dd></div>
+        <div><dt>Motion and Motion Rate</dt><dd>Motion is neutral at noon. Turn left for lower or darker movement, or right for higher or brighter movement. Motion Rate sets how quickly it cycles across all three layers.</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="browser-loop-title">
+      <h3 id="browser-loop-title">Record and Edit Loops</h3>
+      <dl>
+        <div><dt>P10 Sequence</dt><dd>Tap to arm, play your first pad to start recording and tap again to close the loop. Tap while it plays to add notes and tap again to finish.</dd></div>
+        <div><dt>Loop Speed</dt><dd>Changes the selected layer’s playback speed while keeping its pitch. Noon is normal speed. The other layers keep their own speeds and loop lengths.</dd></div>
+        <div><dt>Mute Loop and Erase Pads</dt><dd>Mute Loop silences the selected layer’s loop until you unmute it. With P11 Erase Pads selected, tap a sound pad to remove its notes. Choose Clear Layer to erase the whole loop.</dd></div>
+        <div><dt>Sí Phrases</dt><dd>In Voice, use Sí Phrases to switch the pads from vowels to phrases. Use the same button to return to the vowels.</dd></div>
+      </dl>
+    </section>
+  </div>
+  <div class="layer-reference">
+    <h3>Knobs by Layer</h3>
+    <p>Drag a knob up or down to adjust it. You can also focus a knob or fader and use the arrow keys.</p>
+    <table aria-label="Knob functions by layer">
+      <thead><tr><th scope="col">Layer</th><th scope="col">Time</th><th scope="col">Character</th><th scope="col">Bottom Left</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Drum</th><td><strong>Decay</strong><br>Ring length</td><td><strong>Hardness</strong><br>Attack of the strike</td><td><strong>Tuning</strong><br>Drum pitch</td></tr>
+        <tr><th scope="row">Voice</th><td><strong>Swell</strong><br>Attack and release</td><td><strong>Drift</strong><br>Pitch drift</td><td><strong>Pitch</strong><br>Voice pitch</td></tr>
+        <tr><th scope="row">Material</th><td><strong>Decay</strong><br>Sound length</td><td><strong>Force</strong><br>Strength of the hit</td><td><strong>Size</strong><br>Sound size</td></tr>
+      </tbody>
+    </table>
+    <p class="note">On Drum, Motion sweeps Tuning and Hardness. It shifts pitch and level on Voice and changes Size and Force on Material.</p>
+  </div>
+</section>
+<section id="pads">
+  <h2>Sound Pads</h2>
+  <table aria-label="Sound by pad and layer">
+    <thead><tr><th scope="col">Pad</th><th scope="col">Drum</th><th scope="col">Voice</th><th scope="col">Material</th></tr></thead>
+    <tbody>
+      <tr id="p00"><th scope="row">P00</th><td>Hoop Click</td><td>Fourth Up</td><td>Twig</td></tr>
+      <tr id="p01"><th scope="row">P01</th><td>Rimshot</td><td>Fifth Up</td><td>Wood</td></tr>
+      <tr id="p02"><th scope="row">P02</th><td>Hoop Knock</td><td>Octave Up</td><td>Bones</td></tr>
+      <tr id="p03"><th scope="row">P03</th><td>Edge Skin</td><td>Hmm</td><td>Seed Shake</td></tr>
+      <tr id="p04"><th scope="row">P04</th><td>Mid Skin</td><td>Ooh</td><td>Stone Taps</td></tr>
+      <tr id="p05"><th scope="row">P05</th><td>Centre</td><td>Aah</td><td>Clap</td></tr>
+      <tr id="p06"><th scope="row">P06</th><td>Inner Skin</td><td>Hoo</td><td>Scrape</td></tr>
+      <tr id="p07"><th scope="row">P07</th><td>Outer Skin</td><td>Aww</td><td>Brush</td></tr>
+      <tr id="p08"><th scope="row">P08</th><td>Edge Stick</td><td>Under&shy;tone</td><td>Small Roarer</td></tr>
+      <tr id="p09"><th scope="row">P09</th><td>Hard Stick</td><td>Head Voice</td><td>Large Roarer</td></tr>
+    </tbody>
+  </table>
+  <p class="note">In Voice, the five pitched pads reuse the last vowel you played. In Material, hold a roarer pad to swing it outside or in the chamber.</p>
+</section>
+<section id="hardware">
+  <h2>Simple Touch Hardware</h2>
+  <p class="intro">For the upcoming Glór na Sí v1.0 firmware. Select an ID on the board diagram to find its control.</p>
+  <nav class="jump" aria-label="Hardware manual sections"><a href="#first-sounds">First Sounds</a><a href="#controls">Knobs, Faders and Switches</a><a href="#pads">Sound Pads</a><a href="#sequence">Sequencer</a></nav>
 <div class="manual-grid">
   <figure aria-labelledby="board-caption">
     <div class="board" role="group" aria-label="Simple Touch control diagram">
@@ -125,25 +205,6 @@ dl > div:target,tr:target{background:var(--card)}
       </dl>
       <p class="note">After switching layers on the board, turn S30–S35 through the stored settings to pick them up. In the browser, the knobs show each layer’s settings as soon as you select it.</p>
     </section>
-    <section id="pads">
-      <h2>Sound Pads</h2>
-      <table aria-label="Sound by pad and layer">
-        <thead><tr><th scope="col">Pad</th><th scope="col">Drum</th><th scope="col">Voice</th><th scope="col">Material</th></tr></thead>
-        <tbody>
-          <tr id="p00"><th scope="row">P00</th><td>Hoop Click</td><td>Fourth Up</td><td>Twig</td></tr>
-          <tr id="p01"><th scope="row">P01</th><td>Rimshot</td><td>Fifth Up</td><td>Wood</td></tr>
-          <tr id="p02"><th scope="row">P02</th><td>Hoop Knock</td><td>Octave Up</td><td>Bones</td></tr>
-          <tr id="p03"><th scope="row">P03</th><td>Edge Skin</td><td>Hmm</td><td>Seed Shake</td></tr>
-          <tr id="p04"><th scope="row">P04</th><td>Mid Skin</td><td>Ooh</td><td>Stone Taps</td></tr>
-          <tr id="p05"><th scope="row">P05</th><td>Centre</td><td>Aah</td><td>Clap</td></tr>
-          <tr id="p06"><th scope="row">P06</th><td>Inner Skin</td><td>Hoo</td><td>Scrape</td></tr>
-          <tr id="p07"><th scope="row">P07</th><td>Outer Skin</td><td>Aww</td><td>Brush</td></tr>
-          <tr id="p08"><th scope="row">P08</th><td>Edge Stick</td><td>Undertone</td><td>Small Roarer</td></tr>
-          <tr id="p09"><th scope="row">P09</th><td>Hard Stick</td><td>Head Voice</td><td>Large Roarer</td></tr>
-        </tbody>
-      </table>
-      <p class="note">In Voice, the five pitched pads reuse the last vowel you played. In Material, hold a roarer pad to swing it outside or in the chamber.</p>
-    </section>
     <section id="sequence">
       <h2>Sequencer</h2>
       <p>The LED alternates dim and bright when armed, dips on captured hits during recording and glows between hits during playback.</p>
@@ -158,6 +219,7 @@ dl > div:target,tr:target{background:var(--card)}
   </div>
 </div>
 <p class="credit">Board diagram for Glór na Sí on the Simple Touch. See <a href="https://jonwaterschoot.github.io/simple-touch-labels/">Jon Waterschoot’s Simple Touch Labels</a> for printable overlays.</p>
+</section>
 </main>
 <script>
 const theme = document.getElementById('theme');
@@ -165,6 +227,18 @@ function labelTheme() {
   theme.textContent = document.documentElement.dataset.theme === 'light' ? 'Dark Theme' : 'Light Theme';
 }
 labelTheme();
+if (document.documentElement.hasAttribute('data-embed')) {
+  for (const link of document.querySelectorAll('a[href^="https:"], a[href="./Glor-na-Si-Quick-Manual.pdf"], a[href="./"]')) {
+    link.target = '_blank';
+    link.rel = 'noopener';
+  }
+  window.addEventListener('message', event => {
+    if (event.origin === location.origin && event.source === parent && event.data?.type === 'glor-theme') {
+      document.documentElement.dataset.theme = event.data.theme === 'light' ? 'light' : 'dark';
+      labelTheme();
+    }
+  });
+}
 theme.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;

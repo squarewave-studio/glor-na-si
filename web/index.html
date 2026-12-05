@@ -67,7 +67,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {
 }
 .instrument-title h1 { margin: 0; font: italic 400 clamp(32px,4vw,53px)/1 Georgia,serif; }
 .instrument-title p { margin: 5px 0 0; color: var(--soft); font-size: 14px; }
-.header-actions { display: flex; align-items: center; gap: 4px; }
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .header-actions button {
   min-height: 44px; min-width: 44px; padding: 0; border: 0;
   background: transparent; color: var(--ink); font-size: 12px; white-space: nowrap;
@@ -97,6 +97,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {
 }
 .help-sheet::backdrop { background: #080a08b8; }
 .help-head,.help-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.help-actions { flex-wrap: wrap; }
 .help-head h2 { margin: 0; font: 400 25px/1.1 Georgia,serif; }
 .help-sheet button { padding-inline: 10px; }
 .guide-frame { display: block; width: 100%; height: min(67dvh, 560px); border: 0; margin-top: 8px; }
@@ -111,7 +112,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {
 #demo-cue { color: var(--soft); font-size: .8125rem; }
 .tour-actions { display: grid; grid-auto-flow: column; gap: 4px; flex-shrink: 0; }
 .tour-actions button { padding-inline: 9px; font-size: .8125rem; }
-#demo-next:enabled { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 650; }
+#demo-next:enabled:not(.optional),#demo-finish { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 650; }
 #demo-next:disabled { color: var(--soft); opacity: .7; cursor: default; }
 @media (max-width: 600px) { .tour-actions { grid-auto-flow: row; } }
 [data-tour-target],.pad-deck[data-tour-recording] #sequence { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
@@ -139,7 +140,8 @@ figure svg { width: 100%; display: block; overflow: visible; }
 .panel { display: grid; align-content: start; gap: 10px; }
 .control-deck,.pad-deck { border: 1px solid var(--seam); border-radius: 7px; background: var(--deck); padding: 10px; }
 .control-deck {
-  display: grid; grid-template-columns: 39px minmax(0,1fr) 39px; gap: 8px;
+  --fader-width: 48px;
+  display: grid; grid-template-columns: var(--fader-width) minmax(0,1fr) var(--fader-width); gap: 8px;
 }
 .knob-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px 3px; align-content: start; }
 .knob,.fader {
@@ -176,27 +178,34 @@ figure svg { width: 100%; display: block; overflow: visible; }
 .layer-controls button[aria-pressed=true] {
   background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 650;
 }
-.fader { gap: 4px; }
+.fader { --fader-colour: var(--ink); --fader-thumb-width: calc(var(--fader-width) - 8px); gap: 4px; }
+.fader.place { --fader-colour: var(--accent); }
+.fader .marker-key { font-size: 19px; line-height: 1; }
 .fader output { white-space: nowrap; font-size: 10px; }
 .fader > span {
-  min-height: 3.6em; max-width: 100%; display: grid; align-content: center;
+  min-height: calc(19px + 2.2em); max-width: 100%; display: grid; align-content: start;
   text-align: center; font-weight: 650; line-height: 1.1;
 }
 .fader input {
   writing-mode: vertical-lr; direction: rtl; appearance: none; -webkit-appearance: none;
-  width: 36px; height: 237px; margin: 0; touch-action: none; background: transparent; cursor: ns-resize;
+  width: 100%; height: 237px; margin: 0; border-radius: 4px; touch-action: none; cursor: ns-resize;
+  background:
+    linear-gradient(var(--edge),var(--edge)) center / 1px 100% no-repeat,
+    linear-gradient(var(--recess),var(--recess)) center / 24px 100% no-repeat;
 }
-.fader input::-webkit-slider-runnable-track {
-  width: 23px; height: 100%; border: 1px solid var(--seam); border-radius: 4px;
-  background: linear-gradient(90deg,var(--recess) 45%,var(--edge) 45%,var(--edge) 55%,var(--recess) 55%);
-}
+.fader input::-webkit-slider-runnable-track { width: 100%; height: 100%; }
+.fader input::-moz-range-track { width: 100%; height: 100%; }
 .fader input::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 22px; height: 15px; margin: 0;
-  border: 1px solid var(--edge); border-radius: 3px; background: var(--key-face);
-  box-shadow: inset 0 2px var(--accent),0 2px 3px #0006;
+  -webkit-appearance: none; box-sizing: border-box; width: var(--fader-thumb-width); height: 24px;
+  margin-left: 4px;
+  border: 1px solid var(--key-edge); border-radius: 4px; background: var(--key-face);
+  box-shadow: inset 0 3px var(--fader-colour),0 2px 3px #0006;
 }
-.fader input::-moz-range-track { width: 22px; border: 1px solid var(--seam); border-radius: 4px; background: var(--recess); }
-.fader input::-moz-range-thumb { width: 22px; height: 14px; border: 1px solid var(--edge); border-radius: 3px; background: var(--accent); }
+.fader input::-moz-range-thumb {
+  box-sizing: border-box; width: var(--fader-thumb-width); height: 24px;
+  border: 1px solid var(--key-edge); border-radius: 4px; background: var(--key-face);
+  box-shadow: inset 0 3px var(--fader-colour),0 2px 3px #0006;
+}
 .pad-deck { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .pad-bank,.sequence-controls { display: grid; gap: 4px; }
 .pad-bank { grid-template-columns: repeat(5,minmax(0,1fr)); }
@@ -242,21 +251,27 @@ figure svg { width: 100%; display: block; overflow: visible; }
   .readout { margin-top: 2px; padding-top: 4px; font-size: 12px; }
   .panel { gap: 6px; }
   .control-deck,.pad-deck { padding: 7px; }
+  .control-deck { gap: 4px; }
   .pad-deck { gap: 5px; }
   .pad-bank .pad { min-height: 58px; }
 }
 @media (max-width: 360px) {
   .chassis { width: calc(100% - 12px); padding: 7px; }
   .control-deck,.pad-deck { padding: 7px; }
-  .control-deck { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 4px; }
-  .knob-grid { grid-template-columns: minmax(44px,.85fr) minmax(55px,1.15fr) minmax(55px,1.15fr) minmax(44px,.85fr); gap: 7px 1px; }
+  .control-deck { --fader-width: 44px; }
+  .knob-grid { gap: 7px 1px; }
+  .knob input { width: 100%; max-width: 44px; }
   .knob,.fader,.pad { font-size: 11px; }
   .knob > span { font-size: 10px; }
-  .fader input { width: 32px; }
   .pad-bank { gap: 3px; }
 }
 
-.mark{stroke:var(--ink);fill:var(--bg);stroke-width:2.5;vector-effect:non-scaling-stroke}.mark .dot{fill:var(--ink)}.mark .dash{stroke:var(--accent);stroke-dasharray:3 2}
+.mark { --mark-colour: var(--ink); pointer-events: none; }
+.mark.next { --mark-colour: var(--accent); }
+.mark-stem { stroke: var(--mark-colour); stroke-width: 1.5; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+.mark-shape { fill: var(--mark-colour); stroke: var(--display); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.mark-centre { fill: var(--display); }
+.mark-dot { fill: var(--mark-colour); }
 .ground-outline{fill:none;stroke:var(--edge);stroke-width:1.6}
 .room-fill{fill:var(--void)}
 .room-edge{fill:none;stroke:var(--outline);stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -344,11 +359,7 @@ figure svg { width: 100%; display: block; overflow: visible; }
 .scale-marks{display:block;height:5px;border:1px solid currentColor;background:linear-gradient(to right,currentColor 0 20%,transparent 20% 40%,currentColor 40% 60%,transparent 60% 80%,currentColor 80% 100%)}
 .scale-labels{display:flex;justify-content:space-between;gap:2px;white-space:nowrap;font:10px/1.4 ui-monospace,monospace}
 @media(max-width:600px){.plate-labels{font-size:26px}.plate-footer{font-size:11px}}
-.plan-marker .glyph > :not(.dot){stroke-width:1.2px;vector-effect:non-scaling-stroke}
-.plan-marker.next path{fill:none;stroke:var(--accent);stroke-dasharray:4 2}
-.mark>path:first-child{stroke-width:1.3}
 .plan-uprights{fill:var(--shadow);stroke:var(--joint-line);stroke-width:1.4;opacity:.86}
-.mark > path:first-child{stroke-dasharray:3 2}
 </style>
 <main class="chassis">
 <header class="instrument-header">
@@ -357,6 +368,7 @@ figure svg { width: 100%; display: block; overflow: visible; }
     <button type="button" id="audio-toggle" aria-pressed="false" aria-describedby="audio-status"><span class="header-chip">Sound</span></button>
     <button type="button" id="about-open"><span class="header-chip">About</span></button>
     <button type="button" id="demo-open"><span class="header-chip">Tour</span></button>
+    <button type="button" id="manual-open" aria-haspopup="dialog"><span class="header-chip">Manual</span></button>
     <button type="button" id="theme"><span class="header-chip">Light Theme</span></button>
   </div>
   <span id="audio-status" class="sr-only" role="status">Sound off</span>
@@ -365,6 +377,7 @@ figure svg { width: 100%; display: block; overflow: visible; }
   <div role="status"><p id="demo-step"></p><p id="demo-cue"></p></div>
   <div class="tour-actions">
     <button type="button" id="demo-next" hidden disabled>Continue</button>
+    <button type="button" id="demo-finish" hidden>Finish Tour</button>
     <button type="button" id="demo-stop">Stop Tour</button>
   </div>
 </div>
@@ -455,8 +468,14 @@ figure svg { width: 100%; display: block; overflow: visible; }
   <text x="306" y="211" text-anchor="end">Passage</text>
   <text x="884" y="13" text-anchor="end">Corbelled Chamber</text>
 </g>
-<g class="mark" id="listener"><path d="M0 0v-27"/><g class="glyph"><circle cy="-37" r="10"/><circle class="dot" cy="-37" r="3"/></g></g>
-<g class="mark next" id="place"><path d="M0 0v-27"/><g class="glyph"><path class="dash" d="M0 -47l10 10-10 10-10-10z"/></g></g>
+<g class="mark" id="listener" aria-hidden="true">
+  <line class="mark-stem" y2="-37"/>
+  <g class="glyph"><circle class="mark-shape" r="14"/><circle class="mark-centre" r="9"/><circle class="mark-dot" r="3.5"/></g>
+</g>
+<g class="mark next" id="place" aria-hidden="true">
+  <line class="mark-stem" y2="-37"/>
+  <g class="glyph"><path class="mark-shape" d="M0 -14L14 0 0 14 -14 0Z"/></g>
+</g>
 </svg></div>
 <div id="plan-drawing" hidden>
 <svg id="plan-map" viewBox="0 0 912 330" role="img" aria-labelledby="plan-title">
@@ -577,8 +596,12 @@ figure svg { width: 100%; display: block; overflow: visible; }
   <text x="884" y="255" text-anchor="end">Chamber</text>
   <text x="883" y="324" text-anchor="end">Side Recess</text>
 </g>
-<g class="mark plan-marker" id="plan-listener"><g class="glyph"><circle r="8.5"/><circle class="dot" r="2.8"/></g></g>
-<g class="mark plan-marker next" id="plan-place"><g class="glyph"><path d="M0 -16L16 0 0 16 -16 0Z"/></g></g>
+<g class="mark next" id="plan-place" aria-hidden="true">
+  <g class="glyph"><path class="mark-shape" d="M0 -14L14 0 0 14 -14 0Z"/></g>
+</g>
+<g class="mark" id="plan-listener" aria-hidden="true">
+  <g class="glyph"><circle class="mark-shape" r="14"/><circle class="mark-centre" r="9"/><circle class="mark-dot" r="3.5"/></g>
+</g>
 </svg></div>
 <div class="plate-footer">
   <span class="plate-name is-section">West Section</span>
@@ -594,13 +617,13 @@ figure svg { width: 100%; display: block; overflow: visible; }
     <span class="scale-labels" aria-hidden="true"><span>0</span><span>5 m</span></span>
   </span>
 </div>
-<p class="readout" id="readout"><span class="marker-key next" aria-hidden="true">◇</span> <span id="next-sound-position">Next sound in chamber</span> <span aria-hidden="true">·</span> <span class="marker-key" aria-hidden="true">⊙</span> <span id="listener-position">Listening outside</span></p></figure>
+<p class="readout" id="readout"><span class="marker-key next" aria-hidden="true">◆</span> <span id="next-sound-position">Next sound in chamber</span> <span aria-hidden="true">·</span> <span class="marker-key" aria-hidden="true">⊙</span> <span id="listener-position">Listening outside</span></p></figure>
 <section class="panel" aria-label="Instrument controls">
 <div class="control-deck">
-  <label class="fader place"><span><span aria-hidden="true" class="marker-key next">◇</span>Play From</span><input id="place-fader" type="range" min="-3" max="22" step="0.1" value="22" aria-describedby="play-from-help"><output id="place-readout" aria-hidden="true"></output></label>
+  <label class="fader place"><span><span aria-hidden="true" class="marker-key next">◆</span>Play From</span><input id="place-fader" type="range" min="-3" max="22" step="0.1" value="22" aria-describedby="play-from-help"><output id="place-readout" aria-hidden="true"></output></label>
   <div class="knob-grid">
     <label class="knob" data-control="S31"><span>Level</span><input aria-label="Level" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">100%</output></label>
-    <label class="knob" data-control="S32"><span>Swell</span><input aria-label="Swell" type="range" min="0" max="100" value="45"><i aria-hidden="true"></i><output aria-hidden="true">233 ms</output></label>
+    <label class="knob" data-control="S32"><span>Swell</span><input aria-label="Swell" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">283 ms</output></label>
     <label class="knob" data-control="S33"><span>Drift</span><input aria-label="Drift" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">50%</output></label>
     <label class="knob" data-control="S34"><span>Motion</span><input aria-label="Motion" aria-describedby="motion-help motion-target" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">Neutral</output></label>
     <label class="knob" data-control="S30"><span>Pitch</span><input aria-label="Pitch" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true" id="knob-4-readout">50%</output></label>
@@ -651,9 +674,14 @@ figure svg { width: 100%; display: block; overflow: visible; }
 </section>
 </div>
 </main>
-<dialog class="help-sheet" id="about-sheet" aria-labelledby="about-title">
-  <div class="help-head"><h2 id="about-title">About the Instrument</h2><form method="dialog"><button>Close</button></form></div>
-  <iframe class="guide-frame" id="guide-frame" title="Glór na Sí quick guide"></iframe>
+<dialog class="help-sheet" id="guide-sheet" aria-labelledby="guide-title">
+  <div class="help-head"><h2 id="guide-title"></h2><form method="dialog"><button autofocus>Close</button></form></div>
+  <iframe class="guide-frame" id="guide-frame" title="Glór na Sí guide"></iframe>
+</dialog>
+<dialog class="help-sheet" id="tour-mix-sheet" aria-labelledby="tour-mix-title">
+  <div class="help-head"><h2 id="tour-mix-title">Which Mix to Keep?</h2><form method="dialog"><button value="cancel" autofocus>Cancel</button></form></div>
+  <p>Your earlier session has recorded loops. Choose which mix to keep playing after the tour.</p>
+  <form method="dialog" class="help-actions"><button value="previous">Return to Earlier Mix</button><button value="keep">Keep Tour Mix</button></form>
 </dialog>
 <dialog class="help-sheet" id="carvings-sheet" aria-labelledby="carvings-title">
   <div class="help-head">
@@ -681,13 +709,16 @@ figure svg { width: 100%; display: block; overflow: visible; }
 </dialog>
 <script type="module">
 import { startInstrument } from "./instrument-audio.js?v=motion29";
-import { tourSteps } from "./demo.js?v=tour3";
+import { tourSteps } from "./demo.js?v=tour4";
 const theme = document.querySelector('#theme');
-const aboutSheet = document.querySelector('#about-sheet');
+const guideSheet = document.querySelector('#guide-sheet');
+const guideTitle = document.querySelector('#guide-title');
 const guide = document.querySelector('#guide-frame');
+const mixSheet = document.querySelector('#tour-mix-sheet');
 const demoOpen = document.querySelector('#demo-open');
 const demoStop = document.querySelector('#demo-stop');
 const demoNext = document.querySelector('#demo-next');
+const demoFinish = document.querySelector('#demo-finish');
 const tourGuide = document.querySelector('#tour-guide');
 const demoStep = document.querySelector('#demo-step');
 const demoCue = document.querySelector('#demo-cue');
@@ -696,6 +727,7 @@ const controlsPanel = document.querySelector('.panel');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let demoRun;
 let tourTarget;
+let guideTrigger;
 
 function highlightTourControl(target, reveal = target) {
   if (target === tourTarget) return;
@@ -711,13 +743,19 @@ function highlightTourControl(target, reveal = target) {
   }
 }
 
-document.querySelector('#about-open').onclick = () => {
-  if (!guide.hasAttribute('src')) guide.src = './about.html?embed=1';
+function openGuide(page, title, trigger) {
+  guideTrigger = trigger;
+  guideTitle.textContent = title;
+  guide.title = title;
+  if (guide.getAttribute('src') !== page) guide.src = page;
   else guide.contentWindow?.postMessage({
     type: 'glor-theme', theme: document.documentElement.dataset.theme,
   }, location.origin);
-  aboutSheet.showModal();
-};
+  guideSheet.showModal();
+}
+document.querySelector('#about-open').onclick = event => openGuide('./about.html?embed=1', 'About the Instrument', event.currentTarget);
+document.querySelector('#manual-open').onclick = event => openGuide('./manual.html?embed=1', 'Instrument Manual', event.currentTarget);
+guideSheet.addEventListener('close', () => guideTrigger?.focus({ preventScroll: true }));
 const carvingsSheet = document.querySelector('#carvings-sheet');
 document.querySelector('#carvings-open').onclick = () => carvingsSheet.showModal();
 function faderInTourRange(fader, [min, max]) {
@@ -731,7 +769,8 @@ function advanceTour(focus) {
   demoRun.placeAlreadySet = next.type === 'place' && faderInTourRange(faders[0], next.range);
   renderSequence();
   if (!focus) return;
-  if (tourTarget === sequenceButton && sequenceButton.disabled) demoRun.focusAfterPlacement = true;
+  if (next.type === 'control') (tourTarget?.querySelector('input, button:enabled') ?? demoFinish).focus({ preventScroll: true });
+  else if (tourTarget === sequenceButton && sequenceButton.disabled) demoRun.focusAfterPlacement = true;
   else tourTarget?.focus({ preventScroll: true });
 }
 
@@ -740,6 +779,7 @@ function renderTour() {
   if (!running()) {
     demoCue.textContent = 'Sound paused. Tap Sound to resume the tour.';
     demoNext.disabled = true;
+    demoFinish.hidden = true;
     demoStop.hidden = false;
     highlightTourControl(audioToggle);
     return;
@@ -751,7 +791,11 @@ function renderTour() {
   let reveal;
   let complete = false;
   let showContinue = true;
-  if (guideStep.type === 'layer') {
+  if (guideStep.type === 'control') {
+    target = document.querySelector(guideStep.target);
+    complete = true;
+    showContinue = step < tourSteps.length - 1;
+  } else if (guideStep.type === 'layer') {
     target = layerButtons.find(button => button.dataset.layer === guideStep.layer);
     reveal = target.closest('fieldset');
     showContinue = false;
@@ -764,7 +808,8 @@ function renderTour() {
     if (listening) {
       demoRun.reachedChamber ||= complete;
       complete = demoRun.reachedChamber;
-      if (complete) cue = 'Explore the mix from anywhere in the mound. Finish Tour returns to your instrument.';
+      showContinue = complete;
+      if (complete) cue = 'Your three loops are playing. Finish Tour to keep the mix, or explore the other controls first.';
     } else {
       showContinue = demoRun.placeAlreadySet;
       if (showContinue && complete) cue = 'Play From is already in position. Continue when you’re ready to record.';
@@ -793,9 +838,11 @@ function renderTour() {
   if (demoCue.textContent !== cue) demoCue.textContent = cue;
   demoNext.hidden = !showContinue;
   demoNext.disabled = !showContinue || !complete;
-  const nextLabel = step === tourSteps.length - 1 ? 'Finish Tour' : 'Continue';
+  const nextLabel = guideStep.type === 'listen' ? 'Explore Controls' : 'Continue';
   if (demoNext.textContent !== nextLabel) demoNext.textContent = nextLabel;
-  demoStop.hidden = guideStep.type === 'listen' && complete;
+  demoNext.classList.toggle('optional', demoRun.reachedChamber === true);
+  demoFinish.hidden = !demoRun.reachedChamber;
+  demoStop.hidden = Boolean(demoRun.reachedChamber);
   highlightTourControl(target, reveal);
   padDeck.toggleAttribute('data-tour-recording', guideStep.type === 'record' && state === 1);
   if (demoRun.focusAfterPlacement && target === sequenceButton && !sequenceButton.disabled) {
@@ -811,14 +858,24 @@ function renderTour() {
 
 demoNext.onclick = event => {
   if (!demoRun?.ready || demoRun.controller.signal.aborted || demoNext.disabled) return;
-  if (demoRun.step === tourSteps.length - 1) {
-    demoRun.completed = true;
-    demoRun.controller.abort();
-    return;
-  }
   advanceTour(event.detail === 0);
 };
 
+function finishTour(keepMix) {
+  if (!demoRun?.reachedChamber || demoRun.controller.signal.aborted) return;
+  demoRun.completed = keepMix;
+  demoRun.controller.abort();
+}
+demoFinish.onclick = () => {
+  if (player.loopLayers.size) {
+    mixSheet.returnValue = '';
+    mixSheet.showModal();
+  } else finishTour(true);
+};
+mixSheet.addEventListener('close', () => {
+  if (mixSheet.returnValue === 'keep') finishTour(true);
+  if (mixSheet.returnValue === 'previous') finishTour(false);
+});
 demoStop.onclick = () => demoRun?.controller.abort();
 window.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !document.querySelector('dialog[open]')) demoRun?.controller.abort();
@@ -828,6 +885,7 @@ demoOpen.onclick = async event => {
   if (demoRun || audioBusy) return;
   const controller = new AbortController();
   const stopped = new Promise(resolve => controller.signal.addEventListener('abort', resolve, { once: true }));
+  const previousPlayer = player;
   const wasRunning = running();
   const previous = {
     layer: layer.value,
@@ -838,7 +896,7 @@ demoOpen.onclick = async event => {
     scroll: scrollY,
   };
   releaseAllPads();
-  const run = { controller, step: 0, layer: -1, state: 0 };
+  const run = { ...createPlayer(), controller, step: 0 };
   demoRun = run;
   layerValues = structuredClone(defaultLayerValues);
   eraseMode = false;
@@ -853,6 +911,7 @@ demoOpen.onclick = async event => {
   demoNext.hidden = true;
   demoNext.disabled = true;
   demoNext.textContent = 'Continue';
+  demoFinish.hidden = true;
   demoStop.hidden = false;
   tourGuide.hidden = false;
   demoStep.textContent = 'Instrument Tour';
@@ -866,8 +925,10 @@ demoOpen.onclick = async event => {
     demoCue.textContent = 'Closing the tour…';
     demoStop.setAttribute('aria-disabled', 'true');
     demoNext.disabled = true;
+    demoFinish.hidden = true;
+    if (mixSheet.open) mixSheet.close();
   }, { once: true });
-  const paused = wasRunning ? player.audio.pause().catch(error => controller.abort(error)) : undefined;
+  const paused = wasRunning ? previousPlayer.audio.pause().catch(error => controller.abort(error)) : undefined;
   try {
     syncAudioState();
     run.audio = await startInstrument(
@@ -884,25 +945,30 @@ demoOpen.onclick = async event => {
     }
     await stopped;
     if (controller.signal.reason.name !== 'AbortError') throw controller.signal.reason;
-    demoResult.textContent = run.completed ? 'Tour complete.' : 'Tour stopped.';
+    demoResult.textContent = run.completed ? 'Tour complete. Your mix is playing.' : 'Tour ended. Your previous session is restored.';
   } catch (error) {
     if (error.name !== 'AbortError') audioError.textContent = error.message;
   } finally {
+    const focusGuide = document.activeElement === document.body || tourGuide.contains(document.activeElement);
     releaseAllPads();
-    try { await run.audio?.close(); }
+    if (run.completed) player = run;
+    const discarded = run.completed ? previousPlayer : run;
+    try { await discarded.audio?.close(); }
     catch (error) { audioError.textContent = error.message; }
     await paused;
     highlightTourControl();
     padDeck.removeAttribute('data-tour-recording');
-    layerValues = previous.values;
-    eraseMode = previous.eraseMode;
-    faders.forEach((input, i) => { input.value = previous.positions[i]; });
-    showMotionRate(previous.rate);
-    showLayer(previous.layer);
-    scheduleMarkers();
-    if (wasRunning) {
-      try { await player.audio.resume(); }
-      catch (error) { audioError.textContent = error.message; }
+    if (!run.completed) {
+      layerValues = previous.values;
+      eraseMode = previous.eraseMode;
+      faders.forEach((input, i) => { input.value = previous.positions[i]; });
+      showMotionRate(previous.rate);
+      showLayer(previous.layer);
+      scheduleMarkers();
+      if (wasRunning) {
+        try { await previousPlayer.audio.resume(); }
+        catch (error) { audioError.textContent = error.message; }
+      }
     }
     demoRun = undefined;
     demoStop.removeAttribute('aria-disabled');
@@ -911,9 +977,12 @@ demoOpen.onclick = async event => {
     audioToggle.disabled = false;
     demoOpen.disabled = false;
     syncAudioState();
-    if (document.activeElement === document.body || tourGuide.contains(document.activeElement)) {
-      demoOpen.focus({ preventScroll: true });
-      window.scrollTo({ top: previous.scroll, behavior: 'instant' });
+    if (focusGuide || document.activeElement === document.body) {
+      if (run.completed) layerButtons.find(button => button.dataset.layer === layer.value).focus({ preventScroll: true });
+      else {
+        demoOpen.focus({ preventScroll: true });
+        window.scrollTo({ top: previous.scroll, behavior: 'instant' });
+      }
     }
   }
 };
@@ -940,11 +1009,6 @@ function pathY(points, x) {
   const [a,y] = points[index - 1], [b,z] = points[index];
   return y + (z - y) * (x - a) / (b - a);
 }
-function liftMarker(markers, id, metres) {
-  const slot = markers.findIndex(([name]) => name === id);
-  const nearby = markers.slice(0, slot).filter(([, earlier]) => Math.abs(mapX(earlier) - mapX(metres)) < 45);
-  return -nearby.length * 28;
-}
 const compactMap = window.matchMedia('(max-width: 600px)');
 const singleColumn = window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse) and (orientation: portrait)');
 const planMap = document.getElementById('plan-map');
@@ -955,17 +1019,21 @@ sizePlan();
 function moveMarkers() {
   const place = document.querySelector('#place-fader');
   const listen = document.querySelector('#listen-fader');
-  const markers = [['place', Number(place.value)], ['listener', Number(listen.value)]];
-  for (const [id, metres] of markers) {
-    const x = mapX(metres);
+  const placeX = mapX(Number(place.value));
+  const listenX = mapX(Number(listen.value));
+  const markers = [['place', placeX], ['listener', listenX]];
+  const markerGap = Math.abs(placeX - listenX);
+  const scale = compactMap.matches ? 1.4 : 1;
+  for (const [id, x] of markers) {
     for (const [view, points] of Object.entries(views)) {
       const mark = document.getElementById(view === 'plan' ? 'plan-' + id : id);
       mark.setAttribute('transform', 'translate(' + x + ' ' + pathY(points, x) + ')');
       const glyph = mark.querySelector('.glyph');
-      const centre = view === 'plan' ? 0 : -37;
-      const lift = view === 'plan' ? 0 : liftMarker(markers, id, metres);
-      const scale = compactMap.matches ? 1.5 : 1;
-      glyph.setAttribute('transform', 'translate(0 ' + (centre + lift) + ') scale(' + scale + ') translate(0 ' + (-centre) + ')');
+      const centre = view === 'plan' ? 0 : id === 'listener' && markerGap < 45 ? -82 : -37;
+      // When both faders point to the same part of the plan, keep the ring inside the diamond.
+      const glyphScale = view === 'plan' && id === 'listener' && markerGap < 10 ? scale * .58 : scale;
+      if (view === 'side') mark.querySelector('.mark-stem').setAttribute('y2', centre);
+      glyph.setAttribute('transform', 'translate(0 ' + centre + ') scale(' + glyphScale + ')');
     }
   }
   place.setAttribute('aria-valuetext', zone(Number(place.value)));
@@ -1015,7 +1083,7 @@ let applyingLayerKnobs = false;
 const layerKnobs = [1, 2, 3, 0, 5, 4]; // S31, S32, S33, S30, S34, S35
 const defaultLayerValues = {
   Drum: [50, 50, 40, 50, 50, 50],
-  Voice: [50, 45, 50, 50, 50, 50],
+  Voice: [50, 50, 50, 50, 50, 50],
   Material: [50, 50, 50, 50, 50, 50],
 };
 let layerValues = structuredClone(defaultLayerValues);
@@ -1092,7 +1160,10 @@ const sequenceStates = [
   ['armed', 'Armed', 'Play a pad to start recording.'],
   ['phrases', 'Phrase Mode', 'Tap a pad to speak. Tap Sí Phrases to return.'],
 ];
-const player = { audio: undefined, layer: -1, state: 0 };
+function createPlayer() {
+  return { audio: undefined, layer: -1, state: 0, loopLayers: new Set() };
+}
+let player = createPlayer();
 let audioBusy = false;
 let eraseMode = false;
 const activePlayer = () => demoRun ?? player;
@@ -1153,10 +1224,12 @@ function syncAudioState() {
   }
   renderSequence();
 }
-function reportAudio(message, source = player) {
+function reportAudio(message, source) {
   if (message.type === 'sequence' && sequenceStates[message.state]) {
     source.layer = message.layer;
     source.state = message.state;
+    if (message.state === 0) source.loopLayers.delete(message.layer);
+    if ([1, 2, 3, 4].includes(message.state)) source.loopLayers.add(message.layer);
     source.capturePending = false;
     if (source === activePlayer()) renderSequence();
   } else if (message.type === 'audio-state' && source === activePlayer() && source.audio && !audioBusy) {
@@ -1194,9 +1267,10 @@ async function toggleSound() {
     if (!player.audio) {
       audioStatus.textContent = 'Starting sound';
       const controls = { ...knobSettings(), S36: faderValue(faders[0]), S37: faderValue(faders[1]) };
-      player.audio = await startInstrument(controls, {
+      const source = player;
+      source.audio = await startInstrument(controls, {
         S07_S08: switchPositions[layer.value], S09_S10: motionRates[motionRate],
-      }, reportAudio);
+      }, message => reportAudio(message, source));
       // Values may have moved while the firmware was loading.
       player.audio.api.setLayer(switchPositions[layer.value], knobSettings());
       player.audio.api.setMotionRate(motionRates[motionRate]);
@@ -1320,8 +1394,9 @@ function showLayer(name) {
 }
 layerButtons.forEach(button => button.addEventListener('click', event => {
   const name = button.dataset.layer;
+  const step = demoRun && tourSteps[demoRun.step];
   if (demoRun && (!demoRun.ready || demoRun.controller.signal.aborted || !running()
-    || tourSteps[demoRun.step].layer !== name)) return;
+    || (step.type !== 'control' && step.layer !== name))) return;
   const changed = name !== layer.value;
   if (changed) {
     releaseAllPads();
@@ -1329,7 +1404,7 @@ layerButtons.forEach(button => button.addEventListener('click', event => {
     showLayer(name);
     activeAudio()?.api.setLayer(switchPositions[name], knobSettings());
   }
-  if (demoRun) advanceTour(event.detail === 0);
+  if (step?.type === 'layer') advanceTour(event.detail === 0);
   else if (changed) renderSequence();
 }));
 function showMotionRate(rate) {

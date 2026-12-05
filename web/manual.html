@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware Manual · Glór na Sí</title>
+<script>if (localStorage.getItem('glor-theme') === 'light') document.documentElement.dataset.theme = 'light';</script>
+<style>
+:root{color-scheme:dark;--bg:#151816;--card:#202420;--board:#101612;--ink:#f0ebdf;--soft:#bdb9ae;--accent:#ed9c87;--edge:#7a8379;--rule:#444d44}
+:root[data-theme=light]{color-scheme:light;--bg:#e4dfd4;--card:#f4f0e6;--board:#e7e3d9;--ink:#242521;--soft:#57554e;--accent:#8c332b;--edge:#746f62;--rule:#b9ae9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main{width:min(1100px,100% - 32px);margin-inline:auto}
+header{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:6px 0}
+header a,header button,.jump a{display:inline-flex;align-items:center;min-height:44px}
+header button{margin-inline-start:auto;font:inherit;font-size:.875rem;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+main{padding:28px 0 56px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.4rem,7vw,4rem);margin:2px 0 10px}
+h2{font-size:1.7rem;margin:0 0 14px}
+h3{font-size:1rem;margin:0}
+p{margin:0 0 12px}
+.eyebrow,figcaption,.note,.credit{color:var(--soft)}
+.eyebrow{margin:0;font-size:.875rem}
+.intro{max-width:66ch}
+.jump{display:flex;flex-wrap:wrap;column-gap:18px;margin:6px 0 18px}
+.manual-grid{display:grid;grid-template-columns:minmax(300px, .82fr) minmax(0,1.38fr);gap:clamp(16px,3.5vw,46px);align-items:start}
+figure{margin:0}
+.board{position:relative;aspect-ratio:600/973;max-width:440px;margin-inline:auto;background:var(--board);border:1px solid var(--edge);border-radius:13px}
+.board::before{content:'';position:absolute;inset:2%;border:1px solid var(--rule);border-radius:8px;pointer-events:none}
+.board a,.board .jacks{position:absolute;transform:translate(-50%,-50%);left:var(--x);top:var(--y)}
+.board a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:7px;text-decoration:none;font:600 .75rem/1 ui-monospace,monospace}
+.board a:hover,.board a:focus-visible{color:var(--accent);border-color:var(--accent);z-index:1}
+.board .knob{border-radius:50%}
+.board .slider{height:23%;min-width:44px}
+.slider::before{content:'';position:absolute;width:1px;inset:8% auto 8%;background:var(--edge)}
+.slider span{position:relative;background:var(--card);padding:4px}
+.board .toggle{font-size:.66rem}
+.board .jacks{font-size:.71rem;color:var(--soft)}
+figcaption{max-width:440px;margin:10px auto 22px;font-size:.875rem}
+section{margin:0 0 28px;scroll-margin-top:12px}
+.actions{margin:0;padding-left:1.4rem}
+.actions li{padding:0 0 6px 3px}
+dl{margin:0}
+dl > div{padding:10px 0;border-top:1px solid var(--rule);scroll-margin-top:12px}
+dt{font-weight:650}
+dd{margin:3px 0 0}
+.tag{font:600 .8em ui-monospace,monospace;color:var(--accent);margin-right:.22em}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem}
+th,td{text-align:left;vertical-align:top;padding:8px 5px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+thead th:first-child{width:13%}
+tbody th{color:var(--accent)}
+:target{scroll-margin-top:12px}
+dl > div:target,tr:target{background:var(--card)}
+.credit{font-size:.875rem;border-top:1px solid var(--rule);padding-top:15px}
+@media(max-width:680px){.manual-grid{grid-template-columns:1fr}.board{max-width:340px}main{padding-top:18px}}
+@media(max-width:360px){header,main{width:calc(100% - 24px)}header{column-gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">Browser Instrument</a>
+  <a href="./about.html">About</a>
+  <button id="theme" type="button">Light Theme</button>
+</header>
+<main>
+<p class="eyebrow"><span lang="ga">Glór na Sí</span> · Voice of the Mound</p>
+<h1>Hardware Manual</h1>
+<p class="intro">For the upcoming Glór na Sí v1.0 firmware on Synthux Simple Touch. Select an ID on the board diagram to find its control.</p>
+<nav class="jump" aria-label="Manual sections"><a href="#first-sounds">First Sounds</a><a href="#controls">Knobs, Faders and Switches</a><a href="#pads">Sound Pads</a><a href="#sequence">Sequencer</a></nav>
+<div class="manual-grid">
+  <figure aria-labelledby="board-caption">
+    <div class="board" role="group" aria-label="Simple Touch control diagram">
+      <a href="#p10" style="--x:39%;--y:6%" aria-label="P10 Sequence">P10</a>
+      <a href="#p11" style="--x:61%;--y:6%" aria-label="P11 Erase">P11</a>
+      <span class="jacks" style="--x:22%;--y:19%">Audio Out</span>
+      <a class="slider" href="#s36" style="--x:8%;--y:42%" aria-label="S36 Play From"><span>S36</span></a>
+      <a class="slider" href="#s37" style="--x:92%;--y:42%" aria-label="S37 Listen"><span>S37</span></a>
+      <a class="knob" href="#s31" style="--x:23%;--y:36%" aria-label="S31 Level">S31</a>
+      <a class="knob" href="#s32" style="--x:41%;--y:36%" aria-label="S32 Time">S32</a>
+      <a class="knob" href="#s33" style="--x:59%;--y:36%" aria-label="S33 Character">S33</a>
+      <a class="knob" href="#s34" style="--x:77%;--y:36%" aria-label="S34 Motion">S34</a>
+      <a class="knob" href="#s30" style="--x:23%;--y:49%" aria-label="S30 Tuning, Pitch or Size">S30</a>
+      <a class="knob" href="#s35" style="--x:77%;--y:49%" aria-label="S35 Loop Speed">S35</a>
+      <a href="#p00" style="--x:24%;--y:62%">P00</a>
+      <a href="#p01" style="--x:50%;--y:62%">P01</a>
+      <a href="#p02" style="--x:75%;--y:62%">P02</a>
+      <a class="toggle" href="#s09-s10" style="--x:36%;--y:71.5%" aria-label="S09 and S10 Motion Rate">S09/10</a>
+      <a class="toggle" href="#s07-s08" style="--x:63%;--y:71.5%" aria-label="S07 and S08 Layer">S07/08</a>
+      <a href="#p03" style="--x:10%;--y:82%">P03</a>
+      <a href="#p04" style="--x:29%;--y:82%">P04</a>
+      <a href="#p05" style="--x:50%;--y:84%">P05</a>
+      <a href="#p06" style="--x:71%;--y:82%">P06</a>
+      <a href="#p07" style="--x:90%;--y:82%">P07</a>
+      <a href="#p08" style="--x:32%;--y:94%">P08</a>
+      <a href="#p09" style="--x:68%;--y:94%">P09</a>
+    </div>
+    <figcaption id="board-caption">Simple Touch, viewed from above. Tap an ID for its description. The spacing is approximate. <a href="./Glor-na-Si-Quick-Manual.pdf">Open the Quick Manual (PDF)</a>.</figcaption>
+  </figure>
+  <div>
+    <section id="first-sounds">
+      <h2>First Sounds</h2>
+      <p>Setting up a board? <a href="https://github.com/squarewave-studio/glor-na-si/blob/main/docs/MANUAL.md#install-the-firmware">Install the firmware</a>, then try these steps.</p>
+      <ol class="actions">
+        <li>Connect the board’s audio output. Set the right switch to its middle position for Voice.</li>
+        <li>Move <strong>Play From</strong> towards the chamber and hold <strong>P05 Aah</strong>.</li>
+        <li>Move <strong>Listen</strong> towards the entrance while you hold the note. The singer stays put as you move away.</li>
+      </ol>
+    </section>
+    <section id="controls">
+      <h2>Knobs, Faders and Switches</h2>
+      <dl>
+        <div id="s36"><dt><span class="tag">S36</span> Play From · Left Fader</dt><dd>Places the next sound. Sounds already playing and notes in a loop keep their positions.</dd></div>
+        <div id="s37"><dt><span class="tag">S37</span> Listen · Right Fader</dt><dd>Moves where you hear from, independently of Play From. Both faders travel from outside to the chamber.</dd></div>
+        <div id="s31"><dt><span class="tag">S31</span> Level</dt><dd>Sets the selected layer’s volume for live playing and loops, including the Sí phrases in Voice.</dd></div>
+        <div id="s32"><dt><span class="tag">S32</span> Time</dt><dd>Sets Decay for Drum and Material, and Swell and release for Voice.</dd></div>
+        <div id="s33"><dt><span class="tag">S33</span> Character</dt><dd>Sets Drum Hardness, Voice Drift or Material Force. With Drift high, a voice held inside the mound can bring in a Sí phrase.</dd></div>
+        <div id="s34"><dt><span class="tag">S34</span> Motion</dt><dd>Noon is neutral. Turn left for lower or darker movement and right for higher or brighter movement. Drum shifts in tuning and hardness, Voice bends in pitch and pulses in level and Material changes in apparent size and force. Each layer remembers its own Motion setting.</dd></div>
+        <div id="s30"><dt><span class="tag">S30</span> Tuning / Pitch / Size</dt><dd>Changes the tuning of Drum, the pitch of Voice or the apparent size of Material.</dd></div>
+        <div id="s35"><dt><span class="tag">S35</span> Loop Speed</dt><dd>Changes the selected layer’s loop speed without changing pitch. Noon is normal (100%) and the range is 25–400%. Each layer remembers its own speed.</dd></div>
+        <div id="s09-s10"><dt><span class="tag">S09/S10</span> Motion Rate · Left Switch</dt><dd>Down: Slow. Middle: Medium. Up: Fast. The rate applies to all layers.</dd></div>
+        <div id="s07-s08"><dt><span class="tag">S07/S08</span> Layer · Right Switch</dt><dd>Down: Drum. Middle: Voice. Up: Material. Changing layers leaves the other loops playing.</dd></div>
+      </dl>
+      <p class="note">After switching layers on the board, turn S30–S35 through the stored settings to pick them up. In the browser, the knobs show each layer’s settings as soon as you select it.</p>
+    </section>
+    <section id="pads">
+      <h2>Sound Pads</h2>
+      <table aria-label="Sound by pad and layer">
+        <thead><tr><th scope="col">Pad</th><th scope="col">Drum</th><th scope="col">Voice</th><th scope="col">Material</th></tr></thead>
+        <tbody>
+          <tr id="p00"><th scope="row">P00</th><td>Hoop Click</td><td>Fourth Up</td><td>Twig</td></tr>
+          <tr id="p01"><th scope="row">P01</th><td>Rimshot</td><td>Fifth Up</td><td>Wood</td></tr>
+          <tr id="p02"><th scope="row">P02</th><td>Hoop Knock</td><td>Octave Up</td><td>Bones</td></tr>
+          <tr id="p03"><th scope="row">P03</th><td>Edge Skin</td><td>Hmm</td><td>Seed Shake</td></tr>
+          <tr id="p04"><th scope="row">P04</th><td>Mid Skin</td><td>Ooh</td><td>Stone Taps</td></tr>
+          <tr id="p05"><th scope="row">P05</th><td>Centre</td><td>Aah</td><td>Clap</td></tr>
+          <tr id="p06"><th scope="row">P06</th><td>Inner Skin</td><td>Hoo</td><td>Scrape</td></tr>
+          <tr id="p07"><th scope="row">P07</th><td>Outer Skin</td><td>Aww</td><td>Brush</td></tr>
+          <tr id="p08"><th scope="row">P08</th><td>Edge Stick</td><td>Undertone</td><td>Small Roarer</td></tr>
+          <tr id="p09"><th scope="row">P09</th><td>Hard Stick</td><td>Head Voice</td><td>Large Roarer</td></tr>
+        </tbody>
+      </table>
+      <p class="note">In Voice, the five pitched pads reuse the last vowel you played. In Material, hold a roarer pad to swing it outside or in the chamber.</p>
+    </section>
+    <section id="sequence">
+      <h2>Sequencer</h2>
+      <p>The LED alternates dim and bright when armed, dips on captured hits during recording and glows between hits during playback.</p>
+      <dl>
+        <div id="p10"><dt><span class="tag">P10</span> Arm, Record and Overdub</dt><dd>Tap to arm an empty layer. The first hit starts the take. Tap to close the loop, then tap to start or stop overdubbing. Hold P10 on a playing loop for about 0.6 seconds to mute it and tap to unmute.</dd></div>
+        <div><dt><span class="tag">P10 + Pad</span> Latch</dt><dd>On an empty, unarmed layer, hold P10 and tap a sound pad. A vowel or roarer sustains, or a drum or material strike repeats. Use Loop Speed to change the pulse. Hold P10 for about 0.6 seconds to stop the latch.</dd></div>
+        <div id="p11"><dt><span class="tag">P11</span> Erase</dt><dd>Hold P11 and a sound pad as its notes come around to erase those notes. To clear the selected layer, tap P11 and lift your finger. Within two seconds, press P11 again and hold for about three seconds until the rapid LED blink ends. This also works during overdub.</dd></div>
+        <div><dt><span class="tag">P10 + P11</span> Sí Phrases</dt><dd>In Voice, hold both pads for about two seconds to enter or leave phrase mode. The browser has a separate Sí Phrases button.</dd></div>
+      </dl>
+      <p>Each layer has its own loop length. In the <a href="./">browser instrument</a>, choose Tour to record a drum beat, a voice loop and a material loop. The P10 latch gesture is specific to the hardware.</p>
+    </section>
+  </div>
+</div>
+<p class="credit">Board diagram for Glór na Sí on the Simple Touch. See <a href="https://jonwaterschoot.github.io/simple-touch-labels/">Jon Waterschoot’s Simple Touch Labels</a> for printable overlays.</p>
+</main>
+<script>
+const theme = document.getElementById('theme');
+function labelTheme() {
+  theme.textContent = document.documentElement.dataset.theme === 'light' ? 'Dark Theme' : 'Light Theme';
+}
+labelTheme();
+theme.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('glor-theme', next);
+  labelTheme();
+});
+</script>
+</body>
+</html>

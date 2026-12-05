@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Glór na Sí</title>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.dataset.embed = 'true';</script>
+<style>
+:root{color-scheme:dark;--bg:#1b1e1c;--ink:#f0ebdf;--soft:#bdb9ae;--accent:#ed9c87;--edge:#777e75}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f0e6;--ink:#242521;--soft:#57554e;--accent:#8c332b;--edge:#746f62}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 system-ui,sans-serif}
+header{padding:16px max(16px,5vw);border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a,button{min-height:44px;display:inline-flex;align-items:center}
+button{background:transparent;color:var(--ink);border:0;padding:0;font:12px/1.3 system-ui,sans-serif;cursor:pointer}
+button span{min-inline-size:7.25em;padding:3px 5px;border:1px solid var(--edge);border-radius:4px;text-align:center}
+a{color:var(--accent);text-underline-offset:.18em}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+main{max-width:740px;margin:auto;padding:26px 18px 46px}
+h1{font:italic 400 clamp(36px,7vw,58px)/1 Georgia,serif;margin:16px 0}
+.manual-link{display:inline-flex;align-items:center;min-height:44px}
+h2{font:400 26px/1.3 Georgia,serif;margin:27px 0 4px}p{margin:8px 0}
+.credit{color:var(--soft)}
+:root[data-embed] header{display:none}
+:root[data-embed] main{padding:8px 12px 24px}
+:root[data-embed] main h1{font-size:34px}
+</style>
+<header><a href="./">Back to Instrument</a><button type="button" id="theme"><span>Light Theme</span></button></header>
+<main>
+<h1 lang="ga">Glór na Sí</h1>
+<p><strong>Voice of the Mound</strong></p>
+<p>What would it feel like to hear people sing and strike a drum inside Newgrange? I made Glór na Sí to explore that question. The ceremony and the voices that emerge from the mound are part of the work’s imagined story.</p>
+
+<p><a class="manual-link" href="./manual.html">Open the Hardware Manual</a></p>
+
+<h2>Playing the Mound</h2>
+<p>Set <strong>Play From</strong> to the chamber and play a sound. Set <strong>Listen</strong> outside to hear it from there. A recorded sound keeps the spot it was played from, so you can add a drum at the entrance while a voice plays back in the chamber.</p>
+<p>In Drum, the bottom row runs across the skin. P05 Centre sits in the middle, with edge hits at either end. The top row has the hoop, rimshot and stick hits.</p>
+<p>In Voice, sing a vowel first. Fourth Up, Fifth Up, Octave Up, Undertone and Head Voice all reuse the last vowel you played. In Material, hold either roarer pad to swing it, with Play From set outside or in the chamber.</p>
+<ol>
+  <li>Choose Voice, Drum or Material. Tap <strong>Sequence</strong> to arm an empty layer.</li>
+  <li>Play a pad to start recording. Tap Sequence again to close the loop. Tap it on a playing layer to add notes, and again to finish.</li>
+  <li>Switch layers to build another loop. Each layer keeps its own length and positions. <strong>Mute Loop</strong> silences the selected layer while it keeps its place.</li>
+</ol>
+<p>Tap <strong>Erase Pads</strong> and choose a pad to remove its notes from the selected loop. To erase the whole loop, choose <strong>Clear Layer</strong> and confirm. Tap <strong>Sound</strong> to pause or resume your session.</p>
+<p><strong>Motion</strong> is neutral at noon. Turn left for lower or darker movement and right for higher or brighter movement. Hold a Voice vowel and move the dial off centre to hear its pitch bend and its level pulse. On Drum it changes tuning and hardness, and on Material it changes size and force. Each layer remembers its own setting. The <strong>Motion Rate</strong> switch sets the rate for all three.</p>
+<p><strong>Loop Speed</strong> changes the selected loop’s playback rate. At noon (100%) it repeats at its recorded pace. The browser remembers a speed for each layer. On the board one knob sets the speed for all loops.</p>
+<p>In Voice, open <strong>Sí Phrases</strong> to speak over the loops you’ve made. Tap it again to return to the vowel pads.</p>
+
+<h2>The Mound and the Otherworld</h2>
+<p>“Voice of the Mound” is my reading of the title. In Irish folklore the <i lang="ga">aos sí</i>, often called the fairy folk in English, are associated with mounds and the Otherworld. That later tradition gives the instrument another way to imagine a voice coming from inside the stone.</p>
+<p><a href="https://www.focloir.ie/en/dictionary/nid/s%C3%AD">Sí in Foras na Gaeilge’s dictionary</a> · <a href="https://www.duchas.ie/en">The National Folklore Collection on Dúchas</a></p>
+
+<h2>Newgrange and the Excavation</h2>
+<p>Newgrange is a Neolithic passage tomb in Brú na Bóinne, County Meath. The instrument’s plan and west section draw on the excavation record published by Michael J. O’Kelly. At sunrise around the winter solstice, light enters through the roof-box and travels along the passage to the chamber.</p>
+<p><a href="https://www.worldheritageireland.ie/world-heritage-properties/bru-na-boinne/">Brú na Bóinne from World Heritage Ireland</a> · <a href="https://source.museum.ie/en-IE/Collections-Research/Irish-Antiquities-Division-Collections/Irish-Antiquities-Articles/The-Winter-solstice-at-Newgrange">The winter solstice and excavation at Newgrange</a></p>
+
+<h2>Why 110 Hz?</h2>
+<p>Robert Jahn, Paul Devereux and Michael Ibison reported strong low resonances in a group of ancient structures. Glór na Sí uses 110 Hz as one of its chamber resonances. The measurements inspired the instrument. The question of how sound figured in Neolithic ceremonies remains open.</p>
+<p>To hear the low ring, set Play From and Listen to the chamber, select Drum and tap Centre. Then move Listen towards the entrance and strike again. Headphones can make the change easier to hear.</p>
+<p><a href="https://doi.org/10.1121/1.414642">Acoustical Resonances of Assorted Ancient Structures</a> · <a href="https://www.cambridge.org/core/journals/antiquity/article/abs/preliminary-investigations-and-cognitive-considerations-of-the-acoustical-resonances-of-selected-archaeological-sites/D64ECE9DCBFEAE665001E2033D61A7D1">Devereux and Jahn on acoustics and interpretation</a></p>
+
+<h2>Credits</h2>
+<p class="credit">An instrument by Joe Holland at <a href="https://squarewave.studio/">SquareWave Studio</a>, developed during the 2026 <a href="https://www.synthux.academy/">Synthux Academy</a> residency.</p>
+</main>
+<script>
+const toggle = document.getElementById('theme');
+function setTheme(light) {
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  toggle.firstElementChild.textContent = light ? 'Dark Theme' : 'Light Theme';
+}
+setTheme(localStorage.getItem('glor-theme') === 'light');
+if (document.documentElement.dataset.embed) {
+  for (const link of document.querySelectorAll('a[href^="https:"], .manual-link')) {
+    link.target = '_blank';
+    link.rel = 'noopener';
+  }
+  window.addEventListener('message', event => {
+    if (event.origin === location.origin && event.source === parent && event.data?.type === 'glor-theme') {
+      setTheme(event.data.theme === 'light');
+    }
+  });
+}
+toggle.addEventListener('click', () => {
+  const light = document.documentElement.dataset.theme !== 'light';
+  setTheme(light);
+  localStorage.setItem('glor-theme', light ? 'light' : 'dark');
+});
+</script>

@@ -1,0 +1,1414 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glór na Sí</title>
+<script>if (localStorage.getItem('glor-theme') === 'light') document.documentElement.dataset.theme = 'light';</script>
+<style>
+
+:root {
+  color-scheme: dark;
+  --bg: #151816;
+  --chassis: #252925;
+  --deck: #202420;
+  --recess: #141814;
+  --display: #101612;
+  --ink: #f0ebdf;
+  --soft: #bdb9ae;
+  --accent: #ed9c87;
+  --accent-ink: #241b17;
+  --edge: #737b71;
+  --seam: #3b443c;
+  --key-face: #313831;
+  --key-edge: #616b61;
+  --knob-lit: #4a534a;
+  --knob-dim: #20251f;
+  --void: #0a0e0c;
+  --outline: #b2b9ad;
+  --shadow: #303b34;
+  --joint-line: #829087;
+  --recess-depth: #070a08;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #e4dfd4;
+  --chassis: #f4f0e6;
+  --deck: #ede8dc;
+  --recess: #ddd7c9;
+  --display: #e7e3d9;
+  --ink: #242521;
+  --soft: #57554e;
+  --accent: #8c332b;
+  --accent-ink: #fff3e8;
+  --edge: #746f62;
+  --seam: #c9c0af;
+  --key-face: #f4eee0;
+  --key-edge: #82796b;
+  --knob-lit: #f8f1e5;
+  --knob-dim: #d9cebc;
+  --void: #d7d2c6;
+  --outline: #3e463e;
+  --shadow: #c8cabc;
+  --joint-line: #69786f;
+  --recess-depth: #aaa89b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.3 system-ui,sans-serif; }
+button,select,input { font: inherit; color: inherit; }
+button,select { border: 1px solid var(--edge); background: var(--deck); border-radius: 5px; }
+button { cursor: pointer; min-height: 44px; }
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+.chassis {
+  width: min(1220px,calc(100% - 36px)); margin: 24px auto;
+  padding: 16px; border: 1px solid var(--edge); border-radius: 13px;
+  background: var(--chassis); box-shadow: 0 10px 30px #0003,inset 0 1px 0 #fff1;
+}
+.instrument-header {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; padding: 3px 4px 10px; border-bottom: 1px solid var(--seam);
+}
+.instrument-title h1 { margin: 0; font: italic 400 clamp(32px,4vw,53px)/1 Georgia,serif; }
+.instrument-title p { margin: 5px 0 0; color: var(--soft); font-size: 14px; }
+.header-actions { display: flex; align-items: center; gap: 4px; }
+.header-actions button {
+  min-height: 44px; min-width: 44px; padding: 0; border: 0;
+  background: transparent; color: var(--ink); font-size: 12px; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.header-chip {
+  display: inline-flex; min-height: 29px; justify-content: center; align-items: center;
+  gap: 5px; padding: 0 7px; border: 1px solid var(--edge); border-radius: 5px;
+}
+#audio-toggle .header-chip { font-weight: 650; }
+#audio-toggle .header-chip::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  border: 1px solid currentColor;
+}
+#audio-toggle[aria-pressed=true] .header-chip { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+#audio-toggle[aria-pressed=true] .header-chip::before { background: currentColor; }
+#audio-toggle:disabled { opacity: .62; }
+#theme .header-chip { min-inline-size: 7.2em; }
+#audio-error { margin: 8px 0 0; color: var(--accent); font-size: 13px; }
+#audio-error:empty { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+.help-sheet {
+  width: min(620px, calc(100% - 24px)); max-height: min(86dvh, 720px);
+  padding: 14px; border: 1px solid var(--edge); border-radius: 9px;
+  background: var(--chassis); color: var(--ink);
+}
+.help-sheet::backdrop { background: #080a08b8; }
+.help-head,.help-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.help-head h2 { margin: 0; font: 400 25px/1.1 Georgia,serif; }
+.help-sheet button { padding-inline: 10px; }
+.guide-frame { display: block; width: 100%; height: min(67dvh, 560px); border: 0; margin-top: 8px; }
+.tour-guide {
+  position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between;
+  align-items: center; gap: 12px; margin-top: 6px; padding: 8px 10px;
+  border: 1px solid var(--edge); border-inline-start: 3px solid var(--accent);
+  border-radius: 6px; background: var(--deck); box-shadow: 0 2px 6px #0003;
+}
+.tour-guide p { margin: 0; }
+#demo-step { font-weight: 650; font-size: .875rem; }
+#demo-cue { color: var(--soft); font-size: .8125rem; }
+.tour-actions { display: grid; grid-auto-flow: column; gap: 4px; flex-shrink: 0; }
+.tour-actions button { padding-inline: 9px; font-size: .8125rem; }
+#demo-next:enabled { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 650; }
+#demo-next:disabled { color: var(--soft); opacity: .7; cursor: default; }
+@media (max-width: 600px) { .tour-actions { grid-auto-flow: row; } }
+[data-tour-target],.pad-deck[data-tour-recording] #sequence { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+
+.surface { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 12px; padding-top: 12px; }
+.display,.panel { min-width: 0; }
+.display {
+  margin: 0; padding: 12px; border: 1px solid var(--seam); border-radius: 7px;
+  background: var(--display); box-shadow: inset 0 1px 6px #0004;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.drawing-header { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.drawing-header h2 { margin: 0; font: 400 clamp(22px,3vw,31px)/1.1 Georgia,serif; }
+.view-picker { display: inline-flex; gap: 3px; }
+.view-picker button { min-width: 44px; padding: 0; border: 0; background: transparent; font-size: 11px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.view-picker .view-chip { display: inline-flex; align-items: center; padding: 0 7px; min-height: 24px; border: 1px solid var(--edge); border-radius: 4px; background: var(--display); }
+.view-picker button[aria-pressed=true] .view-chip { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 650; }
+figure svg { width: 100%; display: block; overflow: visible; }
+.readout { font-size: 13px; }
+.readout { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--seam); }
+.marker-key { font-size: 14px; }
+.marker-key.next { color: var(--accent); }
+
+.panel { display: grid; align-content: start; gap: 10px; }
+.control-deck,.pad-deck { border: 1px solid var(--seam); border-radius: 7px; background: var(--deck); padding: 10px; }
+.control-deck {
+  display: grid; grid-template-columns: 39px minmax(0,1fr) 39px; gap: 8px;
+}
+.knob-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px 3px; align-content: start; }
+.knob,.fader {
+  margin: 0; min-width: 0; display: grid; justify-items: center; align-content: start; gap: 4px;
+  font-size: 12px; user-select: none; -webkit-user-select: none;
+}
+.knob { grid-template-rows: 2.3em 44px auto; align-items: center; }
+.knob > span { text-align: center; font-weight: 550; line-height: 1.12; }
+.knob > span { max-width: 100%; overflow-wrap: anywhere; }
+.knob { position: relative; touch-action: none; cursor: ns-resize; }
+.knob i {
+  display: block; width: 40px; height: 40px; position: relative; pointer-events: none;
+  border: 1px solid var(--edge); border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%,var(--knob-lit),var(--knob-dim) 70%);
+  box-shadow: 0 0 0 2px var(--recess),0 2px 3px #0004;
+  transform: rotate(var(--turn,0deg));
+}
+.knob i::before { content: ""; position: absolute; width: 2px; height: 10px; top: 3px; left: 18px; background: var(--ink); }
+.knob input {
+  position: absolute; opacity: .001; top: calc(2.3em + 4px);
+  width: 44px; height: 44px; margin: 0; touch-action: none; cursor: ns-resize;
+}
+.knob:focus-within i { outline: 2px solid var(--accent); outline-offset: 3px; }
+.knob output,.fader output { color: var(--soft); font: 11px/1.4 ui-monospace,monospace; }
+.layer-controls {
+  grid-column: 1 / -1; min-width: 0; align-self: start;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
+  border: 0; margin: 0; padding: 0;
+}
+.layer-controls.motion-rate { grid-column: span 2; }
+.motion-caption { grid-column: 1 / -1; margin: 1px 0 0; color: var(--soft); font-size: 11px; text-align: center; }
+.layer-controls legend { padding: 0; line-height: 2.3; font-size: 12px; font-weight: 550; }
+.layer-controls button { padding: 2px; font-size: 11px; }
+.layer-controls button[aria-pressed=true] {
+  background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 650;
+}
+.fader { gap: 4px; }
+.fader output { white-space: nowrap; font-size: 10px; }
+.fader > span {
+  min-height: 3.6em; max-width: 100%; display: grid; align-content: center;
+  text-align: center; font-weight: 650; line-height: 1.1;
+}
+.fader input {
+  writing-mode: vertical-lr; direction: rtl; appearance: none; -webkit-appearance: none;
+  width: 36px; height: 237px; margin: 0; touch-action: none; background: transparent; cursor: ns-resize;
+}
+.fader input::-webkit-slider-runnable-track {
+  width: 23px; height: 100%; border: 1px solid var(--seam); border-radius: 4px;
+  background: linear-gradient(90deg,var(--recess) 45%,var(--edge) 45%,var(--edge) 55%,var(--recess) 55%);
+}
+.fader input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 15px; margin: 0;
+  border: 1px solid var(--edge); border-radius: 3px; background: var(--key-face);
+  box-shadow: inset 0 2px var(--accent),0 2px 3px #0006;
+}
+.fader input::-moz-range-track { width: 22px; border: 1px solid var(--seam); border-radius: 4px; background: var(--recess); }
+.fader input::-moz-range-thumb { width: 22px; height: 14px; border: 1px solid var(--edge); border-radius: 3px; background: var(--accent); }
+.pad-deck { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pad-bank,.sequence-controls { display: grid; gap: 4px; }
+.pad-bank { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.sequence-controls { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+.sequence-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+.sequence-tools button { padding: 0 8px; font-size: 12px; }
+.sequence-tools p { font-size: 12px; color: var(--soft); margin: 0 auto 0 0; }
+.pad-deck[data-erase=true] .pad-bank .pad { border-color: var(--accent); }
+.pad:disabled,.sequence-tools button:disabled { opacity: .62; cursor: default; }
+.pad {
+  min-width: 0; min-height: 62px; padding: 5px 3px;
+  border-color: var(--key-edge); border-radius: 4px; background: var(--key-face);
+  color: var(--ink); font-size: 12px; line-height: 1.2; overflow-wrap: anywhere;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  touch-action: none; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 1px 0 #fff1,0 2px 0 var(--recess);
+}
+.pad span { color: var(--soft); font: 11px/1.15 ui-monospace,monospace; }
+.pad.utility { min-height: 46px; flex-direction: row; gap: 7px; background: var(--recess); }
+.pad.sequence { flex-direction: column; gap: 3px; }
+.pad.sequence .sequence-label { font: inherit; color: inherit; }
+.pad.sequence .sequence-state { font: 600 11px/1.15 system-ui,sans-serif; color: var(--soft); }
+.pad.sequence:is([data-state=armed],[data-state=overdubbing],[data-state=overdubbing-muted]) { border-color: var(--accent); }
+.pad.sequence:is([data-state=armed],[data-state=overdubbing],[data-state=overdubbing-muted]) .sequence-state { color: var(--accent); }
+.pad.sequence[data-state=recording] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pad.sequence[data-state=recording] span { color: inherit; }
+.pad[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.pad:focus-visible { position: relative; z-index: 1; }
+@media (max-width: 820px), (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .chassis { width: min(610px,calc(100% - 20px)); margin: 10px auto; padding: 9px; }
+  .surface { grid-template-columns: 1fr; gap: 9px; padding-top: 9px; }
+  .instrument-header { flex-wrap: wrap; padding: 3px 3px 6px; gap: 6px; }
+  .instrument-title p { font-size: 13px; }
+  .display { padding: 9px; }
+}
+@media (max-width: 600px) {
+  .instrument-title h1 { font-size: clamp(25px, 7.4vw, 36px); white-space: nowrap; }
+  .instrument-title p { font-size: 11px; margin-top: 3px; }
+  .header-actions button { font-size: 11px; }
+  .header-chip { padding-inline: 5px; }
+  .display { position: relative; padding: 5px 7px 6px; }
+  .drawing-header { position: absolute; top: 1px; left: 7px; z-index: 1; }
+  .drawing-header h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .readout { margin-top: 2px; padding-top: 4px; font-size: 12px; }
+  .panel { gap: 6px; }
+  .control-deck,.pad-deck { padding: 7px; }
+  .pad-deck { gap: 5px; }
+  .pad-bank .pad { min-height: 58px; }
+}
+@media (max-width: 360px) {
+  .chassis { width: calc(100% - 12px); padding: 7px; }
+  .control-deck,.pad-deck { padding: 7px; }
+  .control-deck { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 4px; }
+  .knob-grid { grid-template-columns: minmax(44px,.85fr) minmax(55px,1.15fr) minmax(55px,1.15fr) minmax(44px,.85fr); gap: 7px 1px; }
+  .knob,.fader,.pad { font-size: 11px; }
+  .knob > span { font-size: 10px; }
+  .fader input { width: 32px; }
+  .pad-bank { gap: 3px; }
+}
+
+.mark{stroke:var(--ink);fill:var(--bg);stroke-width:2.5;vector-effect:non-scaling-stroke}.mark .dot{fill:var(--ink)}.mark .dash{stroke:var(--accent);stroke-dasharray:3 2}
+.ground-outline{fill:none;stroke:var(--edge);stroke-width:1.6}
+.room-fill{fill:var(--void)}
+.room-edge{fill:none;stroke:var(--outline);stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.floor-edge{stroke-width:2}
+.wall-stones{fill:var(--shadow);stroke:var(--joint-line);stroke-width:1.35;opacity:.87;stroke-linejoin:round}
+.wall-stones path:nth-child(3n){fill:var(--deck)}
+.corbel-stones{fill:none;stroke:var(--joint-line);stroke-width:1.25;opacity:.42;stroke-linejoin:round}
+.stone-faces,.recess-detail{fill:none;stroke:var(--joint-line);stroke-width:1.35;opacity:.66;stroke-linecap:round}
+.lintel-slab{fill:var(--shadow);stroke:var(--outline);stroke-width:1.9;stroke-linejoin:round}
+.recess-back{fill:var(--recess-depth);stroke:var(--joint-line);stroke-width:1.6}
+.recess-stone{fill:var(--shadow);stroke:var(--joint-line);stroke-width:1.4;stroke-linejoin:round}
+.entry-stone{fill:var(--shadow);stroke:var(--outline);stroke-width:1.8}
+.plan-stone-band{fill:none;stroke:var(--shadow);stroke-width:13;stroke-linejoin:round}
+.plan-edge{stroke-width:2.2}
+.plan-basins{fill:var(--shadow);stroke:var(--joint-line);stroke-width:1.4}
+.axis{fill:none;stroke:var(--joint-line);stroke-width:1;stroke-dasharray:4 6}
+#plan-map { overflow: hidden; }
+.plan-kerb{fill:none;stroke:var(--outline);stroke-opacity:.82;stroke-width:2;vector-effect:non-scaling-stroke}
+.plan-kerb-stones{fill:none;stroke:var(--outline);stroke-opacity:.72;stroke-width:3.5;stroke-dasharray:19 4 13 3 23 5;vector-effect:non-scaling-stroke}
+.plan-contours{fill:none;stroke:var(--outline);opacity:.36}
+.plan-contours path{stroke-width:.7;vector-effect:non-scaling-stroke}
+.plate-labels{fill:var(--soft);font:22px system-ui,sans-serif}
+.plate-labels text{paint-order:stroke;stroke:var(--display);stroke-width:5;stroke-linejoin:round}
+.plate-labels path{fill:none;stroke:var(--outline);stroke-opacity:.72;stroke-width:.75;vector-effect:non-scaling-stroke}
+.plate-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 2px;color:var(--soft);font-size:12px}
+.carvings-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 7px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.carvings-thumb { display: none; }
+.carvings-k1 { display: none; }
+@media (min-width: 821px) {
+  #plan-drawing:not([hidden]) ~ .plate-footer .carvings-open {
+    min-height: 62px;
+    gap: 9px;
+    padding: 4px 10px 4px 5px;
+    border: 1px solid var(--seam);
+    background: var(--deck);
+    text-align: left;
+    text-decoration: none;
+  }
+  #plan-drawing:not([hidden]) ~ .plate-footer .carvings-thumb {
+    display: block;
+    width: 69px;
+    height: 48px;
+    border-radius: 3px;
+  }
+  #plan-drawing:not([hidden]) ~ .plate-footer .carvings-k1 {
+    display: block;
+    font-weight: 650;
+  }
+  #plan-drawing:not([hidden]) ~ .plate-footer .carvings-action {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .23em;
+  }
+}
+.carving-crop { position: relative; overflow: hidden; border-radius: 3px; }
+.carving-crop img {
+  position: absolute;
+  display: block;
+  width: var(--plate-width);
+  max-width: none;
+  height: auto;
+  left: var(--plate-left);
+  top: var(--plate-top);
+}
+.carvings-plate { margin: 12px 0 16px; }
+.carvings-plate figcaption { margin-top: 6px; color: var(--soft); font-size: .875rem; }
+.carvings-reference { margin: 10px 0 0; color: var(--soft); font-size: .8125rem; }
+.carvings-reference a { color: var(--accent); text-underline-offset: .23em; }
+.plate-name.is-plan{display:none}
+#plan-drawing:not([hidden]) ~ .plate-footer .is-plan{display:inline}
+#plan-drawing:not([hidden]) ~ .plate-footer .is-section{display:none}
+.model-scale{width:16.39%;min-width:0;flex:none}
+.scale-marks{display:block;height:5px;border:1px solid currentColor;background:linear-gradient(to right,currentColor 0 20%,transparent 20% 40%,currentColor 40% 60%,transparent 60% 80%,currentColor 80% 100%)}
+.scale-labels{display:flex;justify-content:space-between;gap:2px;white-space:nowrap;font:10px/1.4 ui-monospace,monospace}
+@media(max-width:600px){.plate-labels{font-size:26px}.plate-footer{font-size:11px}}
+.plan-marker .glyph > :not(.dot){stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.plan-marker.next path{fill:none;stroke:var(--accent);stroke-dasharray:4 2}
+.mark>path:first-child{stroke-width:1.3}
+.plan-uprights{fill:var(--shadow);stroke:var(--joint-line);stroke-width:1.4;opacity:.86}
+.mark > path:first-child{stroke-dasharray:3 2}
+</style>
+<main class="chassis">
+<header class="instrument-header">
+  <div class="instrument-title"><h1 lang="ga">Glór na Sí</h1><p>Voice of the Mound</p></div>
+  <div class="header-actions">
+    <button type="button" id="audio-toggle" aria-pressed="false" aria-describedby="audio-status"><span class="header-chip">Sound</span></button>
+    <button type="button" id="about-open"><span class="header-chip">About</span></button>
+    <button type="button" id="demo-open"><span class="header-chip">Tour</span></button>
+    <button type="button" id="theme"><span class="header-chip">Light Theme</span></button>
+  </div>
+  <span id="audio-status" class="sr-only" role="status">Sound off</span>
+</header>
+<div class="tour-guide" id="tour-guide" role="region" aria-label="Instrument Tour" hidden>
+  <div role="status"><p id="demo-step"></p><p id="demo-cue"></p></div>
+  <div class="tour-actions">
+    <button type="button" id="demo-next" hidden disabled>Continue</button>
+    <button type="button" id="demo-stop">Stop Tour</button>
+  </div>
+</div>
+<p class="sr-only" id="demo-result" role="status"></p>
+<span id="sequence-announcement" class="sr-only" role="status">Sequence Sound Off</span>
+<p id="audio-error" role="alert"></p>
+<div class="surface">
+<figure class="display">
+<div class="drawing-header"><h2>Newgrange</h2><div class="view-picker" role="group" aria-label="Drawing view">
+  <button type="button" data-view="side" aria-pressed="true" aria-controls="side-drawing"><span class="view-chip">Section</span></button>
+  <button type="button" data-view="plan" aria-pressed="false" aria-controls="plan-drawing"><span class="view-chip">Plan</span></button>
+</div></div>
+<div id="side-drawing">
+<svg viewBox="0 0 912 330" role="img" aria-labelledby="side-title">
+<title id="side-title">West section of Newgrange, showing the entrance stone, roof-box lintel, ascending passage and corbelled chamber.</title>
+<defs>
+  <path id="section-envelope" d="M107 259
+    C135 265 175 255 210 252 C248 247 280 240 311 238 C344 236 367 231 395 231
+    C422 232 447 216 470 207 Q495 195 519 194 C550 196 582 190 610 181
+    C641 172 657 148 678 126 Q701 110 711 92 C721 73 732 66 749 65
+    Q765 63 777 73 Q787 83 798 106 Q811 130 833 140 L865 159
+    Q881 165 891 175 Q896 182 893 197 L886 253
+    L834 257 L772 262 L675 269 L572 281 L467 294 L367 300 L273 301 L189 302 L107 303Z"/>
+  <clipPath id="section-clip"><use href="#section-envelope"/></clipPath>
+</defs>
+<path class="ground-outline" d="M0 319 Q59 304 107 303 L107 250 Q128 235 150 232
+  Q164 226 185 228 Q204 212 223 208 Q252 190 266 174 Q278 169 291 154
+  Q316 136 338 127 C373 113 407 103 446 96 Q491 83 529 79
+  Q579 71 610 55 Q640 41 660 30 Q679 19 708 23 Q759 36 796 36 Q849 38 912 35"/>
+<use href="#section-envelope" class="room-fill"/>
+<g clip-path="url(#section-clip)">
+  <g class="corbel-stones">
+    <path d="M729 82l9-7 14-4 16 3 10 6-7 6-21 2-18-2z M724 94l12-8 22 3 16-3 9 5-8 8-33 1-16-3z M773 97l10-6 7 5 8 13-16 1-12-7z"/>
+    <path d="M709 115l11-13 16-2 11 5-4 6-11 7-22 2z M744 110l11-10 15 3 7 7-6 7-17 2-10-3z M775 119l7-8 16 1 11 8-3 5-20 3z"/>
+    <path d="M696 131l7-9 12-2 15 1 7 4-9 8-26 1z M733 133l6-9 11-5 19 2 12 6-7 7-24 4z M776 138l10-8 12-2 10-3 12 10-5 6-26 4z"/>
+    <path d="M681 149l9-12 16-1 14 2 5 6-11 7-19 3z M717 153l7-9 17-4 14 1 10 7-8 8-23 3z M762 157l8-9 16-3 19 1 10 5-5 8-25 3z M811 154l9-10 15 3 13 7-3 7-19 4z"/>
+    <path d="M660 164l18-10 17 2 13-2 12 7-5 8-29 4-27-1z M705 177l12-10 18-5 17 1 11 6-5 8-16 4-25-1z M756 179l8-10 18-5 23 1 12 7-7 7-25 6z M810 179l9-13 19-4 22 6 8 8-7 6-27 1z M863 183l8-11 12 8 7 9-17 6-12-5z"/>
+    <path d="M620 185l19-8 16-4 22 2 7 5-12 9-33 5z M666 197l11-9 21-5 18 3 10 5-9 9-26 4z M717 201l11-14 22-4 18 5 3 8-20 9-22 3z M764 202l11-12 23-5 20 3 10 6-5 9-23 3-24 2z M824 202l12-14 21-2 19 4 13 8-7 9-29 3z"/>
+    <path d="M532 201l23-5 19 1 16-2 12 4-11 6-22 4-27-2z M579 213l17-8 18-2 18 2 7 6-11 8-20 2z M623 201l18-7 23-2 10 6-9 8-29 5z M648 222l9-12 22-6 20 3 11 9-11 7-26 4z M694 229l10-11 22-7 15 3 10 7-10 9-22 3z M818 223l13-10 21-2 16 3 17-4 4 8-13 9-33 1z"/>
+    <path d="M138 265l14-7 20-3 15 3-7 5-27 5z M196 256l15-5 17 2 11 4-11 4-23 2z M253 249l16-6 14 2 8 4-11 5-22 1z M309 244l14-7 22 1 13 4-17 7-23-1z M368 242l13-9 25 1 9 5-12 5-26 2z M420 234l16-7 21-3 12 3-11 7-27 4z M465 219l17-10 27-7 14 2 8 4-9 8-31 6z M516 228l16-10 24-3 17 1 7 6-14 8-28 4z"/>
+  </g>
+  <g class="wall-stones">
+    <path d="M108 303l5-24 4-16 12-6 15 1 8 8 2 11-4 25z"/>
+    <path d="M156 302l4-23-2-15 7-6 15-3 12 4 5 12-4 29z"/>
+    <path d="M197 302l2-16 1-23 7-7 11 1 6 8-3 35z"/>
+    <path d="M223 302l3-33 5-13 12-7 10 3 3 13-2 36z"/>
+    <path d="M258 301l1-17 4-26 5-10 8-4 6 7-2 24 1 25z"/>
+    <path d="M285 301l-1-29 3-22 10-7 14-3 8 6 5 12-3 41z"/>
+    <path d="M325 300l2-31-3-18 5-8 11-5 13 3 5 13-1 44z"/>
+    <path d="M358 300l3-20-2-19 6-13 6-6 9 1 4 12 1 42z"/>
+    <path d="M387 298l-1-26 3-24 11-9 15-1 8 6-1 14 4 37z"/>
+    <path d="M428 296l-3-27 4-26 7-8 14-4 16 3 5 12-6 47z"/>
+    <path d="M468 294l5-29 2-24 7-10 10-2 6 4 3 49-3 8z"/>
+    <path d="M501 291l3-50 6-8 8 2 7 15 2 36z"/>
+    <path d="M528 288l-1-32 2-18 10-10 13-8 11 2 5 11-4 19 3 31z"/>
+    <path d="M568 282l-3-30 3-14 10-12 11-1 7 9 3 44z"/>
+    <path d="M600 279l-2-26 4-21 8-10 12-6 9 4 3 15-5 40z"/>
+    <path d="M631 275l5-27 1-22 11-15 11-3 7 7 4 54z"/>
+    <path d="M671 270l-1-18 5-29 8-14 11-6 13 5 3 19-4 40z"/>
+    <path d="M708 267l4-26 2-37 6-9 10-4 10 3 5 15-4 55z"/>
+    <path d="M819 259l-4-28 2-19 12-8 14 1 7 9 4 14-4 29z"/>
+    <path d="M852 257l4-20-3-14 6-13 11-3 14 4 5 14-3 29z"/>
+  </g>
+  <g class="stone-faces">
+    <path d="M121 273l9-8 10 1 M164 266l13-4 8 3 M204 265l4 8 M234 268l5-9 9-4 M266 263l-2 12 M294 252l13-7 7 5 M332 256l8-9 10 1 M398 253l7-8 12 2 M439 244l11-6 12 4 M479 244l7-9 8 3 M540 246l9-13 10-6 M605 246l8-15 10-8 M647 229l8-12 5-4 M680 223l9-10 7-4 M720 222l3-16 10-8 M835 212l9 7 M866 216l11 1 4 8"/>
+  </g>
+  <g class="section-recess">
+    <title>Side recess of the cruciform chamber</title>
+    <path class="recess-back" d="M740 263l3-45 3-24 15-9 19-3 22 4 12 11 5 61z"/>
+    <path class="recess-stone" d="M742 263l1-23 2-33 8-12 10 3 3 61z"/>
+    <path class="recess-stone" d="M799 259l-2-32 3-22 7-11 9 5 4 20-2 39z"/>
+    <path class="recess-stone" d="M745 196l6-8 16-5 24 1 18 5 6 8-22 4-28-1z"/>
+    <path class="recess-detail" d="M765 256l1-32 5-20 22-2 7 13 2 34 M772 255q13-9 32-3 M774 251q7-5 17-3"/>
+  </g>
+</g>
+<use href="#section-envelope" class="room-edge"/>
+<polyline class="room-edge floor-edge" id="section-floor" points="28,317 74,304 107,303 189,302 273,301 367,300 467,294 572,281 675,269 772,262 834,257 886,253"/>
+<path class="entry-stone" d="M48 313 Q35 306 36 291 Q40 274 48 274 Q59 279 61 292 Q63 304 53 314Z"/>
+<g class="roof-box">
+  <path class="lintel-slab" d="M170 220l8-6 19-4 13 2-6 5-20 6z"/>
+  <path class="stone-faces" d="M173 226l15-4 11-1-4 7-22 3 M184 215l10-2 7 1"/>
+</g>
+<g class="plate-labels" aria-hidden="true">
+  <path d="M47 272V236H84 M363 246L343 205H311 M755 62L778 15H884"/>
+  <path d="M190 215L220 150H246"/>
+  <text x="88" y="242">Entrance Stone</text>
+  <text x="253" y="156">Roof-box Lintel</text>
+  <text x="306" y="211" text-anchor="end">Passage</text>
+  <text x="884" y="13" text-anchor="end">Corbelled Chamber</text>
+</g>
+<g class="mark" id="listener"><path d="M0 0v-27"/><g class="glyph"><circle cy="-37" r="10"/><circle class="dot" cy="-37" r="3"/></g></g>
+<g class="mark next" id="place"><path d="M0 0v-27"/><g class="glyph"><path class="dash" d="M0 -47l10 10-10 10-10-10z"/></g></g>
+</svg></div>
+<div id="plan-drawing" hidden>
+<svg id="plan-map" viewBox="0 0 912 330" role="img" aria-labelledby="plan-title">
+<title id="plan-title">Detail of Newgrange from the entrance stone to the chamber, with the kerb and surrounding contours.</title>
+<!-- Local contours follow the rotated survey plate. Its entrance and chamber are registered to the model. -->
+<g aria-hidden="true" transform="translate(63.3 0) scale(.91 1)">
+  <g class="plan-contours">
+    <!-- Ground outside the kerb. -->
+    <path d="M-34 -170 C-77 -72 -77 37 -49 109 Q-36 143 -8 154 M-18 221 Q-47 265 -45 315 Q-47 402 -59 464"/>
+    <path d="M-10 -170 C-52 -76 -47 37 -28 107 Q-23 132 4 143 M3 212 Q-27 260 -29 312 Q-35 394 -36 462"/>
+    <path d="M7 -170 C-18 -91 -20 -9 -9 67 Q-5 104 17 126 M22 213 Q-2 250 -9 293 Q-25 368 -18 463"/>
+    <!-- Slope between the entrance and the centre of the mound. -->
+    <path d="M49 -177 C39 -113 41 -52 54 13 C59 53 64 70 84 89 C110 107 117 134 103 159 C85 185 62 201 54 233 C40 283 37 327 28 372 Q24 416 38 464"/>
+    <path d="M69 -177 C56 -91 66 -23 81 28 C92 64 115 83 127 105 Q140 129 125 154 C107 185 84 205 76 240 Q55 312 51 375 Q47 419 58 464"/>
+    <path d="M101 -177 C105 -96 115 -39 132 4 C152 57 174 92 178 120 C186 148 167 169 148 196 C114 236 103 281 96 325 Q87 391 103 464"/>
+    <path d="M140 -177 C144 -106 149 -52 163 -11 Q175 33 190 69 Q214 122 188 155 C147 213 140 250 130 286 Q118 359 127 464"/>
+    <path d="M179 -177 C185 -97 195 -47 210 1 Q222 41 228 79 Q232 111 218 150 C199 174 185 212 180 250 Q150 330 150 464"/>
+    <path d="M218 -177 C225 -100 225 -51 236 -10 Q250 54 249 98 Q253 128 231 166 C212 200 207 221 203 250 Q182 325 194 464"/>
+    <path d="M259 -177 C261 -105 258 -47 268 -1 Q279 53 277 97 C275 134 254 155 240 198 C220 252 219 337 220 464"/>
+    <path d="M296 -177 C294 -103 296 -47 307 1 Q316 53 310 114 C309 153 286 192 282 230 C273 288 284 330 263 390 Q255 427 252 464"/>
+    <path d="M334 -177 C333 -107 337 -52 341 -6 C347 37 344 66 352 100 C360 130 342 160 346 186 C352 213 338 249 326 282 C314 318 304 352 304 388 L309 464"/>
+    <path d="M367 -177 C348 -106 358 -60 362 -5 C370 47 361 88 375 127 C381 150 376 175 388 197 C405 231 366 286 352 323 C333 366 333 416 335 464"/>
+    <path d="M401 -177 C374 -115 384 -60 394 -15 C401 32 417 68 432 104 C449 144 460 187 443 226 C424 268 397 296 381 337 C367 370 361 408 365 464"/>
+    <path d="M507 -177 C519 -115 531 -58 536 8 C544 50 546 94 555 128 Q565 177 538 220 C509 269 469 306 447 351 Q422 398 405 464"/>
+    <path d="M598 -177 C579 -129 595 -78 601 -31 C608 19 621 52 621 102 Q622 153 602 200 C577 251 549 270 516 314 C479 367 461 408 454 464"/>
+    <path d="M657 -177 C587 -106 661 -53 656 18 C651 59 647 86 644 119 C638 176 634 218 641 261 C647 300 665 349 670 395 Q678 435 654 464"/>
+    <path d="M745 -177 C730 -110 655 -92 687 -47 C701 -24 683 23 684 65 C684 103 668 152 672 195 Q676 254 694 305 C716 373 703 419 714 464"/>
+    <!-- Local hollows around the chamber and below the passage. -->
+    <path d="M474 464 C476 416 501 373 523 335 C543 302 569 262 583 283 C598 307 593 345 606 379 C618 418 602 438 579 455"/>
+    <path d="M799 -176 C816 -144 798 -121 823 -106 C854 -90 895 -132 949 -127"/>
+    <path d="M978 -50 C922 -28 888 -37 854 8 C822 50 788 78 794 119 C799 150 827 176 874 192 C911 206 949 206 978 235"/>
+    <path d="M781 464 C823 447 837 416 867 382 C898 342 924 344 977 333"/>
+    <path d="M871 464 C897 431 939 422 978 421"/>
+  </g>
+  <path id="mound-boundary" class="plan-kerb" d="M12 -180 C22 -137 26 -102 20 -71 C14 -42 29 -22 34 5 C37 37 35 64 43 94 L46 124 M55 174 C58 194 57 211 50 233 C40 270 19 286 20 324 C14 359 27 382 33 409 L45 471"/>
+  <use href="#mound-boundary" class="plan-kerb-stones"/>
+</g>
+<path class="room-fill" d="M107 141
+ Q126 137 157 138 L197 140 Q216 137 230 132
+ Q245 130 259 135 L283 137 Q303 140 322 135
+ Q339 129 360 136 L390 139 Q407 141 433 135
+ Q452 129 471 133 L499 139 Q516 143 536 138
+ Q554 132 570 134 L600 139 Q623 146 642 137
+ Q655 132 670 131 Q682 128 684 111
+ Q682 97 690 89 Q701 84 701 69 L699 49
+ Q692 32 700 25 Q716 20 731 28
+ Q742 36 742 58 Q739 75 751 89
+ Q763 103 769 116 Q776 124 794 119
+ Q812 114 827 105 Q849 100 883 105 L899 112
+ Q905 134 899 157 Q892 170 866 170 L824 167
+ Q800 166 788 179 Q773 190 783 207
+ Q793 223 793 241 L787 266 Q768 276 745 269
+ Q735 259 739 242 Q741 219 733 205
+ Q722 190 709 188 Q697 186 684 178
+ Q668 171 650 172 Q630 169 617 177
+ Q599 180 584 174 Q564 168 546 175
+ Q530 180 510 175 L476 171 Q453 164 437 173
+ Q421 180 401 175 L369 169 Q351 166 333 170
+ Q312 174 296 171 L272 165 Q252 162 231 169
+ Q212 175 194 173 L165 171 Q135 174 107 170Z"/>
+<path class="plan-stone-band" d="M107 141
+ Q126 137 157 138 L197 140 Q216 137 230 132
+ Q245 130 259 135 L283 137 Q303 140 322 135
+ Q339 129 360 136 L390 139 Q407 141 433 135
+ Q452 129 471 133 L499 139 Q516 143 536 138
+ Q554 132 570 134 L600 139 Q623 146 642 137
+ Q655 132 670 131 Q682 128 684 111
+ Q682 97 690 89 Q701 84 701 69 L699 49
+ Q692 32 700 25 Q716 20 731 28
+ Q742 36 742 58 Q739 75 751 89
+ Q763 103 769 116 Q776 124 794 119
+ Q812 114 827 105 Q849 100 883 105 L899 112
+ Q905 134 899 157 Q892 170 866 170 L824 167
+ Q800 166 788 179 Q773 190 783 207
+ Q793 223 793 241 L787 266 Q768 276 745 269
+ Q735 259 739 242 Q741 219 733 205
+ Q722 190 709 188 Q697 186 684 178
+ Q668 171 650 172 Q630 169 617 177
+ Q599 180 584 174 Q564 168 546 175
+ Q530 180 510 175 L476 171 Q453 164 437 173
+ Q421 180 401 175 L369 169 Q351 166 333 170
+ Q312 174 296 171 L272 165 Q252 162 231 169
+ Q212 175 194 173 L165 171 Q135 174 107 170Z"/>
+<g class="plan-uprights"><path d="M108.8,140.8 Q118.8,141.5 128.2,138.2 Q127.2,130.7 117.3,130.6 Q107.8,133.0 108.8,140.8Z"/><path d="M133.2,138.0 Q143.2,140.0 153.2,138.0 Q153.2,127.1 143.2,125.0 Q133.2,126.7 133.2,138.0Z"/><path d="M163.4,138.3 Q178.5,141.1 193.8,139.8 Q194.3,130.6 179.1,128.1 Q163.9,128.8 163.4,138.3Z"/><path d="M198.7,139.7 Q207.2,140.1 215.1,136.6 Q212.5,123.4 203.9,122.4 Q196.1,126.0 198.7,139.7Z"/><path d="M220.5,135.4 Q229.4,135.3 237.3,131.4 Q235.4,123.2 226.6,123.7 Q218.5,126.9 220.5,135.4Z"/><path d="M242.2,131.6 Q248.8,135.0 256.2,134.4 Q257.7,127.0 251.0,124.2 Q243.7,124.0 242.2,131.6Z"/><path d="M260.9,135.2 Q270.8,138.0 281.1,136.8 Q282.0,126.0 272.1,123.0 Q261.9,123.9 260.9,135.2Z"/><path d="M286.2,137.0 Q296.2,139.0 306.2,137.0 Q306.2,127.8 296.2,126.0 Q286.2,127.4 286.2,137.0Z"/><path d="M314.3,136.2 Q324.9,136.3 334.8,132.4 Q332.4,119.2 321.7,118.6 Q311.8,122.5 314.3,136.2Z"/><path d="M338.8,132.3 Q347.5,135.9 356.8,135.4 Q358.2,127.2 349.5,124.0 Q340.3,123.7 338.8,132.3Z"/><path d="M363.2,136.4 Q373.8,139.5 384.8,138.8 Q385.7,131.2 375.0,128.6 Q364.1,128.6 363.2,136.4Z"/><path d="M391.2,139.0 Q400.3,141.0 409.4,139.0 Q409.4,128.1 400.3,126.0 Q391.2,127.7 391.2,139.0Z"/><path d="M414.8,138.7 Q424.4,139.0 433.2,135.3 Q431.6,126.2 422.0,126.2 Q413.0,129.3 414.8,138.7Z"/><path d="M437.4,134.6 Q445.1,135.5 452.2,132.4 Q450.2,119.1 442.4,117.7 Q435.3,120.9 437.4,134.6Z"/><path d="M457.9,132.3 Q464.5,135.1 471.6,133.8 Q472.5,125.5 465.8,123.1 Q458.8,123.7 457.9,132.3Z"/><path d="M475.1,134.4 Q484.8,138.3 495.4,138.3 Q496.8,130.9 486.9,127.5 Q476.6,126.7 475.1,134.4Z"/><path d="M501.9,139.2 Q511.3,142.0 521.1,140.8 Q522.0,130.0 512.6,127.1 Q502.8,128.0 501.9,139.2Z"/><path d="M526.5,140.0 Q534.7,139.9 541.9,135.8 Q539.5,126.9 531.3,127.3 Q524.0,130.8 526.5,140.0Z"/><path d="M547.0,134.9 Q557.6,136.5 568.0,134.1 Q567.5,120.7 556.9,118.5 Q546.4,121.0 547.0,134.9Z"/><path d="M572.9,134.5 Q581.4,137.9 590.6,137.4 Q592.0,129.2 583.4,126.1 Q574.3,125.9 572.9,134.5Z"/><path d="M598.0,138.5 Q607.3,141.6 617.0,140.8 Q617.9,133.3 608.6,130.7 Q598.9,130.7 598.0,138.5Z"/><path d="M620.8,140.7 Q630.2,141.1 638.8,137.6 Q636.9,126.8 627.6,126.3 Q618.9,129.5 620.8,140.7Z"/><path d="M645.4,136.3 Q657.0,135.8 667.8,131.5 Q665.8,122.4 654.3,123.1 Q643.4,126.9 645.4,136.3Z"/><path d="M672.2,127.8 Q678.8,121.9 682.0,113.8 Q671.0,106.1 664.0,111.6 Q660.8,119.8 672.2,127.8Z"/><path d="M684.2,109.9 Q687.5,104.4 686.8,98.1 Q678.5,96.4 675.7,101.9 Q675.7,108.1 684.2,109.9Z"/><path d="M688.7,93.9 Q695.6,85.2 699.0,74.6 Q692.4,71.1 685.9,80.0 Q681.8,90.2 688.7,93.9Z"/><path d="M700.7,67.3 Q701.9,58.4 699.2,49.8 Q688.3,50.8 687.0,59.7 Q689.4,68.3 700.7,67.3Z"/><path d="M699.1,46.2 Q701.5,37.3 699.9,28.2 Q690.6,27.8 688.5,36.7 Q689.5,45.7 699.1,46.2Z"/><path d="M702.6,24.9 Q711.5,26.5 720.2,24.1 Q719.6,10.7 710.7,8.5 Q702.0,11.0 702.6,24.9Z"/><path d="M724.4,25.6 Q728.5,30.8 734.9,32.6 Q739.6,25.6 735.2,20.8 Q729.2,18.4 724.4,25.6Z"/><path d="M737.4,35.9 Q737.5,46.4 741.6,56.1 Q749.0,54.5 748.3,44.2 Q745.1,34.3 737.4,35.9Z"/><path d="M742.2,60.4 Q741.0,68.0 743.7,75.2 Q754.6,74.1 755.9,66.5 Q753.5,59.3 742.2,60.4Z"/><path d="M746.1,81.0 Q749.4,89.4 756.0,95.5 Q763.6,90.3 760.1,82.0 Q754.0,75.6 746.1,81.0Z"/><path d="M758.3,98.9 Q762.9,109.4 770.8,117.6 Q781.9,110.2 777.8,99.4 Q769.9,91.2 758.3,98.9Z"/><path d="M775.4,120.8 Q783.6,122.0 791.4,119.2 Q790.6,110.8 782.4,110.0 Q774.5,112.1 775.4,120.8Z"/><path d="M796.5,117.9 Q804.8,117.3 811.9,113.0 Q809.6,105.8 801.5,106.9 Q794.1,110.4 796.5,117.9Z"/><path d="M817.0,111.3 Q828.2,109.4 838.0,103.7 Q834.3,93.4 823.1,95.3 Q813.2,100.6 817.0,111.3Z"/><path d="M842.5,103.0 Q850.3,105.0 858.1,103.0 Q858.1,93.8 850.3,92.0 Q842.5,93.4 842.5,103.0Z"/><path d="M864.5,103.3 Q872.7,106.1 881.2,104.8 Q882.5,91.5 874.3,88.1 Q865.8,89.5 864.5,103.3Z"/><path d="M884.3,105.6 Q889.7,110.1 896.8,111.0 Q900.1,103.3 894.5,99.1 Q887.8,97.6 884.3,105.6Z"/><path d="M899.2,114.9 Q898.0,124.6 900.8,134.1 Q908.4,133.5 909.0,123.7 Q907.0,114.2 899.2,114.9Z"/><path d="M900.5,139.4 Q897.5,146.4 898.4,154.1 Q909.2,155.6 912.3,148.5 Q911.7,141.0 900.5,139.4Z"/><path d="M109.0,170.2 Q119.7,169.5 130.0,172.8 Q129.1,180.3 118.4,180.4 Q108.1,178.0 109.0,170.2Z"/><path d="M136.0,172.8 Q148.0,170.0 160.4,171.3 Q161.0,182.2 149.0,185.0 Q136.6,184.0 136.0,172.8Z"/><path d="M169.6,171.3 Q180.8,170.1 191.7,172.8 Q191.0,182.1 179.9,183.1 Q169.0,180.9 169.6,171.3Z"/><path d="M195.6,173.0 Q203.4,171.0 211.2,173.0 Q211.2,186.4 203.4,189.0 Q195.6,186.9 195.6,173.0Z"/><path d="M216.0,172.5 Q222.4,169.0 229.6,169.3 Q231.6,177.5 225.1,180.7 Q218.0,181.0 216.0,172.5Z"/><path d="M234.7,168.4 Q242.4,165.0 250.8,165.6 Q252.1,173.0 244.3,175.8 Q236.0,176.1 234.7,168.4Z"/><path d="M256.1,165.1 Q267.1,163.5 277.9,165.9 Q277.5,176.8 266.5,178.5 Q255.6,176.4 256.1,165.1Z"/><path d="M282.8,166.7 Q291.8,167.0 299.8,171.2 Q297.4,180.1 288.5,179.6 Q280.3,176.0 282.8,166.7Z"/><path d="M307.3,171.7 Q317.4,168.9 327.8,170.2 Q328.8,183.6 318.8,186.9 Q308.3,185.6 307.3,171.7Z"/><path d="M331.7,169.7 Q339.5,166.2 348.1,166.6 Q349.6,174.8 341.7,177.9 Q333.3,178.2 331.7,169.7Z"/><path d="M353.6,166.5 Q362.8,166.1 371.2,169.7 Q369.9,177.1 360.8,176.9 Q352.2,174.2 353.6,166.5Z"/><path d="M377.5,170.8 Q387.6,170.6 397.1,174.3 Q395.2,185.0 385.0,185.3 Q375.5,181.9 377.5,170.8Z"/><path d="M402.8,175.1 Q412.1,173.5 421.2,175.9 Q420.8,185.2 411.5,186.5 Q402.3,184.6 402.8,175.1Z"/><path d="M425.3,175.3 Q431.7,171.2 439.3,170.8 Q443.4,183.7 437.1,188.3 Q429.5,188.6 425.3,175.3Z"/><path d="M445.4,169.4 Q453.0,165.9 461.3,166.3 Q462.9,174.6 455.2,177.7 Q447.0,177.9 445.4,169.4Z"/><path d="M464.8,166.6 Q473.9,167.4 481.9,172.0 Q479.6,179.2 470.6,177.9 Q462.4,174.0 464.8,166.6Z"/><path d="M488.1,173.4 Q498.7,172.6 508.9,175.8 Q507.7,186.6 497.0,187.5 Q486.8,184.6 488.1,173.4Z"/><path d="M514.0,176.3 Q520.9,175.0 527.3,177.7 Q526.4,186.9 519.5,188.0 Q513.0,185.8 514.0,176.3Z"/><path d="M531.6,177.6 Q539.5,173.6 548.4,173.4 Q551.7,186.4 543.9,191.0 Q535.0,191.1 531.6,177.6Z"/><path d="M552.6,172.6 Q560.5,169.5 568.9,170.4 Q570.1,178.7 562.1,181.4 Q553.8,181.3 552.6,172.6Z"/><path d="M576.0,171.1 Q586.0,171.9 595.0,176.4 Q593.0,183.7 583.1,182.4 Q573.9,178.7 576.0,171.1Z"/><path d="M598.6,177.0 Q606.4,175.0 614.2,177.0 Q614.2,187.9 606.4,190.0 Q598.6,188.3 598.6,177.0Z"/><path d="M620.1,176.4 Q630.1,172.4 640.9,172.4 Q642.7,181.5 632.6,185.2 Q621.9,185.8 620.1,176.4Z"/><path d="M646.5,172.2 Q654.3,170.5 661.9,172.9 Q661.3,186.3 653.5,188.5 Q645.9,186.1 646.5,172.2Z"/><path d="M666.8,173.5 Q676.5,174.1 685.2,178.5 Q683.0,186.6 673.4,185.6 Q664.5,181.9 666.8,173.5Z"/><path d="M689.8,180.1 Q699.0,181.5 706.8,186.7 Q704.0,193.8 695.0,191.8 Q686.9,187.4 689.8,180.1Z"/><path d="M713.7,190.7 Q723.6,195.6 731.2,203.6 Q724.7,212.4 714.7,207.6 Q707.0,199.8 713.7,190.7Z"/><path d="M733.6,206.3 Q738.1,211.7 739.0,218.8 Q730.6,222.5 726.2,216.9 Q724.8,210.1 733.6,206.3Z"/><path d="M739.8,223.8 Q741.0,233.1 738.2,242.2 Q724.8,241.0 723.0,231.6 Q725.9,222.6 739.8,223.8Z"/><path d="M739.1,248.0 Q743.5,256.2 744.0,265.5 Q735.9,267.8 731.9,259.4 Q730.7,250.3 739.1,248.0Z"/><path d="M746.7,269.3 Q755.9,269.0 764.3,272.7 Q762.9,280.1 753.8,279.8 Q745.2,277.0 746.7,269.3Z"/><path d="M768.5,272.2 Q775.7,267.7 784.1,267.0 Q787.5,277.3 780.4,281.9 Q772.1,282.9 768.5,272.2Z"/><path d="M787.8,262.5 Q787.7,253.7 791.6,245.8 Q800.6,247.8 800.4,256.6 Q797.1,264.6 787.8,262.5Z"/><path d="M791.8,242.1 Q788.6,233.0 789.4,223.4 Q802.8,221.7 806.5,230.7 Q805.6,240.4 791.8,242.1Z"/><path d="M787.8,218.2 Q782.1,213.3 779.8,206.2 Q786.8,201.5 792.1,206.7 Q795.0,213.4 787.8,218.2Z"/><path d="M778.7,202.3 Q776.0,196.6 777.3,190.4 Q784.8,189.5 786.9,195.3 Q786.5,201.4 778.7,202.3Z"/><path d="M778.0,187.0 Q782.1,180.1 789.0,176.0 Q796.7,183.8 792.7,190.7 Q786.0,195.0 778.0,187.0Z"/><path d="M792.6,174.0 Q800.1,169.2 808.9,168.1 Q812.1,176.8 804.5,181.4 Q795.9,183.0 792.6,174.0Z"/><path d="M816.6,167.2 Q827.7,165.5 838.7,167.9 Q838.2,181.4 827.1,183.5 Q816.2,181.1 816.6,167.2Z"/><path d="M843.0,168.2 Q852.9,166.9 862.5,169.7 Q861.8,178.1 852.0,178.9 Q842.3,176.8 843.0,168.2Z"/><path d="M868.6,169.5 Q877.1,166.0 886.2,166.3 Q887.6,173.8 879.0,176.8 Q870.0,177.2 868.6,169.5Z"/><path d="M889.6,164.6 Q891.8,159.9 896.6,158.3 Q903.9,166.4 901.8,171.1 Q897.2,173.0 889.6,164.6Z"/></g><path class="room-edge plan-edge" d="M107 141
+ Q126 137 157 138 L197 140 Q216 137 230 132
+ Q245 130 259 135 L283 137 Q303 140 322 135
+ Q339 129 360 136 L390 139 Q407 141 433 135
+ Q452 129 471 133 L499 139 Q516 143 536 138
+ Q554 132 570 134 L600 139 Q623 146 642 137
+ Q655 132 670 131 Q682 128 684 111
+ Q682 97 690 89 Q701 84 701 69 L699 49
+ Q692 32 700 25 Q716 20 731 28
+ Q742 36 742 58 Q739 75 751 89
+ Q763 103 769 116 Q776 124 794 119
+ Q812 114 827 105 Q849 100 883 105 L899 112
+ Q905 134 899 157 Q892 170 866 170 L824 167
+ Q800 166 788 179 Q773 190 783 207
+ Q793 223 793 241 L787 266 Q768 276 745 269
+ Q735 259 739 242 Q741 219 733 205
+ Q722 190 709 188 Q697 186 684 178
+ Q668 171 650 172 Q630 169 617 177
+ Q599 180 584 174 Q564 168 546 175
+ Q530 180 510 175 L476 171 Q453 164 437 173
+ Q421 180 401 175 L369 169 Q351 166 333 170
+ Q312 174 296 171 L272 165 Q252 162 231 169
+ Q212 175 194 173 L165 171 Q135 174 107 170Z"/>
+<path class="entry-stone" d="M85 131 Q98 139 94 157 Q98 184 84 181 Q75 169 77 146Z"/>
+<g class="plan-basins">
+<path d="M706 36 Q717 28 728 34 Q739 40 734 57 Q729 68 711 64 Q699 51 706 36Z"/>
+<path d="M753 226 Q761 217 777 226 Q787 236 783 251 Q774 265 755 257 Q743 247 753 226Z"/>
+<path d="M840 120 Q859 111 878 116 Q890 125 886 145 Q882 161 861 160 Q840 157 833 144 Q830 130 840 120Z"/>
+</g>
+<polyline class="axis" id="plan-centreline" points="28,156 74,154 107,155 153,154 195,155 231,152 269,150 309,151 351,154 391,154 433,153 471,153 510,156 549,156 591,155 630,155 675,152 713,149 755,150 795,147 835,143 886,138"/>
+<g class="plate-labels" aria-hidden="true">
+  <path d="M99 174L84 221H19 M367 172L350 211H321 M805 201L824 230H884 M806 271L836 298H883"/>
+  <text x="19" y="247">K1 Entrance Stone</text>
+  <text x="321" y="238">Passage</text>
+  <text x="884" y="255" text-anchor="end">Chamber</text>
+  <text x="883" y="324" text-anchor="end">Side Recess</text>
+</g>
+<g class="mark plan-marker" id="plan-listener"><g class="glyph"><circle r="8.5"/><circle class="dot" r="2.8"/></g></g>
+<g class="mark plan-marker next" id="plan-place"><g class="glyph"><path d="M0 -16L16 0 0 16 -16 0Z"/></g></g>
+</svg></div>
+<div class="plate-footer">
+  <span class="plate-name is-section">West Section</span>
+  <span class="plate-name is-plan">Plan Detail</span>
+  <button class="carvings-open" id="carvings-open" type="button" aria-haspopup="dialog" aria-controls="carvings-sheet">
+    <span class="carvings-thumb carving-crop" aria-hidden="true" style="aspect-ratio:345/240;--plate-width:334.2029%;--plate-left:-62.3188%;--plate-top:-110.8333%">
+      <img src="./carving-plate-k1.jpg" width="1153" height="1280" alt="">
+    </span>
+    <span><span class="carvings-k1" aria-hidden="true">K1 · Entrance Stone</span><span class="carvings-action">Stone Carvings</span></span>
+  </button>
+  <span class="model-scale" role="img" aria-label="Model scale bar, zero to five metres">
+    <span class="scale-marks" aria-hidden="true"></span>
+    <span class="scale-labels" aria-hidden="true"><span>0</span><span>5 m</span></span>
+  </span>
+</div>
+<p class="readout" id="readout"><span class="marker-key next" aria-hidden="true">◇</span> <span id="next-sound-position">Next sound in chamber</span> <span aria-hidden="true">·</span> <span class="marker-key" aria-hidden="true">⊙</span> <span id="listener-position">Listening outside</span></p></figure>
+<section class="panel" aria-label="Instrument controls">
+<div class="control-deck">
+  <label class="fader place"><span><span aria-hidden="true" class="marker-key next">◇</span>Play From</span><input id="place-fader" type="range" min="-3" max="22" step="0.1" value="22" aria-describedby="play-from-help"><output id="place-readout" aria-hidden="true"></output></label>
+  <div class="knob-grid">
+    <label class="knob" data-control="S31"><span>Level</span><input aria-label="Level" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">100%</output></label>
+    <label class="knob" data-control="S32"><span>Swell</span><input aria-label="Swell" type="range" min="0" max="100" value="45"><i aria-hidden="true"></i><output aria-hidden="true">233 ms</output></label>
+    <label class="knob" data-control="S33"><span>Drift</span><input aria-label="Drift" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">50%</output></label>
+    <label class="knob" data-control="S34"><span>Motion</span><input aria-label="Motion" aria-describedby="motion-help motion-target" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">Neutral</output></label>
+    <label class="knob" data-control="S30"><span>Pitch</span><input aria-label="Pitch" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true" id="knob-4-readout">50%</output></label>
+    <fieldset class="layer-controls motion-rate"><legend>Motion Rate</legend>
+      <button type="button" data-rate="Slow" aria-pressed="true">Slow</button>
+      <button type="button" data-rate="Medium" aria-label="Medium" aria-pressed="false">Med</button>
+      <button type="button" data-rate="Fast" aria-pressed="false">Fast</button>
+      <p class="motion-caption" id="motion-help">Noon Is Neutral · <span id="motion-target">Pitch and Tremolo</span></p>
+    </fieldset>
+    <label class="knob" data-control="S35"><span>Loop Speed</span><input aria-label="Loop Speed" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true" id="knob-5-readout">50%</output></label>
+    <fieldset class="layer-controls"><legend>Layer</legend>
+      <button type="button" data-layer="Drum" aria-pressed="false">Drum</button>
+      <button type="button" data-layer="Voice" aria-pressed="true">Voice</button>
+      <button type="button" data-layer="Material" aria-pressed="false">Material</button>
+    </fieldset>
+  </div>
+  <label class="fader listen"><span><span aria-hidden="true" class="marker-key">⊙</span>Listen</span><input id="listen-fader" type="range" min="-3" max="22" step="0.1" value="-0.5" aria-label="Listen" aria-describedby="listen-help"><output id="listen-readout" aria-hidden="true"></output></label>
+  <span id="play-from-help" hidden>Sets where the next pad sound starts. Recorded sounds keep their position.</span>
+  <span id="listen-help" hidden>Moves where you hear the sounds from.</span>
+</div>
+<div class="pad-deck">
+  <div class="sequence-controls" role="group" aria-label="Sequence controls">
+    <button class="pad utility sequence" type="button" id="sequence" aria-label="P10 Sequence" aria-describedby="sequence-announcement">
+      <span class="sequence-label"><span>P10</span> Sequence</span>
+      <span class="sequence-state" aria-hidden="true">Sound Off</span>
+    </button>
+    <button class="pad utility" type="button" id="erase-pad" aria-label="P11 Erase Pads" aria-pressed="false"><span>P11</span>Erase Pads</button>
+  </div>
+  <div class="pad-bank" role="group" aria-label="Sound Pads">
+<button class="pad" type="button" data-pad="0" aria-label="P00 Fourth Up"><span>P00</span>Fourth Up</button>
+<button class="pad" type="button" data-pad="1" aria-label="P01 Fifth Up"><span>P01</span>Fifth Up</button>
+<button class="pad" type="button" data-pad="2" aria-label="P02 Octave Up"><span>P02</span>Octave Up</button>
+<button class="pad" type="button" data-pad="8" aria-label="P08 Undertone"><span>P08</span>Under&shy;tone</button>
+<button class="pad" type="button" data-pad="9" aria-label="P09 Head Voice"><span>P09</span>Head Voice</button>
+<button class="pad" type="button" data-pad="3" aria-label="P03 Hmm"><span>P03</span>Hmm</button>
+<button class="pad" type="button" data-pad="4" aria-label="P04 Ooh"><span>P04</span>Ooh</button>
+<button class="pad" type="button" data-pad="5" aria-label="P05 Aah"><span>P05</span>Aah</button>
+<button class="pad" type="button" data-pad="6" aria-label="P06 Hoo"><span>P06</span>Hoo</button>
+<button class="pad" type="button" data-pad="7" aria-label="P07 Aww"><span>P07</span>Aww</button>
+</div>
+  <div class="sequence-tools">
+    <p id="sequence-tip" role="status">Enable sound to play.</p>
+    <button type="button" id="mute-loop" hidden>Mute Loop</button>
+    <button type="button" id="clear-loop" hidden>Clear Layer…</button>
+    <button type="button" id="phrase-mode" aria-pressed="false">Sí Phrases</button>
+  </div>
+</div>
+</section>
+</div>
+</main>
+<dialog class="help-sheet" id="about-sheet" aria-labelledby="about-title">
+  <div class="help-head"><h2 id="about-title">About the Instrument</h2><form method="dialog"><button>Close</button></form></div>
+  <iframe class="guide-frame" id="guide-frame" title="Glór na Sí quick guide"></iframe>
+</dialog>
+<dialog class="help-sheet" id="carvings-sheet" aria-labelledby="carvings-title">
+  <div class="help-head">
+    <h2 id="carvings-title">Newgrange Stone Carvings</h2>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </div>
+  <figure class="carvings-plate">
+    <div class="carving-crop" style="aspect-ratio:1043/428;--plate-width:110.5465%;--plate-left:-7.8619%;--plate-top:-48.5981%">
+      <img src="./carving-plate-k1.jpg" width="1153" height="1280" loading="lazy" alt="Claire O’Kelly’s drawing of the full face of K1, with three interlocking spirals on the left and nested arcs, lozenges and chevrons to the right.">
+    </div>
+    <figcaption><strong>K1 · Entrance Stone.</strong> Claire O’Kelly’s drawing, reproduced in the OPW guide.</figcaption>
+  </figure>
+  <figure class="carvings-plate">
+    <div class="carving-crop" style="aspect-ratio:874/661;--plate-width:131.9222%;--plate-left:-17.3913%;--plate-top:-83.5098%">
+      <img src="./carving-plate-k67.jpg" width="1153" height="1280" loading="lazy" alt="Claire O’Kelly’s drawing of K67. Paired spirals sit between fields of triangles and lozenges, with parallel chevrons above.">
+    </div>
+    <figcaption><strong>K67 · North Kerb.</strong> Paired spirals, chevrons and lozenges. Drawing by Claire O’Kelly.</figcaption>
+  </figure>
+  <p class="carvings-reference"><a href="https://heritageireland.ie/assets/uploads/2021/08/Art-History-Leaving-Certificate-1-1.pdf" target="_blank" rel="noopener">Megalithic Art at Brú na Bóinne (OPW guide, PDF)</a></p>
+</dialog>
+<dialog class="help-sheet" id="clear-sheet" aria-labelledby="clear-title">
+  <h2 id="clear-title">Clear This Layer?</h2>
+  <p id="clear-description"></p>
+  <form method="dialog" class="help-actions"><button value="cancel" autofocus>Cancel</button><button value="clear">Clear Layer</button></form>
+</dialog>
+<script type="module">
+import { startInstrument } from "./instrument-audio.js?v=motion29";
+import { tourSteps } from "./demo.js?v=tour3";
+const theme = document.querySelector('#theme');
+const aboutSheet = document.querySelector('#about-sheet');
+const guide = document.querySelector('#guide-frame');
+const demoOpen = document.querySelector('#demo-open');
+const demoStop = document.querySelector('#demo-stop');
+const demoNext = document.querySelector('#demo-next');
+const tourGuide = document.querySelector('#tour-guide');
+const demoStep = document.querySelector('#demo-step');
+const demoCue = document.querySelector('#demo-cue');
+const demoResult = document.querySelector('#demo-result');
+const controlsPanel = document.querySelector('.panel');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let demoRun;
+let tourTarget;
+
+function highlightTourControl(target, reveal = target) {
+  if (target === tourTarget) return;
+  tourTarget?.removeAttribute('data-tour-target');
+  tourTarget = target;
+  target?.setAttribute('data-tour-target', '');
+  if (!reveal || target === demoNext) return;
+  const bounds = reveal.getBoundingClientRect();
+  if (bounds.top < tourGuide.getBoundingClientRect().bottom + 8 || bounds.bottom > innerHeight - 8) {
+    // Tall control groups can still show their highlighted button in a short viewport.
+    const element = bounds.height > innerHeight - tourGuide.offsetHeight - 16 ? target : reveal;
+    element.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+}
+
+document.querySelector('#about-open').onclick = () => {
+  if (!guide.hasAttribute('src')) guide.src = './about.html?embed=1';
+  else guide.contentWindow?.postMessage({
+    type: 'glor-theme', theme: document.documentElement.dataset.theme,
+  }, location.origin);
+  aboutSheet.showModal();
+};
+const carvingsSheet = document.querySelector('#carvings-sheet');
+document.querySelector('#carvings-open').onclick = () => carvingsSheet.showModal();
+function faderInTourRange(fader, [min, max]) {
+  const metres = Number(fader.value);
+  return metres >= min && metres <= max;
+}
+
+function advanceTour(focus) {
+  demoRun.step++;
+  const next = tourSteps[demoRun.step];
+  demoRun.placeAlreadySet = next.type === 'place' && faderInTourRange(faders[0], next.range);
+  renderSequence();
+  if (!focus) return;
+  if (tourTarget === sequenceButton && sequenceButton.disabled) demoRun.focusAfterPlacement = true;
+  else tourTarget?.focus({ preventScroll: true });
+}
+
+function renderTour() {
+  if (!demoRun?.ready || demoRun.controller.signal.aborted) return;
+  if (!running()) {
+    demoCue.textContent = 'Sound paused. Tap Sound to resume the tour.';
+    demoNext.disabled = true;
+    demoStop.hidden = false;
+    highlightTourControl(audioToggle);
+    return;
+  }
+  const { step, state } = demoRun;
+  const guideStep = tourSteps[step];
+  let cue = guideStep.cue;
+  let target;
+  let reveal;
+  let complete = false;
+  let showContinue = true;
+  if (guideStep.type === 'layer') {
+    target = layerButtons.find(button => button.dataset.layer === guideStep.layer);
+    reveal = target.closest('fieldset');
+    showContinue = false;
+  } else if (guideStep.range) {
+    const listening = guideStep.type === 'listen';
+    const fader = listening ? faders[1] : faders[0];
+    target = fader;
+    reveal = listening ? document.querySelector('.display') : fader.closest('.fader');
+    complete = faderInTourRange(fader, guideStep.range);
+    if (listening) {
+      demoRun.reachedChamber ||= complete;
+      complete = demoRun.reachedChamber;
+      if (complete) cue = 'Explore the mix from anywhere in the mound. Finish Tour returns to your instrument.';
+    } else {
+      showContinue = demoRun.placeAlreadySet;
+      if (showContinue && complete) cue = 'Play From is already in position. Continue when you’re ready to record.';
+    }
+  } else {
+    target = sequenceButton;
+    reveal = padDeck;
+    switch (state) {
+      case 5:
+      case 1:
+        target = padBank;
+        cue = guideStep.record + (state === 5
+          ? ' Your first pad starts recording.'
+          : ' Tap P10 Sequence again when you’re ready to loop it.');
+        break;
+      case 3:
+        complete = true;
+        target = demoNext;
+        cue = 'Your loop is playing. Listen for as long as you like, then continue.';
+        break;
+      default:
+        cue = 'Tap P10 Sequence to arm. Your first pad starts recording.';
+    }
+  }
+  if (demoStep.textContent !== guideStep.title) demoStep.textContent = guideStep.title;
+  if (demoCue.textContent !== cue) demoCue.textContent = cue;
+  demoNext.hidden = !showContinue;
+  demoNext.disabled = !showContinue || !complete;
+  const nextLabel = step === tourSteps.length - 1 ? 'Finish Tour' : 'Continue';
+  if (demoNext.textContent !== nextLabel) demoNext.textContent = nextLabel;
+  demoStop.hidden = guideStep.type === 'listen' && complete;
+  highlightTourControl(target, reveal);
+  padDeck.toggleAttribute('data-tour-recording', guideStep.type === 'record' && state === 1);
+  if (demoRun.focusAfterPlacement && target === sequenceButton && !sequenceButton.disabled) {
+    demoRun.focusAfterPlacement = false;
+    if (document.activeElement === faders[0]) sequenceButton.focus({ preventScroll: true });
+  }
+  if (demoRun.focusAfterCapture && !demoRun.capturePending && [3,5].includes(state)) {
+    demoRun.focusAfterCapture = false;
+    const nextControl = state === 5 ? padBank.querySelector('[data-pad="5"]') : demoNext;
+    nextControl.focus({ preventScroll: true });
+  }
+}
+
+demoNext.onclick = event => {
+  if (!demoRun?.ready || demoRun.controller.signal.aborted || demoNext.disabled) return;
+  if (demoRun.step === tourSteps.length - 1) {
+    demoRun.completed = true;
+    demoRun.controller.abort();
+    return;
+  }
+  advanceTour(event.detail === 0);
+};
+
+demoStop.onclick = () => demoRun?.controller.abort();
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !document.querySelector('dialog[open]')) demoRun?.controller.abort();
+});
+
+demoOpen.onclick = async event => {
+  if (demoRun || audioBusy) return;
+  const controller = new AbortController();
+  const stopped = new Promise(resolve => controller.signal.addEventListener('abort', resolve, { once: true }));
+  const wasRunning = running();
+  const previous = {
+    layer: layer.value,
+    positions: faders.map(input => input.value),
+    rate: motionRate,
+    values: layerValues,
+    eraseMode,
+    scroll: scrollY,
+  };
+  releaseAllPads();
+  const run = { controller, step: 0, layer: -1, state: 0 };
+  demoRun = run;
+  layerValues = structuredClone(defaultLayerValues);
+  eraseMode = false;
+  showMotionRate('Slow');
+  showLayer('Voice');
+  faders[0].value = 22;
+  faders[1].value = 0;
+  scheduleMarkers();
+  controlsPanel.inert = true;
+  audioToggle.disabled = true;
+  demoOpen.disabled = true;
+  demoNext.hidden = true;
+  demoNext.disabled = true;
+  demoNext.textContent = 'Continue';
+  demoStop.hidden = false;
+  tourGuide.hidden = false;
+  demoStep.textContent = 'Instrument Tour';
+  demoCue.textContent = 'Loading sound…';
+  demoResult.textContent = '';
+  audioError.textContent = '';
+  demoStop.focus({ preventScroll: true });
+  controller.signal.addEventListener('abort', () => {
+    controlsPanel.inert = true;
+    audioToggle.disabled = true;
+    demoCue.textContent = 'Closing the tour…';
+    demoStop.setAttribute('aria-disabled', 'true');
+    demoNext.disabled = true;
+  }, { once: true });
+  const paused = wasRunning ? player.audio.pause().catch(error => controller.abort(error)) : undefined;
+  try {
+    syncAudioState();
+    run.audio = await startInstrument(
+      { ...knobSettings(), S36: faderValue(faders[0]), S37: faderValue(faders[1]) },
+      { S07_S08: switchPositions[layer.value], S09_S10: motionRates[motionRate] },
+      message => reportAudio(message, run),
+    );
+    await paused;
+    if (!controller.signal.aborted) {
+      run.ready = true;
+      controlsPanel.inert = false;
+      syncAudioState();
+      if (event.detail === 0) tourTarget?.focus({ preventScroll: true });
+    }
+    await stopped;
+    if (controller.signal.reason.name !== 'AbortError') throw controller.signal.reason;
+    demoResult.textContent = run.completed ? 'Tour complete.' : 'Tour stopped.';
+  } catch (error) {
+    if (error.name !== 'AbortError') audioError.textContent = error.message;
+  } finally {
+    releaseAllPads();
+    try { await run.audio?.close(); }
+    catch (error) { audioError.textContent = error.message; }
+    await paused;
+    highlightTourControl();
+    padDeck.removeAttribute('data-tour-recording');
+    layerValues = previous.values;
+    eraseMode = previous.eraseMode;
+    faders.forEach((input, i) => { input.value = previous.positions[i]; });
+    showMotionRate(previous.rate);
+    showLayer(previous.layer);
+    scheduleMarkers();
+    if (wasRunning) {
+      try { await player.audio.resume(); }
+      catch (error) { audioError.textContent = error.message; }
+    }
+    demoRun = undefined;
+    demoStop.removeAttribute('aria-disabled');
+    tourGuide.hidden = true;
+    controlsPanel.inert = false;
+    audioToggle.disabled = false;
+    demoOpen.disabled = false;
+    syncAudioState();
+    if (document.activeElement === document.body || tourGuide.contains(document.activeElement)) {
+      demoOpen.focus({ preventScroll: true });
+      window.scrollTo({ top: previous.scroll, behavior: 'instant' });
+    }
+  }
+};
+function setTheme(light) {
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  theme.firstElementChild.textContent = light ? 'Dark Theme' : 'Light Theme';
+}
+setTheme(localStorage.getItem('glor-theme') === 'light');
+theme.onclick = () => {
+  const light = document.documentElement.dataset.theme !== 'light';
+  setTheme(light);
+  localStorage.setItem('glor-theme', light ? 'light' : 'dark');
+};
+const trackPoints = id => Array.from(document.getElementById(id).points, point => [point.x, point.y]);
+const views = { side: trackPoints('section-floor'), plan: trackPoints('plan-centreline') };
+const zone = metres => metres < 0 ? 'outside' : metres === 0 ? 'at entrance' :
+  metres < 19 ? 'in passage' : 'in chamber';
+// 22 m is the model's chamber centre. The back recess remains visible.
+const mapX = metres => metres <= 0 ? 28 + (metres + 3) * 79 / 3 :
+  metres <= 19 ? 107 + metres * 568 / 19 : 675 + (metres - 19) * 102 / 3;
+function pathY(points, x) {
+  const index = points.findIndex(([position]) => position > x);
+  if (index < 1) return index === 0 ? points[0][1] : points.at(-1)[1];
+  const [a,y] = points[index - 1], [b,z] = points[index];
+  return y + (z - y) * (x - a) / (b - a);
+}
+function liftMarker(markers, id, metres) {
+  const slot = markers.findIndex(([name]) => name === id);
+  const nearby = markers.slice(0, slot).filter(([, earlier]) => Math.abs(mapX(earlier) - mapX(metres)) < 45);
+  return -nearby.length * 28;
+}
+const compactMap = window.matchMedia('(max-width: 600px)');
+const singleColumn = window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse) and (orientation: portrait)');
+const planMap = document.getElementById('plan-map');
+function sizePlan() {
+  planMap.setAttribute('viewBox', singleColumn.matches ? '0 0 912 345' : '0 -95 912 540');
+}
+sizePlan();
+function moveMarkers() {
+  const place = document.querySelector('#place-fader');
+  const listen = document.querySelector('#listen-fader');
+  const markers = [['place', Number(place.value)], ['listener', Number(listen.value)]];
+  for (const [id, metres] of markers) {
+    const x = mapX(metres);
+    for (const [view, points] of Object.entries(views)) {
+      const mark = document.getElementById(view === 'plan' ? 'plan-' + id : id);
+      mark.setAttribute('transform', 'translate(' + x + ' ' + pathY(points, x) + ')');
+      const glyph = mark.querySelector('.glyph');
+      const centre = view === 'plan' ? 0 : -37;
+      const lift = view === 'plan' ? 0 : liftMarker(markers, id, metres);
+      const scale = compactMap.matches ? 1.5 : 1;
+      glyph.setAttribute('transform', 'translate(0 ' + (centre + lift) + ') scale(' + scale + ') translate(0 ' + (-centre) + ')');
+    }
+  }
+  place.setAttribute('aria-valuetext', zone(Number(place.value)));
+  listen.setAttribute('aria-valuetext', zone(Number(listen.value)));
+  document.getElementById('place-readout').textContent = Number(place.value) + ' m';
+  document.getElementById('listen-readout').textContent = Number(listen.value) + ' m';
+  document.getElementById('next-sound-position').textContent = 'Next sound ' + zone(Number(place.value));
+  document.getElementById('listener-position').textContent = 'Listening ' + zone(Number(listen.value));
+}
+let markerFrame;
+function scheduleMarkers() {
+  if (markerFrame !== undefined) return;
+  markerFrame = requestAnimationFrame(() => {
+    markerFrame = undefined;
+    moveMarkers();
+  });
+}
+compactMap.addEventListener('change', scheduleMarkers);
+singleColumn.addEventListener('change', () => {
+  sizePlan();
+  scheduleMarkers();
+});
+const viewButtons = document.querySelectorAll('[data-view]');
+viewButtons.forEach(button => button.addEventListener('click', () => {
+  const isPlan = button.dataset.view === 'plan';
+  document.getElementById('side-drawing').hidden = isPlan;
+  document.getElementById('plan-drawing').hidden = !isPlan;
+  for (const choice of viewButtons) choice.setAttribute('aria-pressed', String(choice === button));
+}));
+const faders = [...document.querySelectorAll('.fader input')];
+const layerButtons = [...document.querySelectorAll('[data-layer]')];
+const motionRateButtons = [...document.querySelectorAll('[data-rate]')];
+const motionTarget = document.querySelector('#motion-target');
+const knobRefs = ['S30','S31','S32','S33','S35','S34'];
+const knobs = knobRefs.map(ref => document.querySelector('[data-control="' + ref + '"] input'));
+const motionRates = { Slow: 'left', Medium: 'centre', Fast: 'right' };
+let motionRate = 'Slow';
+const switchPositions = { Drum: 'down', Voice: 'centre', Material: 'up' };
+const layerNumbers = { Drum: 0, Voice: 1, Material: 2 };
+const padNames = {
+  Drum: ['Hoop Click','Rimshot','Hoop Knock','Edge Skin','Mid Skin','Centre','Inner Skin','Outer Skin','Edge Stick','Hard Stick'],
+  Voice: ['Fourth Up','Fifth Up','Octave Up','Hmm','Ooh','Aah','Hoo','Aww','Undertone','Head Voice'],
+  Material: ['Twig','Wood','Bones','Seed Shake','Stone Taps','Clap','Scrape','Brush','Small Roarer','Large Roarer'],
+};
+const layer = { value: 'Voice' };
+let applyingLayerKnobs = false;
+const layerKnobs = [1, 2, 3, 0, 5, 4]; // S31, S32, S33, S30, S34, S35
+const defaultLayerValues = {
+  Drum: [50, 50, 40, 50, 50, 50],
+  Voice: [50, 45, 50, 50, 50, 50],
+  Material: [50, 50, 50, 50, 50, 50],
+};
+let layerValues = structuredClone(defaultLayerValues);
+const motionTargets = { Drum: 'Tuning and Hardness', Voice: 'Pitch and Tremolo', Material: 'Size and Force' };
+const layerLabels = {
+  Drum: ['Decay', 'Hardness', 'Tuning'],
+  Voice: ['Swell', 'Drift', 'Pitch'],
+  Material: ['Decay', 'Force', 'Size'],
+};
+const percent = value => Math.round(100 * value) + '%';
+const acrossOctaves = (position, octaves) => 2 ** ((2 * position - 1) * octaves);
+const logRange = (position, min, max) => min * (max / min) ** position;
+function semitones(position) {
+  const offset = Number(((position - 0.5) * 24).toFixed(1));
+  return (offset > 0 ? '+' : '') + offset + ' st';
+}
+function timeValue(seconds) {
+  return seconds < 1 ? Math.round(seconds * 1000) + ' ms' : Number(seconds.toFixed(2)) + ' s';
+}
+// Match MoundUI's target values and the layer synthesis setters.
+function knobReadout(index, position) {
+  switch (index) {
+    case 0: return layer.value === 'Material' ? percent(acrossOctaves(position, 1)) : semitones(position);
+    case 1: return percent(position * 2);
+    case 2:
+      if (layer.value === 'Voice') return timeValue(logRange(position, 0.04, 2));
+      if (layer.value === 'Drum') return timeValue(logRange(position, 1.2, 4));
+      return percent(acrossOctaves(position, 1));
+    case 3: return percent(position);
+    case 4: return percent(acrossOctaves(position, 2));
+    case 5: {
+      const offset = position - .5;
+      // Match the neutral zone and depth curve in the firmware.
+      const depth = Math.round(100 * Math.max(0, (Math.abs(offset) - .035) / .465));
+      return depth === 0 ? 'Neutral' : (offset < 0 ? '−' : '+') + depth + '%';
+    }
+  }
+}
+function applyLayerKnobs() {
+  applyingLayerKnobs = true;
+  motionTarget.textContent = motionTargets[layer.value];
+  for (const [slot, label] of layerLabels[layer.value].entries()) {
+    const input = knobs[layerKnobs[slot + 1]];
+    input.closest('.knob').querySelector('span').textContent = label;
+    input.setAttribute('aria-label', label);
+  }
+  for (const [slot, index] of layerKnobs.entries()) {
+    const input = knobs[index];
+    input.value = layerValues[layer.value][slot];
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  applyingLayerKnobs = false;
+}
+const audioToggle = document.getElementById('audio-toggle');
+const audioStatus = document.getElementById('audio-status');
+const audioError = document.getElementById('audio-error');
+const sequenceButton = document.querySelector('#sequence');
+const sequenceState = sequenceButton.querySelector('.sequence-state');
+const sequenceAnnouncement = document.querySelector('#sequence-announcement');
+const sequenceTip = document.querySelector('#sequence-tip');
+const eraseButton = document.querySelector('#erase-pad');
+const muteButton = document.querySelector('#mute-loop');
+const clearButton = document.querySelector('#clear-loop');
+const phraseButton = document.querySelector('#phrase-mode');
+const padDeck = document.querySelector('.pad-deck');
+const padBank = document.querySelector('.pad-bank');
+const clearSheet = document.querySelector('#clear-sheet');
+const sequenceStates = [
+  ['ready', 'Ready', 'Tap Sequence to arm.'],
+  ['recording', 'Recording', 'Tap Sequence to close the loop.'],
+  ['overdubbing', 'Overdubbing', 'Tap Sequence to finish adding notes.'],
+  ['playing', 'Playing', 'Tap Sequence to add notes.'],
+  ['muted', 'Muted', 'Unmute to hear the loop again.'],
+  ['armed', 'Armed', 'Play a pad to start recording.'],
+  ['phrases', 'Phrase Mode', 'Tap a pad to speak. Tap Sí Phrases to return.'],
+];
+const player = { audio: undefined, layer: -1, state: 0 };
+let audioBusy = false;
+let eraseMode = false;
+const activePlayer = () => demoRun ?? player;
+const activeAudio = () => activePlayer().audio;
+const running = () => activeAudio()?.state === 'running';
+const synced = () => running() && activePlayer().layer === layerNumbers[layer.value];
+const inPhraseMode = () => !demoRun && synced() && player.state === 6;
+
+function renderSequence() {
+  const { audio, state: engineState } = activePlayer();
+  let display = ['off', 'Sound Off', 'Tap Sound to play.'];
+  if (audio && !running()) display = ['paused', 'Paused', 'Tap Sound to resume.'];
+  if (running()) display = synced() ? sequenceStates[engineState] : ['switching', 'Switching', ''];
+  if (demoRun && !demoRun.ready) display = ['switching', 'Starting Tour', ''];
+  const [state, label, hint] = display;
+  if (sequenceButton.dataset.state !== state) {
+    sequenceButton.dataset.state = state;
+    sequenceState.textContent = label;
+    sequenceAnnouncement.textContent = 'Sequence ' + label;
+    updatePadBank();
+  }
+  const editable = !demoRun && synced() && (engineState === 3 || engineState === 4);
+  if (!demoRun && !editable) eraseMode = false;
+  const erasing = !demoRun && eraseMode;
+  padDeck.dataset.erase = String(erasing);
+  eraseButton.setAttribute('aria-pressed', String(erasing));
+  eraseButton.disabled = !editable;
+  const tourCapturing = demoRun?.ready && tourSteps[demoRun.step].type === 'record';
+  sequenceButton.disabled = !synced() || (demoRun
+    ? !tourCapturing || demoRun.capturePending || ![0,1].includes(engineState)
+    : [4,6].includes(engineState));
+  muteButton.hidden = !editable || erasing;
+  muteButton.textContent = engineState === 4 ? 'Unmute Loop' : 'Mute Loop';
+  clearButton.hidden = !erasing;
+  phraseButton.hidden = Boolean(demoRun) || layer.value !== 'Voice' || erasing;
+  phraseButton.disabled = !synced() || ![0,3,4,6].includes(engineState);
+  phraseButton.setAttribute('aria-pressed', String(inPhraseMode()));
+  for (const pad of pads) pad.disabled = !synced();
+  sequenceTip.hidden = Boolean(demoRun);
+  const tip = erasing ? 'Choose a pad to erase its notes.' : hint;
+  if (sequenceTip.textContent !== tip) sequenceTip.textContent = tip;
+  renderTour();
+}
+function faderValue(input) {
+  // Firmware still expects the full -3 to 25 m range. This UI stops at 22 m.
+  return (Number(input.value) + 3) / 28;
+}
+function knobSettings() {
+  return Object.fromEntries(knobs.map((input, i) => [knobRefs[i], Number(input.value) / 100]));
+}
+function syncAudioState() {
+  const audio = activeAudio();
+  const soundOn = running();
+  audioToggle.setAttribute('aria-pressed', String(soundOn));
+  audioStatus.textContent = soundOn ? 'Sound on' : audio ? 'Sound paused' : 'Sound off';
+  if (demoRun) {
+    audioToggle.disabled = !demoRun.ready || soundOn || demoRun.resuming || demoRun.controller.signal.aborted;
+  }
+  renderSequence();
+}
+function reportAudio(message, source = player) {
+  if (message.type === 'sequence' && sequenceStates[message.state]) {
+    source.layer = message.layer;
+    source.state = message.state;
+    source.capturePending = false;
+    if (source === activePlayer()) renderSequence();
+  } else if (message.type === 'audio-state' && source === activePlayer() && source.audio && !audioBusy) {
+    if (message.state !== 'running') releaseAllPads();
+    syncAudioState();
+  } else if (message.type === 'error') {
+    if (source === demoRun) source.controller.abort(new Error(message.message));
+    else if (source === player) audioError.textContent = message.message;
+  } else if (message.type === 'meter' && message.peak > 0 && source === activePlayer()) {
+    audioStatus.dataset.peak = String(message.peak);
+  }
+}
+async function toggleSound() {
+  if (audioBusy) return;
+  if (demoRun) {
+    const run = demoRun;
+    if (audioToggle.disabled) return;
+    run.resuming = true;
+    audioError.textContent = '';
+    syncAudioState();
+    try { await run.audio.resume(); }
+    catch (error) {
+      if (run === demoRun) audioError.textContent = error.message;
+    } finally {
+      run.resuming = false;
+      if (run === demoRun) syncAudioState();
+    }
+    return;
+  }
+  audioBusy = true;
+  audioToggle.disabled = true;
+  demoOpen.disabled = true;
+  audioError.textContent = '';
+  try {
+    if (!player.audio) {
+      audioStatus.textContent = 'Starting sound';
+      const controls = { ...knobSettings(), S36: faderValue(faders[0]), S37: faderValue(faders[1]) };
+      player.audio = await startInstrument(controls, {
+        S07_S08: switchPositions[layer.value], S09_S10: motionRates[motionRate],
+      }, reportAudio);
+      // Values may have moved while the firmware was loading.
+      player.audio.api.setLayer(switchPositions[layer.value], knobSettings());
+      player.audio.api.setMotionRate(motionRates[motionRate]);
+      faders.forEach((input, i) => player.audio.api.setControl('S3' + (6 + i), faderValue(input)));
+    } else if (running()) {
+      releaseAllPads();
+      await player.audio.pause();
+    } else await player.audio.resume();
+  } catch (error) {
+    audioError.textContent = error.message;
+  } finally {
+    audioBusy = false;
+    audioToggle.disabled = false;
+    demoOpen.disabled = false;
+    syncAudioState();
+  }
+}
+audioToggle.addEventListener('click', toggleSound);
+
+const commands = { capture: 0, mute: 1, erase: 2, clear: 3, phrases: 4 };
+function sendSequence(command, pad) {
+  if (synced()) activeAudio().api.sequence(activePlayer().layer, commands[command], pad);
+}
+sequenceButton.onclick = event => {
+  if (demoRun) {
+    demoRun.focusAfterCapture = event.detail === 0;
+    demoRun.capturePending = true;
+  }
+  eraseMode = false;
+  renderSequence();
+  sendSequence('capture');
+};
+muteButton.onclick = () => sendSequence('mute');
+phraseButton.onclick = () => sendSequence('phrases');
+eraseButton.onclick = () => {
+  eraseMode = !eraseMode;
+  renderSequence();
+};
+let clearTarget;
+clearButton.onclick = () => {
+  clearTarget = layer.value;
+  document.querySelector('#clear-description').textContent =
+    'Erase all notes in the ' + clearTarget + ' loop? The other loops will keep playing.';
+  clearSheet.returnValue = '';
+  clearSheet.showModal();
+};
+clearSheet.addEventListener('close', () => {
+  if (!demoRun && clearSheet.returnValue === 'clear' && clearTarget === layer.value) sendSequence('clear');
+  eraseMode = false;
+  renderSequence();
+});
+
+for (const [i, input] of faders.entries()) {
+  input.addEventListener('input', () => {
+    activeAudio()?.api.setControl('S3' + (6 + i), faderValue(input));
+    scheduleMarkers();
+    renderTour();
+  });
+}
+function finishTourPlacement() {
+  if (!demoRun?.ready || demoRun.controller.signal.aborted || !running()) return;
+  const step = tourSteps[demoRun.step];
+  if (step.type === 'place' && faderInTourRange(faders[0], step.range)) {
+    advanceTour(faders[0].matches(':focus-visible'));
+  }
+}
+faders[0].addEventListener('change', finishTourPlacement);
+faders[0].addEventListener('pointerup', event => {
+  // WebKit can update the range on touch without dispatching a change event.
+  if (event.pointerType === 'touch') finishTourPlacement();
+});
+for (const [index, input] of knobs.entries()) {
+  const face = input.closest('.knob');
+  let drag;
+  input.addEventListener('input', () => {
+    const value = Number(input.value);
+    const slot = layerKnobs.indexOf(index);
+    if (slot >= 0 && !applyingLayerKnobs) layerValues[layer.value][slot] = value;
+    face.style.setProperty('--turn', (value * 2.7 - 135) + 'deg');
+    const readout = knobReadout(index, value / 100);
+    face.querySelector('output').textContent = readout;
+    const direction = index === 5 && readout !== 'Neutral'
+      ? (value < 50 ? 'Darker, ' : 'Brighter, ') + readout.slice(1)
+      : readout;
+    input.setAttribute('aria-valuetext', direction.replace(/ st$/, ' semitones').replace(/ ms$/, ' milliseconds').replace(/ s$/, ' seconds'));
+    if (!applyingLayerKnobs) activeAudio()?.api.setControl(knobRefs[index], Number(input.value) / 100);
+  });
+  face.addEventListener('pointerdown', event => {
+    if (drag || event.button !== 0) return;
+    event.preventDefault();
+    input.focus({ preventScroll: true });
+    drag = { id: event.pointerId, y: event.clientY, value: Number(input.value) };
+    face.setPointerCapture(event.pointerId);
+  });
+  face.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const value = Math.max(0, Math.min(100, Math.round(drag.value + (drag.y - event.clientY) * 0.85)));
+    if (value === Number(input.value)) return;
+    input.value = value;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  face.addEventListener('lostpointercapture', event => {
+    if (drag?.id === event.pointerId) drag = undefined;
+  });
+}
+const pads = [...document.querySelectorAll('[data-pad]')];
+function updatePadBank() {
+  for (const button of pads) {
+    const index = Number(button.dataset.pad);
+    if (index >= 10) continue;
+    const label = inPhraseMode() ? 'Phrase ' + (index + 1) : padNames[layer.value][index];
+    button.lastChild.textContent = label === 'Undertone' ? 'Under\u00adtone' : label;
+    button.setAttribute('aria-label', button.firstElementChild.textContent + ' ' + label);
+  }
+}
+function showLayer(name) {
+  layer.value = name;
+  for (const choice of layerButtons) choice.setAttribute('aria-pressed', String(choice.dataset.layer === name));
+  applyLayerKnobs();
+  updatePadBank();
+}
+layerButtons.forEach(button => button.addEventListener('click', event => {
+  const name = button.dataset.layer;
+  if (demoRun && (!demoRun.ready || demoRun.controller.signal.aborted || !running()
+    || tourSteps[demoRun.step].layer !== name)) return;
+  const changed = name !== layer.value;
+  if (changed) {
+    releaseAllPads();
+    eraseMode = false;
+    showLayer(name);
+    activeAudio()?.api.setLayer(switchPositions[name], knobSettings());
+  }
+  if (demoRun) advanceTour(event.detail === 0);
+  else if (changed) renderSequence();
+}));
+function showMotionRate(rate) {
+  motionRate = rate;
+  for (const choice of motionRateButtons) choice.setAttribute('aria-pressed', String(choice.dataset.rate === rate));
+}
+motionRateButtons.forEach(button => button.addEventListener('click', () => {
+  showMotionRate(button.dataset.rate);
+  activeAudio()?.api.setMotionRate(motionRates[motionRate]);
+}));
+const activePads = new Map();
+function pressPad(button) {
+  if (!synced()) return;
+  const index = Number(button.dataset.pad);
+  if (eraseMode) {
+    sendSequence('erase', index);
+    eraseMode = false;
+    renderSequence();
+    return;
+  }
+  const previous = activePads.get(index);
+  if (previous && !previous.releasing) return;
+  if (previous) clearTimeout(previous.timer);
+  activePads.set(index, { start: performance.now(), button });
+  button.setAttribute('aria-pressed', 'true');
+  activeAudio()?.api.setPad(index, true, 0.75);
+}
+function releasePad(button) {
+  const index = Number(button.dataset.pad);
+  const press = activePads.get(index);
+  if (!press || press.releasing) return;
+  press.releasing = true;
+  press.timer = setTimeout(() => {
+    activeAudio()?.api.setPad(index, false);
+    activePads.delete(index);
+    button.setAttribute('aria-pressed', 'false');
+  }, Math.max(0, 65 - (performance.now() - press.start)));
+}
+for (const button of pads) {
+  button.setAttribute('aria-pressed', 'false');
+  button.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    if (event.pointerType === 'mouse') button.focus({ preventScroll: true });
+    button.setPointerCapture(event.pointerId);
+    pressPad(button);
+  });
+  for (const end of ['pointerup','pointercancel','lostpointercapture']) {
+    button.addEventListener(end, () => releasePad(button));
+  }
+  button.addEventListener('keydown', event => {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    event.preventDefault();
+    if (!event.repeat) pressPad(button);
+  });
+  button.addEventListener('keyup', event => {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    event.preventDefault();
+    releasePad(button);
+  });
+  button.addEventListener('contextmenu', event => event.preventDefault());
+  button.addEventListener('blur', () => releasePad(button));
+  button.addEventListener('click', event => {
+    if (event.detail) return;
+    pressPad(button);
+    releasePad(button);
+  });
+}
+function releaseAllPads() {
+  for (const [index, {button, timer}] of activePads) {
+    clearTimeout(timer);
+    activeAudio()?.api.setPad(index, false);
+    button.setAttribute('aria-pressed', 'false');
+  }
+  activePads.clear();
+}
+window.addEventListener('blur', releaseAllPads);
+applyLayerKnobs();
+updatePadBank();
+moveMarkers();
+renderSequence();
+</script>

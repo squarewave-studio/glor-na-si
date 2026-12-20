@@ -1,0 +1,20 @@
+/* The name is the outlined faceplate artwork, including both fadas. */
+:root {
+  --sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --gold: #f2cd81;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme=light] { --gold: #784b16; }
+.wordmark {
+  display:block;
+  width: min(100%, 300px);
+  aspect-ratio: 5.37214;
+  background: var(--gold);
+  mask: url("./glor-na-si.svg") center / contain no-repeat;
+  -webkit-mask: url("./glor-na-si.svg") center / contain no-repeat;
+}
+.wordmark span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+@media (forced-colors:active) {
+  .wordmark { mask:none; background:none; width:auto; aspect-ratio:auto; }
+  .wordmark span { position:static; clip-path:none; }
+}

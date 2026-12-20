@@ -1,38 +1,40 @@
 # Glór na Sí · Hardware Manual
 
-Voice of the Mound by Joe Holland. For Synthux Simple Touch with Glór na Sí v1.0 firmware (Build 33).
+Voice of the Mound by Joe Holland. This guide shows the new Synthux Simple Touch 2 faceplate. **Build 34** is a test build for the proposed v0.9.0 release. It still needs a board test and is not available for public download.
 
-[Quick Manual and board photo (PDF)](../web/Glor-na-Si-Quick-Manual.pdf) · [Interactive board diagram](https://squarewave-studio.github.io/glor-na-si/manual.html#hardware) · [Browser instrument](https://squarewave-studio.github.io/glor-na-si/)
+[Quick Manual and pad map (PDF)](../web/Glor-na-Si-Quick-Manual.pdf) · [Interactive board diagram](https://squarewave-studio.github.io/glor-na-si/manual.html#hardware) · [Browser instrument](https://squarewave-studio.github.io/glor-na-si/)
 
 ## Install the Firmware
 
-Build 33 is the v1.0 candidate and is awaiting a board test. These installation steps apply once v1.0 is published.
+Check the build that came with your binary. **Build 33 (v0.8.0)** has Level at the top left, Motion at the top right and Tuning / Pitch / Size at the bottom left. The left fader was called Play From. The table below follows Build 34.
 
-1. Download the Glór na Sí v1.0 firmware binary from [GitHub Releases](https://github.com/squarewave-studio/glor-na-si/releases).
+1. Choose your firmware in [GitHub Releases](https://github.com/squarewave-studio/glor-na-si/releases) and check the controls for that version. If you already have the Build 34 test kit, use `GlorNaSi-v0.9.0-build34.bin` from that kit.
 2. Connect the Simple Touch to your computer with a USB data cable. On the Daisy Seed, hold **BOOT**, press and release **RESET**, then release **BOOT**.
 3. In a WebUSB-capable browser such as Chrome, open the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/). Connect to the board in DFU mode, choose the Glór na Sí `.bin` and program it. When programming finishes, reset the board if it does not restart.
 4. Connect the board’s audio output and start with your speakers or headphones at a low level.
 
 ## Place a Sound
 
-Choose **Voice** with the right switch in the middle. Move **Play From** up towards the chamber and hold **P05 Aah**, the centre sound pad. Move **Listen** down towards the entrance while the note sounds. The note stays where you placed it. Loops remember where each sound started, so you can walk past sounds recorded at different points in the passage.
+Choose **Voice** with the right switch in the middle. Move **Source** up towards the chamber and hold **P05 Aah**, the centre sound pad. Move **Listen** down towards the entrance while the note sounds. The note stays where you placed it. Loops remember where each sound started, so you can walk past sounds recorded at different points in the passage.
 
 ## Knobs, Faders and Switches
 
+<img src="../web/plate-front.png" width="460" alt="Build 34 faceplate with Pitch, Time, Character and Level above Motion and Speed">
+
 | Where | Control | What It Does |
 | --- | --- | --- |
-| Left fader, S36 | Play From | Places your next sound along the route from outside to the chamber. |
+| Left fader, S36 | Source | Places your next sound along the route from outside to the chamber. |
 | Right fader, S37 | Listen | Moves the listening position along the same route. |
-| Top row, first, S31 | Level | Volume for the selected layer, including its loop. |
+| Top row, first, S31 | Pitch | Drum tuning, Voice pitch or Material size. |
 | Top row, second, S32 | Time | Drum and Material decay, or Voice swell and release. |
 | Top row, third, S33 | Character | Drum hardness, Voice drift or Material force. |
-| Top row, fourth, S34 | Motion | Neutral at noon. Left sweeps lower or darker, right sweeps higher or brighter. It moves drum tuning and hardness, voice pitch and level or material size and force. |
-| Bottom left, S30 | Tuning / Pitch / Size | Drum tuning, Voice pitch or Material size. |
-| Bottom right, S35 | Loop Speed | The selected layer’s playback speed from 25% to 400%, with 100% at noon. Changes timing without transposing the sounds. |
+| Top row, fourth, S34 | Level | Volume for the selected layer, including its loop. |
+| Bottom left, S30 | Motion | Neutral at noon. Left sweeps lower or darker, right sweeps higher or brighter. It moves drum tuning and hardness, voice pitch and level or material size and force. |
+| Bottom right, S35 | Speed | The selected layer’s playback speed from 25% to 400%, with 100% at noon. Changes timing without transposing the sounds. |
 | Left switch, S09/S10 | Motion Rate | Down Slow, middle Medium and up Fast. The rate applies across layers. |
 | Right switch, S07/S08 | Layer | Down Drum, middle Voice and up Material. Other layers keep playing. |
 
-Each layer remembers its knob settings. After changing layers, turn a knob through its stored position to pick up that setting. Both faders follow the physical controls directly.
+Both faders run from outside at the bottom to the chamber at the top. The two switches sit on the touch plate below the knobs. Each layer remembers its knob settings. After changing layers, turn a knob through its stored position to pick up that setting. Both faders follow the physical controls directly.
 
 ## Sound Pads
 
@@ -49,13 +51,13 @@ Each layer remembers its knob settings. After changing layers, turn a knob throu
 | P08 | Edge Stick | Undertone | Small Roarer |
 | P09 | Hard Stick | Head Voice | Large Roarer |
 
-The five pitched Voice pads reuse the last vowel you played. Hold either roarer pad in Material to swing it, with **Play From** outside or in the chamber.
+The five pitched Voice pads reuse the last vowel you played. Hold either roarer pad in Material to swing it, with **Source** outside or in the chamber.
 
 ## Latch, Record and Erase
 
 | To Do This | On Simple Touch |
 | --- | --- |
-| Latch a sound | With the layer empty and unarmed, hold **P10**, tap a sound pad and release **P10**. A vowel or roarer sustains. A drum or material strike repeats about twice a second at normal Loop Speed. |
+| Latch a sound | With the layer empty and unarmed, hold **P10**, tap a sound pad and release **P10**. A vowel or roarer sustains. A drum or material strike repeats about twice a second at normal Speed. |
 | Stop a latch | Hold **P10** for about 0.6 seconds on the layer you latched. |
 | Record a loop | Tap **P10** on an empty layer to arm. Your first sound starts recording. Tap **P10** again to close the loop. Each layer has its own loop length. |
 | Add to a loop | Tap **P10** while the loop is playing to overdub. Tap again to finish. |

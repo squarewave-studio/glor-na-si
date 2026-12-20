@@ -2,7 +2,7 @@
 
 Voice of the Mound. An instrument by Joe Holland, developed during the Synthux residency 2026.
 
-Glór na Sí is a Simple Touch instrument inspired by the passage and chamber at Newgrange. I wanted to hear what an imagined ceremony might sound like from outside the mound, then walk towards it. Layer voices, frame drum and material sounds in independent loops. Play From places the next sound. Listen moves your listening position through the passage and chamber.
+Glór na Sí is a Simple Touch instrument inspired by the passage and chamber at Newgrange. I wanted to hear what an imagined ceremony might sound like from outside the mound, then walk towards it. Layer voices, frame drum and material sounds in independent loops. Source places the next sound. Listen moves your listening position through the passage and chamber.
 
 - [Play the Newgrange browser instrument](https://squarewave-studio.github.io/glor-na-si/) and choose **Tour** to record a scene step by step.
 - [Read the hardware manual](docs/MANUAL.md) or [download the printable Quick Manual](web/Glor-na-Si-Quick-Manual.pdf).
@@ -11,13 +11,13 @@ Glór na Sí is a Simple Touch instrument inspired by the passage and chamber at
 
 ## Play on Simple Touch
 
-The controls below are for the v1.0 firmware, which is awaiting a board test before release.
+These controls match the new faceplate for Build 34, pending a board test. Pitch is at the top left, Level at the top right and Motion at the bottom left. The [hardware manual](docs/MANUAL.md) also lists the earlier Build 33 positions.
 
-Connect the board’s audio output and choose Voice with the right switch in the middle. Move **Play From** towards the chamber and hold **P05 Aah**. While the note sounds, move **Listen** towards the entrance to hear it from further away.
+Connect the board’s audio output and choose Voice with the right switch in the middle. Move **Source** towards the chamber and hold **P05 Aah**. While the note sounds, move **Listen** towards the entrance to hear it from further away.
 
-On the v1.0 firmware, tap **P10** to arm a loop or hold it while tapping a sound pad on an empty layer to latch a sound. Each layer remembers its own **Loop Speed**. **Motion** is neutral at noon. The left switch sets Motion Rate and the right switch selects Drum, Voice or Material. The [hardware manual](docs/MANUAL.md) covers installation and the full pad map.
+Tap **P10** to arm a loop or hold it while tapping a sound pad on an empty layer to latch a sound. Each layer remembers its own **Speed**. **Motion** is neutral at noon. The left switch sets Motion Rate and the right switch selects Drum, Voice or Material. The [hardware manual](docs/MANUAL.md) covers installation and the full pad map.
 
-The v1.0 release will include a matching source archive for rebuilding the firmware. The root firmware tree is from an earlier build.
+To rebuild published firmware, use the matching source archive attached to its release. The root firmware tree is from an earlier build.
 
 ## Play in the Browser
 

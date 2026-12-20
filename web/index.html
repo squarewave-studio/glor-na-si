@@ -1,24 +1,25 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glór na Sí</title>
 <script>if (localStorage.getItem('glor-theme') === 'light') document.documentElement.dataset.theme = 'light';</script>
+<link rel="stylesheet" href="./faceplate.css">
 <style>
 
 :root {
   color-scheme: dark;
-  --bg: #151816;
-  --chassis: #252925;
-  --deck: #202420;
-  --recess: #141814;
-  --display: #101612;
+  --bg: #171614;
+  --chassis: #24221f;
+  --deck: #211f1c;
+  --recess: #171613;
+  --display: #12110f;
   --ink: #f0ebdf;
   --soft: #bdb9ae;
-  --accent: #ed9c87;
+  --accent: var(--gold);
   --accent-ink: #241b17;
   --edge: #737b71;
-  --seam: #3b443c;
-  --key-face: #313831;
+  --seam: #474239;
+  --key-face: #37332d;
   --key-edge: #616b61;
-  --knob-lit: #4a534a;
-  --knob-dim: #20251f;
+  --knob-lit: #564f44;
+  --knob-dim: #25221e;
   --void: #0a0e0c;
   --outline: #b2b9ad;
   --shadow: #303b34;
@@ -34,7 +35,7 @@
   --display: #e7e3d9;
   --ink: #242521;
   --soft: #57554e;
-  --accent: #8c332b;
+  --accent: var(--gold);
   --accent-ink: #fff3e8;
   --edge: #746f62;
   --seam: #c9c0af;
@@ -49,7 +50,7 @@
   --recess-depth: #aaa89b;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.3 system-ui,sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.3 var(--sans); }
 button,select,input { font: inherit; color: inherit; }
 button,select { border: 1px solid var(--edge); background: var(--deck); border-radius: 5px; }
 button { cursor: pointer; min-height: 44px; }
@@ -65,8 +66,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {
   display: flex; justify-content: space-between; align-items: center;
   gap: 10px; padding: 3px 4px 10px; border-bottom: 1px solid var(--seam);
 }
-.instrument-title h1 { margin: 0; font: italic 400 clamp(32px,4vw,53px)/1 Georgia,serif; }
-.instrument-title p { margin: 5px 0 0; color: var(--soft); font-size: 14px; }
+.instrument-title {display:grid;grid-template-columns:auto auto;align-items:center;column-gap:clamp(10px,1.3vw,18px)}
+.instrument-title::before {content:"";grid-row:span 2;width:clamp(44px,5.6vw,72px);aspect-ratio:1;background:var(--gold);mask:url("./triple-spiral.svg") center/contain no-repeat;-webkit-mask:url("./triple-spiral.svg") center/contain no-repeat}
+.instrument-title h1 { margin: 0; width:clamp(165px,21vw,265px); }
+.instrument-title p { margin: 5px 0 0; letter-spacing:.08em; color: var(--soft); font-size: 14px; }
 .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .header-actions button {
   min-height: 44px; min-width: 44px; padding: 0; border: 0;
@@ -98,7 +101,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {
 .help-sheet::backdrop { background: #080a08b8; }
 .help-head,.help-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .help-actions { flex-wrap: wrap; }
-.help-head h2 { margin: 0; font: 400 25px/1.1 Georgia,serif; }
+.help-head h2 { margin: 0; font: 400 25px/1.1 var(--sans); }
 .help-sheet button { padding-inline: 10px; }
 .guide-frame { display: block; width: 100%; height: min(67dvh, 560px); border: 0; margin-top: 8px; }
 .tour-guide {
@@ -126,7 +129,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {
   display: flex; flex-direction: column; justify-content: center;
 }
 .drawing-header { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.drawing-header h2 { margin: 0; font: 400 clamp(22px,3vw,31px)/1.1 Georgia,serif; }
+.drawing-header h2 { margin: 0; font: 400 clamp(22px,3vw,31px)/1.1 var(--sans); }
 .view-picker { display: inline-flex; gap: 3px; }
 .view-picker button { min-width: 44px; padding: 0; border: 0; background: transparent; font-size: 11px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 .view-picker .view-chip { display: inline-flex; align-items: center; padding: 0 7px; min-height: 24px; border: 1px solid var(--edge); border-radius: 4px; background: var(--display); }
@@ -149,7 +152,7 @@ figure svg { width: 100%; display: block; overflow: visible; }
   font-size: 12px; user-select: none; -webkit-user-select: none;
 }
 .knob { grid-template-rows: 2.3em 44px auto; align-items: center; }
-.knob > span { text-align: center; font-weight: 550; line-height: 1.12; }
+.knob > span { text-align: center; font-weight: 600; line-height: 1.12; }
 .knob > span { max-width: 100%; overflow-wrap: anywhere; }
 .knob { position: relative; touch-action: none; cursor: ns-resize; }
 .knob i {
@@ -159,13 +162,14 @@ figure svg { width: 100%; display: block; overflow: visible; }
   box-shadow: 0 0 0 2px var(--recess),0 2px 3px #0004;
   transform: rotate(var(--turn,0deg));
 }
-.knob i::before { content: ""; position: absolute; width: 2px; height: 10px; top: 3px; left: 18px; background: var(--ink); }
+.knob i {border-color:var(--gold)}
+.knob i::before { content: ""; position: absolute; width: 2px; height: 10px; top: 3px; left: 18px; background: var(--gold); }
 .knob input {
   position: absolute; opacity: .001; top: calc(2.3em + 4px);
   width: 44px; height: 44px; margin: 0; touch-action: none; cursor: ns-resize;
 }
 .knob:focus-within i { outline: 2px solid var(--accent); outline-offset: 3px; }
-.knob output,.fader output { color: var(--soft); font: 11px/1.4 ui-monospace,monospace; }
+.knob output,.fader output { color: var(--soft); font: 11px/1.4 var(--sans); }
 .layer-controls {
   grid-column: 1 / -1; min-width: 0; align-self: start;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
@@ -173,7 +177,7 @@ figure svg { width: 100%; display: block; overflow: visible; }
 }
 .layer-controls.motion-rate { grid-column: span 2; }
 .motion-caption { grid-column: 1 / -1; margin: 1px 0 0; color: var(--soft); font-size: 11px; text-align: center; }
-.layer-controls legend { padding: 0; line-height: 2.3; font-size: 12px; font-weight: 550; }
+.layer-controls legend { padding: 0; line-height: 2.3; font-size: 12px; font-weight: 600; }
 .layer-controls button { padding: 2px; font-size: 11px; }
 .layer-controls button[aria-pressed=true] {
   background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 650;
@@ -222,11 +226,14 @@ figure svg { width: 100%; display: block; overflow: visible; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   touch-action: none; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 1px 0 #fff1,0 2px 0 var(--recess);
 }
-.pad span { color: var(--soft); font: 11px/1.15 ui-monospace,monospace; }
+.pad span { color: var(--soft); font: 11px/1.15 var(--sans); }
 .pad.utility { min-height: 46px; flex-direction: row; gap: 7px; background: var(--recess); }
 .pad.sequence { flex-direction: column; gap: 3px; }
 .pad.sequence .sequence-label { font: inherit; color: inherit; }
-.pad.sequence .sequence-state { font: 600 11px/1.15 system-ui,sans-serif; color: var(--soft); }
+.pad.sequence .sequence-state { font: 600 11px/1.15 var(--sans); color: var(--soft); }
+/* During the tour P10 is disabled while it waits for the first note. */
+.pad.sequence[data-state=armed]:disabled { opacity: 1; }
+.pad.sequence[data-state=armed]:disabled .sequence-label { color: var(--soft); }
 .pad.sequence:is([data-state=armed],[data-state=overdubbing],[data-state=overdubbing-muted]) { border-color: var(--accent); }
 .pad.sequence:is([data-state=armed],[data-state=overdubbing],[data-state=overdubbing-muted]) .sequence-state { color: var(--accent); }
 .pad.sequence[data-state=recording] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -241,7 +248,7 @@ figure svg { width: 100%; display: block; overflow: visible; }
   .display { padding: 9px; }
 }
 @media (max-width: 600px) {
-  .instrument-title h1 { font-size: clamp(25px, 7.4vw, 36px); white-space: nowrap; }
+  .instrument-title h1 { width: min(48vw, 184px); }
   .instrument-title p { font-size: 11px; margin-top: 3px; }
   .header-actions button { font-size: 11px; }
   .header-chip { padding-inline: 5px; }
@@ -293,7 +300,7 @@ figure svg { width: 100%; display: block; overflow: visible; }
 .plan-kerb-stones{fill:none;stroke:var(--outline);stroke-opacity:.72;stroke-width:3.5;stroke-dasharray:19 4 13 3 23 5;vector-effect:non-scaling-stroke}
 .plan-contours{fill:none;stroke:var(--outline);opacity:.36}
 .plan-contours path{stroke-width:.7;vector-effect:non-scaling-stroke}
-.plate-labels{fill:var(--soft);font:22px system-ui,sans-serif}
+.plate-labels{fill:var(--soft);font:22px var(--sans)}
 .plate-labels text{paint-order:stroke;stroke:var(--display);stroke-width:5;stroke-linejoin:round}
 .plate-labels path{fill:none;stroke:var(--outline);stroke-opacity:.72;stroke-width:.75;vector-effect:non-scaling-stroke}
 .plate-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 2px;color:var(--soft);font-size:12px}
@@ -357,13 +364,13 @@ figure svg { width: 100%; display: block; overflow: visible; }
 #plan-drawing:not([hidden]) ~ .plate-footer .is-section{display:none}
 .model-scale{width:16.39%;min-width:0;flex:none}
 .scale-marks{display:block;height:5px;border:1px solid currentColor;background:linear-gradient(to right,currentColor 0 20%,transparent 20% 40%,currentColor 40% 60%,transparent 60% 80%,currentColor 80% 100%)}
-.scale-labels{display:flex;justify-content:space-between;gap:2px;white-space:nowrap;font:10px/1.4 ui-monospace,monospace}
+.scale-labels{display:flex;justify-content:space-between;gap:2px;white-space:nowrap;font:10px/1.4 var(--sans)}
 @media(max-width:600px){.plate-labels{font-size:26px}.plate-footer{font-size:11px}}
 .plan-uprights{fill:var(--shadow);stroke:var(--joint-line);stroke-width:1.4;opacity:.86}
 </style>
 <main class="chassis">
 <header class="instrument-header">
-  <div class="instrument-title"><h1 lang="ga">Glór na Sí</h1><p>Voice of the Mound</p></div>
+  <div class="instrument-title"><h1 class="wordmark" lang="ga"><span>Glór na Sí</span></h1><p>Voice of the Mound</p></div>
   <div class="header-actions">
     <button type="button" id="audio-toggle" aria-pressed="false" aria-describedby="audio-status"><span class="header-chip">Sound</span></button>
     <button type="button" id="about-open"><span class="header-chip">About</span></button>
@@ -620,20 +627,20 @@ figure svg { width: 100%; display: block; overflow: visible; }
 <p class="readout" id="readout"><span class="marker-key next" aria-hidden="true">◆</span> <span id="next-sound-position">Next sound in chamber</span> <span aria-hidden="true">·</span> <span class="marker-key" aria-hidden="true">⊙</span> <span id="listener-position">Listening outside</span></p></figure>
 <section class="panel" aria-label="Instrument controls">
 <div class="control-deck">
-  <label class="fader place"><span><span aria-hidden="true" class="marker-key next">◆</span>Play From</span><input id="place-fader" type="range" min="-3" max="22" step="0.1" value="22" aria-describedby="play-from-help"><output id="place-readout" aria-hidden="true"></output></label>
+  <label class="fader place"><span><span aria-hidden="true" class="marker-key next">◆</span>Source</span><input id="place-fader" type="range" min="-3" max="22" step="0.1" value="22" aria-describedby="source-help"><output id="place-readout" aria-hidden="true"></output></label>
   <div class="knob-grid">
-    <label class="knob" data-control="S31"><span>Level</span><input aria-label="Level" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">100%</output></label>
+    <label class="knob" data-control="S31"><span>Pitch</span><input aria-label="Pitch" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true" id="knob-4-readout">50%</output></label>
     <label class="knob" data-control="S32"><span>Swell</span><input aria-label="Swell" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">283 ms</output></label>
     <label class="knob" data-control="S33"><span>Drift</span><input aria-label="Drift" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">50%</output></label>
-    <label class="knob" data-control="S34"><span>Motion</span><input aria-label="Motion" aria-describedby="motion-help motion-target" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">Neutral</output></label>
-    <label class="knob" data-control="S30"><span>Pitch</span><input aria-label="Pitch" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true" id="knob-4-readout">50%</output></label>
+    <label class="knob" data-control="S34"><span>Level</span><input aria-label="Level" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">100%</output></label>
+    <label class="knob" data-control="S30"><span>Motion</span><input aria-label="Motion" aria-describedby="motion-help motion-target" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true">Neutral</output></label>
     <fieldset class="layer-controls motion-rate"><legend>Motion Rate</legend>
       <button type="button" data-rate="Slow" aria-pressed="true">Slow</button>
       <button type="button" data-rate="Medium" aria-label="Medium" aria-pressed="false">Med</button>
       <button type="button" data-rate="Fast" aria-pressed="false">Fast</button>
       <p class="motion-caption" id="motion-help">Noon Is Neutral · <span id="motion-target">Pitch and Tremolo</span></p>
     </fieldset>
-    <label class="knob" data-control="S35"><span>Loop Speed</span><input aria-label="Loop Speed" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true" id="knob-5-readout">50%</output></label>
+    <label class="knob" data-control="S35"><span>Speed</span><input aria-label="Speed" type="range" min="0" max="100" value="50"><i aria-hidden="true"></i><output aria-hidden="true" id="knob-5-readout">50%</output></label>
     <fieldset class="layer-controls"><legend>Layer</legend>
       <button type="button" data-layer="Drum" aria-pressed="false">Drum</button>
       <button type="button" data-layer="Voice" aria-pressed="true">Voice</button>
@@ -641,7 +648,7 @@ figure svg { width: 100%; display: block; overflow: visible; }
     </fieldset>
   </div>
   <label class="fader listen"><span><span aria-hidden="true" class="marker-key">⊙</span>Listen</span><input id="listen-fader" type="range" min="-3" max="22" step="0.1" value="-0.5" aria-label="Listen" aria-describedby="listen-help"><output id="listen-readout" aria-hidden="true"></output></label>
-  <span id="play-from-help" hidden>Sets where the next pad sound starts. Recorded sounds keep their position.</span>
+  <span id="source-help" hidden>Sets where the next pad sound starts. Recorded sounds keep their position.</span>
   <span id="listen-help" hidden>Moves where you hear the sounds from.</span>
 </div>
 <div class="pad-deck">
@@ -709,7 +716,7 @@ figure svg { width: 100%; display: block; overflow: visible; }
 </dialog>
 <script type="module">
 import { startInstrument } from "./instrument-audio.js?v=motion29";
-import { tourSteps } from "./demo.js?v=tour4";
+import { tourSteps } from "./demo.js?v=tour5";
 const theme = document.querySelector('#theme');
 const guideSheet = document.querySelector('#guide-sheet');
 const guideTitle = document.querySelector('#guide-title');
@@ -755,6 +762,15 @@ function openGuide(page, title, trigger) {
 }
 document.querySelector('#about-open').onclick = event => openGuide('./about.html?embed=1', 'About the Instrument', event.currentTarget);
 document.querySelector('#manual-open').onclick = event => openGuide('./manual.html?embed=1', 'Instrument Manual', event.currentTarget);
+// Escape should also work after following a link inside the embedded guide.
+guide.addEventListener('load', () => {
+  guide.contentDocument?.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && guideSheet.open) {
+      event.preventDefault();
+      guideSheet.close();
+    }
+  });
+});
 guideSheet.addEventListener('close', () => guideTrigger?.focus({ preventScroll: true }));
 const carvingsSheet = document.querySelector('#carvings-sheet');
 document.querySelector('#carvings-open').onclick = () => carvingsSheet.showModal();
@@ -812,7 +828,7 @@ function renderTour() {
       if (complete) cue = 'Your three loops are playing. Finish Tour to keep the mix, or explore the other controls first.';
     } else {
       showContinue = demoRun.placeAlreadySet;
-      if (showContinue && complete) cue = 'Play From is already in position. Continue when you’re ready to record.';
+      if (showContinue && complete) cue = 'Source is already in position. Continue when you’re ready to record.';
     }
   } else {
     target = sequenceButton;
@@ -1067,8 +1083,10 @@ const faders = [...document.querySelectorAll('.fader input')];
 const layerButtons = [...document.querySelectorAll('[data-layer]')];
 const motionRateButtons = [...document.querySelectorAll('[data-rate]')];
 const motionTarget = document.querySelector('#motion-target');
+// The audio module still expects the original control IDs in parameter order.
+const panelRefs = ['S31','S34','S32','S33','S35','S30'];
 const knobRefs = ['S30','S31','S32','S33','S35','S34'];
-const knobs = knobRefs.map(ref => document.querySelector('[data-control="' + ref + '"] input'));
+const knobs = panelRefs.map(ref => document.querySelector('[data-control="' + ref + '"] input'));
 const motionRates = { Slow: 'left', Medium: 'centre', Fast: 'right' };
 let motionRate = 'Slow';
 const switchPositions = { Drum: 'down', Voice: 'centre', Material: 'up' };
@@ -1080,7 +1098,8 @@ const padNames = {
 };
 const layer = { value: 'Voice' };
 let applyingLayerKnobs = false;
-const layerKnobs = [1, 2, 3, 0, 5, 4]; // S31, S32, S33, S30, S34, S35
+// Engine indices for saved Level, Time, Character, Pitch, Motion and Speed.
+const layerKnobs = [1, 2, 3, 0, 5, 4];
 const defaultLayerValues = {
   Drum: [50, 50, 40, 50, 50, 50],
   Voice: [50, 50, 50, 50, 50, 50],

@@ -6,12 +6,12 @@ Glór na Sí is a Simple Touch instrument inspired by the passage and chamber at
 
 - [Play the Newgrange browser instrument](https://squarewave-studio.github.io/glor-na-si/) and choose **Tour** to record a scene step by step.
 - [Read the hardware manual](docs/MANUAL.md) or [download the printable Quick Manual](web/Glor-na-Si-Quick-Manual.pdf).
-- [Browse the firmware release archive](https://github.com/squarewave-studio/glor-na-si/releases).
+- [Download the v0.9.0 firmware](https://github.com/squarewave-studio/glor-na-si/releases/download/v0.9.0/GlorNaSi-v0.9.0.bin) or [browse all releases](https://github.com/squarewave-studio/glor-na-si/releases).
 - [Watch the hardware demonstration](https://youtu.be/-YOGiZ0BaS8).
 
 ## Play on Simple Touch
 
-On the Build 34 faceplate, Pitch is at the top left, Level at the top right and Motion at the bottom left. The [hardware manual](docs/MANUAL.md) also lists the earlier Build 33 positions.
+In v0.9.0, Pitch is at the top left, Level at the top right and Motion at the bottom left. The [hardware manual](docs/MANUAL.md) also lists the v0.8.0 positions.
 
 Connect the board’s audio output and choose Voice with the right switch in the middle. Move **Source** towards the chamber and hold **P05 Aah**. While the note sounds, move **Listen** towards the entrance to hear it from further away.
 

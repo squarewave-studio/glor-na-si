@@ -1,14 +1,14 @@
 # Glór na Sí · Hardware Manual
 
-Voice of the Mound by Joe Holland. This guide covers **Build 34** on the Synthux Simple Touch 2.
+Voice of the Mound by Joe Holland. This guide covers **v0.9.0** on the Synthux Simple Touch 2.
 
 [Quick Manual and pad map (PDF)](../web/Glor-na-Si-Quick-Manual.pdf) · [Interactive board diagram](https://squarewave-studio.github.io/glor-na-si/manual.html#hardware) · [Browser instrument](https://squarewave-studio.github.io/glor-na-si/)
 
 ## Install the Firmware
 
-Check the build that came with your binary. **Build 33 (v0.8.0)** has Level at the top left, Motion at the top right and Tuning / Pitch / Size at the bottom left. The left fader was called Play From. The table below follows Build 34.
+**Using v0.8.0?** Level is at the top left, Motion at the top right and Tuning / Pitch / Size at the bottom left. The left fader was called Play From. The table below follows v0.9.0.
 
-1. For Build 34, use `GlorNaSi-v0.9.0-build34.bin`. For other versions, check the firmware and control layout in [GitHub Releases](https://github.com/squarewave-studio/glor-na-si/releases).
+1. Download [GlorNaSi-v0.9.0.bin](https://github.com/squarewave-studio/glor-na-si/releases/download/v0.9.0/GlorNaSi-v0.9.0.bin). For other versions, check the firmware and control layout in [GitHub Releases](https://github.com/squarewave-studio/glor-na-si/releases).
 2. Connect the Simple Touch to your computer with a USB data cable. On the Daisy Seed, hold **BOOT**, press and release **RESET**, then release **BOOT**.
 3. In a WebUSB-capable browser such as Chrome, open the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/). Connect to the board in DFU mode, choose the Glór na Sí `.bin` and program it. When programming finishes, reset the board if it does not restart.
 4. Connect the board’s audio output and start with your speakers or headphones at a low level.
@@ -19,7 +19,7 @@ Choose **Voice** with the right switch in the middle. Move **Source** up towards
 
 ## Knobs, Faders and Switches
 
-<img src="../web/plate-front.png" width="460" alt="Build 34 faceplate with Pitch, Time, Character and Level above Motion and Speed">
+<img src="../web/plate-front.png" width="460" alt="v0.9.0 faceplate with Pitch, Time, Character and Level above Motion and Speed">
 
 | Where | Control | What It Does |
 | --- | --- | --- |

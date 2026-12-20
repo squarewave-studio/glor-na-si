@@ -1,0 +1,5 @@
+(kicad_sch (version 20231120) (generator "eeschema") (uuid "73095eac-2208-5cec-acee-bb52b271e66f") (paper "A4")
+(title_block (title "Glór na Sí | Simple Touch 2") (rev "FIT REVIEW"))
+(lib_symbols)
+(text "Mechanical faceplate only. Open the PCB for the artwork and routed profile." (exclude_from_sim no) (at 40.64 40.64 0) (effects (font (size 2 2)) (justify left bottom)) (uuid "f1c6b7c9-723e-5a49-a20e-7d9f93f115ab"))
+(sheet_instances (path "/" (page "1"))))

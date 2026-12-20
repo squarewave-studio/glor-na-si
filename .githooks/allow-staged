@@ -1,1 +1,4 @@
 web/Glor-na-Si-Quick-Manual.pdf Published two-page instrument manual. Compressed PDF streams trigger false email matches.
+hardware/faceplate/kicad/Glor-na-Si.kicad_pcb Editable mechanical board with outlined lettering and copper artwork on both sides, over 1 MB.
+hardware/faceplate/Glor-na-Si-Faceplate-Review.zip Single download of the public faceplate files for fit and supplier review, over 1 MB.
+hardware/faceplate/Fit-Proof.pdf A4 vector fit proof with compressed artwork and embedded font subsets.

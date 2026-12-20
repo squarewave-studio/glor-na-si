@@ -238,6 +238,9 @@ def build(separate=False, rear_gold=False, plain_ends=False):
 
     for g in front[4:-1]:
         key = g.get("id")
+        # These icons occupy the four optional fader-end mounting positions.
+        if key == "fader-icons" and not plain_ends:
+            continue
         parts, spiral = split_field(g, None, "three-joined-spirals")
         if plain_ends and key == "surrounds":
             parts.extend(end_caps())

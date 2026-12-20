@@ -34,7 +34,7 @@ Choose **Voice** with the right switch in the middle. Move **Source** up towards
 | Left switch, S09/S10 | Motion Rate | Down Slow, middle Medium and up Fast. The rate applies across layers. |
 | Right switch, S07/S08 | Layer | Down Drum, middle Voice and up Material. Other layers keep playing. |
 
-Both faders run from outside at the bottom to the chamber at the top. The two switches sit on the touch plate below the knobs. Each layer remembers its knob settings. After changing layers, turn a knob through its stored position to pick up that setting. Both faders follow the physical controls directly.
+On both faders, slide up from the sunrise outside, through the passage and into the chamber marked by the mound. The two switches sit on the touch plate below the knobs. Each layer remembers its knob settings. After changing layers, turn a knob through its stored position to pick up that setting. Both faders follow the physical controls directly.
 
 ## Sound Pads
 

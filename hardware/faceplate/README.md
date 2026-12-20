@@ -4,6 +4,8 @@
 
 **Hold the order until the physical checks below are complete.** This is the Simple Touch 2 design shown in the online manual. It has three mounting holes, two continuous fader surrounds and gold on both faces. The four holes at the ends of the faders are omitted.
 
+On both Source and Listen, the sunrise marks the outside, the slot follows the passage and the mound marks the chamber.
+
 | Front | Rear |
 | --- | --- |
 | [![Front of the faceplate](svg/Glor-na-Si-Front.svg)](svg/Glor-na-Si-Front.svg) | [![Rear with the Newgrange entrance](svg/Glor-na-Si-Rear.svg)](svg/Glor-na-Si-Rear.svg) |
@@ -29,7 +31,7 @@ KiCad 10.0.8 reported zero DRC and ERC violations. Both mask plots sit entirely 
 
 ## Rebuild From the Original Artwork
 
-The [source SVGs](artwork/Sources/) retain the original template openings and ink layer names. The conversion script closes the four fader ends and assigns the rear artwork to copper and mask. Use the [finished SVGs](svg/) for comparison with the board.
+The [source SVGs](artwork/Sources/) retain the original template openings and ink layer names. The conversion script closes the four fader ends, adds the hidden `fader-icons` layer to front copper and mask and assigns the rear artwork to copper and mask. The icons only appear with `--plain-ends`. Use the [finished SVGs](svg/) for comparison with the board.
 
 Run these commands from this folder in a disposable copy with Python 3.13 and a virtual environment.
 

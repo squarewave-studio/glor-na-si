@@ -11,7 +11,7 @@ Glór na Sí is a Simple Touch instrument inspired by the passage and chamber at
 
 ## Play on Simple Touch
 
-These controls match the new faceplate for Build 34, pending a board test. Pitch is at the top left, Level at the top right and Motion at the bottom left. The [hardware manual](docs/MANUAL.md) also lists the earlier Build 33 positions.
+On the Build 34 faceplate, Pitch is at the top left, Level at the top right and Motion at the bottom left. The [hardware manual](docs/MANUAL.md) also lists the earlier Build 33 positions.
 
 Connect the board’s audio output and choose Voice with the right switch in the middle. Move **Source** towards the chamber and hold **P05 Aah**. While the note sounds, move **Listen** towards the entrance to hear it from further away.
 

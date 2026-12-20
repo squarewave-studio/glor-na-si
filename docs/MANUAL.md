@@ -1,6 +1,6 @@
 # Glór na Sí · Hardware Manual
 
-Voice of the Mound by Joe Holland. This guide shows the new Synthux Simple Touch 2 faceplate. **Build 34** is a test build for the proposed v0.9.0 release. It still needs a board test and is not available for public download.
+Voice of the Mound by Joe Holland. This guide covers **Build 34** on the Synthux Simple Touch 2.
 
 [Quick Manual and pad map (PDF)](../web/Glor-na-Si-Quick-Manual.pdf) · [Interactive board diagram](https://squarewave-studio.github.io/glor-na-si/manual.html#hardware) · [Browser instrument](https://squarewave-studio.github.io/glor-na-si/)
 
@@ -8,7 +8,7 @@ Voice of the Mound by Joe Holland. This guide shows the new Synthux Simple Touch
 
 Check the build that came with your binary. **Build 33 (v0.8.0)** has Level at the top left, Motion at the top right and Tuning / Pitch / Size at the bottom left. The left fader was called Play From. The table below follows Build 34.
 
-1. Choose your firmware in [GitHub Releases](https://github.com/squarewave-studio/glor-na-si/releases) and check the controls for that version. If you already have the Build 34 test kit, use `GlorNaSi-v0.9.0-build34.bin` from that kit.
+1. For Build 34, use `GlorNaSi-v0.9.0-build34.bin`. For other versions, check the firmware and control layout in [GitHub Releases](https://github.com/squarewave-studio/glor-na-si/releases).
 2. Connect the Simple Touch to your computer with a USB data cable. On the Daisy Seed, hold **BOOT**, press and release **RESET**, then release **BOOT**.
 3. In a WebUSB-capable browser such as Chrome, open the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/). Connect to the board in DFU mode, choose the Glór na Sí `.bin` and program it. When programming finishes, reset the board if it does not restart.
 4. Connect the board’s audio output and start with your speakers or headphones at a low level.

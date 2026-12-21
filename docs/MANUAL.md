@@ -23,7 +23,7 @@ Every feature in v0.9.0 works with nothing soldered to the faceplate. Use the or
 
 The opening above the door is for an optional light sensor. Firmware support is in development. The idea is to change the sound by shading the opening with your hand.
 
-[KiCad files and fit proof](../hardware/faceplate/) · [Watch the layers change](https://squarewave-studio.github.io/glor-na-si/faceplate-k1-1.mp4)
+[KiCad files and fit proof](../hardware/faceplate/)
 
 ## Knobs, Faders and Switches
 

@@ -8,7 +8,7 @@ Glór na Sí is a Simple Touch instrument inspired by the passage and chamber at
 - [Read the hardware manual](docs/MANUAL.md) or [download the printable Quick Manual](web/Glor-na-Si-Quick-Manual.pdf).
 - [Download the v0.9.0 firmware](https://github.com/squarewave-studio/glor-na-si/releases/download/v0.9.0/GlorNaSi-v0.9.0.bin) or [browse all releases](https://github.com/squarewave-studio/glor-na-si/releases).
 - [Watch the hardware demonstration](https://youtu.be/-YOGiZ0BaS8).
-- [Get the K1.1 faceplate artwork, KiCad project and 1:1 fit proof](hardware/faceplate/). [Watch the 50-second layer walkthrough](https://squarewave-studio.github.io/glor-na-si/faceplate-k1-1.mp4). Check the fit and rear clearance on a sample before ordering a batch.
+- [Get the K1.1 faceplate artwork, KiCad project and 1:1 fit proof](hardware/faceplate/). Check the fit and rear clearance on a sample before ordering a batch.
 
 Every feature in v0.9.0 works with nothing soldered to the faceplate. The optional light sensor is designed to add another way to play. Firmware support for it is in development.
 

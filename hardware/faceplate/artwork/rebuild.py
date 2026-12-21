@@ -1,6 +1,6 @@
 """Rebuild the local artwork review board from the two outlined SVG masters."""
 
-import sys
+import re
 import xml.etree.ElementTree as E
 from collections import defaultdict
 from itertools import pairwise
@@ -8,7 +8,7 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 import numpy as np
-from shapely import LineString, Point, Polygon, get_parts, make_valid, unary_union
+from shapely import box, LineString, Point, Polygon, get_parts, make_valid, unary_union
 from shapely.affinity import affine_transform
 from shapely.geometry.polygon import orient
 from svgpathtools import parse_path
@@ -63,7 +63,7 @@ def unpack(g, m=None, parent="", f="black", sw=0):
             pts = xy(p)
             if f != "none" and len(pts) > 2:
                 obj = obj.symmetric_difference(make_valid(Polygon(pts)))
-            if sw:
+            if sw and g.get("stroke", "none") != "none":
                 obj = obj.union(LineString(pts).buffer(sw / 2))
     elif g.tag.endswith(("title", "desc")):
         return
@@ -110,26 +110,9 @@ LOWER_DIAMETER = 3.0
 FADER_ENDS = {5, 6, 15, 16}
 
 
-def end_caps():
-    # Complete the round ends at the original radii when there is no fastener.
-    for x in (5.078, 75.769):
-        for r in (2.68, 3.36):
-            for y, sign in ((36.99, -1), (58.97, 1)):
-                theta = np.linspace(-0.685, 0.685, 56)
-                pts = list(zip(x + r * np.sin(theta), y + sign * r * np.cos(theta)))
-                yield LineString(pts).buffer(0.13)
-
-
-def build(separate=False, rear_gold=False, plain_ends=False):
-    path = base / "Glor-na-Si.kicad_pcb"
-    if separate:
-        path = base / "Review" / "Ink-Separations.kicad_pcb"
-    if rear_gold:
-        path = base / "Review" / "Rear-ENIG-Study" / path.name
-        path.parent.mkdir(parents=True, exist_ok=True)
-    if plain_ends:
-        path = base / "Review" / "Fader-Study" / path.name
-        path.parent.mkdir(parents=True, exist_ok=True)
+def build():
+    path = base / "Review" / "Glor-na-Si.kicad_pcb"
+    path.parent.mkdir(exist_ok=True)
     shapes = []
     groups = defaultdict(list)
 
@@ -162,7 +145,7 @@ def build(separate=False, rear_gold=False, plain_ends=False):
     ]
     routes = []
     for i, e in enumerate(mech):
-        if plain_ends and i in FADER_ENDS:
+        if i in FADER_ENDS:
             continue
         curve = parse_path(e.get("d"))
         if i in (1, 2):
@@ -194,8 +177,40 @@ def build(separate=False, rear_gold=False, plain_ends=False):
             x, y, LOWER_DIAMETER / 2, "Edge.Cuts", "Lower bolt holes - verify diameter"
         )
         routes.append(Point(x, y).buffer(LOWER_DIAMETER / 2, quad_segs=160))
+
+    # A true rounded rectangle, so the profile plot retains the four milling arcs.
+    x, y = 40.45, 55.20
+    window = box(x - 0.5, y - 0.445, x + 0.5, y + 0.445).buffer(0.50, quad_segs=72)
+    routes.append(window)
+    for i, (cx, cy) in enumerate(
+        [
+            (x + 0.5, y - 0.445),
+            (x + 0.5, y + 0.445),
+            (x - 0.5, y + 0.445),
+            (x - 0.5, y - 0.445),
+        ]
+    ):
+
+        def arcpoint(t):
+            a = (i - 1 + t) * np.pi / 2
+            return cx + 0.5 * np.cos(a), cy + 0.5 * np.sin(a)
+
+        a, b, c = map(arcpoint, [0, 0.5, 1])
+        end = [
+            (x + 1, y + 0.445),
+            (x - 0.5, y + 0.945),
+            (x - 1, y - 0.445),
+            (x + 0.5, y - 0.945),
+        ][i]
+        for kind, body in [
+            ("arc", f"(start {pos(a)}) (mid {pos(b)}) (end {pos(c)})"),
+            ("line", f"(start {pos(c)}) (end {pos(end)})"),
+        ]:
+            shapes.append(
+                f'(gr_{kind} {body} (stroke (width 0.05) (type solid)) (layer "Edge.Cuts") (uuid "{uid(kind+str(i))}"))'
+            )
     plate = routes[0].difference(unary_union(routes[1:]))
-    assert plate.is_valid and len(plate.interiors) == (13 if plain_ends else 17)
+    assert plate.is_valid and len(plate.interiors) == 14
     for e in get(front, "hardware-study"):
         circle(
             *[float(e.get(k)) for k in ("cx", "cy", "r")],
@@ -203,19 +218,43 @@ def build(separate=False, rear_gold=False, plain_ends=False):
             "Unmeasured hardware envelopes",
         )
     safe = plate.buffer(-0.28, quad_segs=24)
-    safeink = plate.buffer(-0.18, quad_segs=24)
+
     layers = defaultdict(list)
 
     def draw(group, objs, targets, clip):
         raw = unary_union(objs)
         trimmed = raw.intersection(clip)
-        # Round only the cropped carving tips. Leave lettering and controls as drawn.
-        if group in ("Front shoulder", "Front threshold", "Rear shoulder"):
-            band = clip.difference(clip.buffer(-0.21))
-            trimmed = trimmed.difference(band).union(
-                trimmed.buffer(-0.082).buffer(0.082)
-            )
-        trimmed = trimmed.simplify(0.002)
+        # Open the small gap at the top of each lower-case a in the
+        # two-line rear inscription. Centres are in front-view millimetres.
+        if group.startswith("B artwork"):
+            counters = [
+                (30.174, 60.977),
+                (46.861, 60.978),
+                (52.936, 60.977),
+                (35.435, 63.129),
+                (40.138, 63.127),
+                (42.235, 63.128),
+                (53.046, 63.129),
+                (29.845, 65.627),
+                (36.597, 65.628),
+                (50.840, 65.628),
+            ]
+            for x0, y0 in counters:
+                channel = LineString([(x0 - 0.13, y0 - 0.034), (x0 + 0.13, y0 + 0.034)])
+                trimmed = trimmed.difference(channel.buffer(0.076))
+        # Round sharp letter tips and internal notches so that a 0.10 mm
+        # feature survives etching. Work on artwork only, never on the lands,
+        # tracks, drill coordinates or mechanical routes.
+        radius = 0.056
+        gap_radius = 0.070
+        trimmed = (
+            trimmed.buffer(gap_radius, quad_segs=10)
+            .buffer(-gap_radius - radius, quad_segs=10)
+            .buffer(radius, quad_segs=10)
+            .simplify(0.0006)
+        )
+        if group.endswith("artwork Cu"):
+            trimmed = trimmed.union(unary_union(layers[targets[0][0] + ".Mask"]))
         for part in get_parts(trimmed):
             if part.geom_type != "Polygon" or part.area < 0.002:
                 continue
@@ -225,63 +264,156 @@ def build(separate=False, rear_gold=False, plain_ends=False):
                 layers[layer].append(part)
         print(group, "area (mm2)", round(raw.area, 3), "to", round(trimmed.area, 3))
 
-    gold = ["F.Cu", "F.Mask"]
+    # SVG masters are viewed from outside. The rear base layer is already
+    # reflected inside its SVG, while the actual circuit is in rear coordinates.
+    def master(name):
+        return E.parse(base.parent / "svg" / f"Glor-na-Si-{name}.svg").getroot()[0]
 
-    # Keep both triple spirals selectable independently of their surrounding fields.
-    def split_field(g, transform, spiral_id):
-        objs = list(unpack(g, transform))
-        field = [p for name, p in objs if name != spiral_id]
-        spiral = [p for name, p in objs if name == spiral_id]
-        if g.get("id") == "shoulder":
-            assert len(spiral) == 1
-        return field, spiral
-
-    for g in front[4:-1]:
-        key = g.get("id")
-        # These icons occupy the four optional fader-end mounting positions.
-        if key == "fader-icons" and not plain_ends:
+    f, r = master("Front"), master("Rear")
+    assert float(get(f, "roof-box-front").get("width")) == 2
+    for side, face in [("F", f), ("B", r)]:
+        for index, layer in [(2, "Mask"), (1, "Cu")]:
+            ink = [p for _, p in unpack(face[0][index])]
+            if index == 1:
+                ink.extend(p for _, p in unpack(face[0][2]))
+            # The first entrance spiral joins the left dial. Round their
+            # shared outline together so the join has no acute recess.
+            if side == "F" and index == 1:
+                ink.extend(p for _, p in unpack(f[1]))
+            draw(side + " artwork " + layer, ink, [side + "." + layer], safe)
+    k1 = get(f, "K1")
+    (_, stone), *grooves = unpack(k1)
+    stone = stone.simplify(0.001)
+    engraving = unary_union([p for _, p in grooves])
+    drill = get(f, "P01-drill")
+    via = tuple(float(drill.get(k)) for k in ("cx", "cy"))
+    assert stone.contains(Point(via).buffer(0.31))
+    exposed = stone.difference(engraving).difference(Point(via).buffer(0.23))
+    draw("Stone engraving", [exposed], ["F.Mask"], safe)
+    layers["F.Cu"].append(stone)
+    for node in [*f[14:18], *f[2:14]]:
+        if node.tag.endswith(("rect", "circle")) or node == k1:
             continue
-        parts, spiral = split_field(g, None, "three-joined-spirals")
-        if plain_ends and key == "surrounds":
-            parts.extend(end_caps())
-        draw(
-            "Front " + key,
-            parts,
-            ["F.Cu"] if key in ["shoulder", "threshold"] else gold,
-            safe,
+        targets = ["F.Cu"]
+        if node.get("fill") == "#f0c879":
+            targets.append("F.Mask")
+        # Leave a clear channel between the carved shoulders and the knob tails.
+        clip = safe.difference(stone.buffer(0.22))
+        if node.get("stroke") == "#595346":
+            clip = clip.difference(unary_union(layers["F.Cu"]).buffer(0.17))
+        draw("Entrance", [p for _, p in unpack(node)], targets, clip)
+
+    nets = {"3V3": 1, "OUT": 2, "GND": 3, "P01": 4, "unconnected-(U1-NC-Pad4)": 5}
+
+    def net(n):
+        return f'(net {nets[n]} "{n}")'
+
+    def rear_xy(x, y):
+        return 80.90 - x, y
+
+    def points(node):
+        return [rear_xy(*map(float, s.split(","))) for s in node.get("points").split()]
+
+    def local(p, origin):
+        return f"{p[0]-origin[0]:.6f} {p[1]-origin[1]:.6f}"
+
+    def footprint(ref, value, centre, pads, side="B", fab=""):
+        name = ref.rstrip("0123456789") + "_" + value.replace(" ", "_")
+        props = ""
+        for i, (key, v) in enumerate(
+            [
+                ("Reference", ref),
+                ("Value", value),
+                (
+                    "Datasheet",
+                    "https://docs.broadcom.com/doc/AV02-0053EN" if ref == "U1" else "",
+                ),
+            ]
+        ):
+            props += f'(property "{key}" "{v}" (at 0 {3+i*1.5} 0) (layer "{side}.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))'
+        body = (
+            f'(layer "{side}.Cu") (uuid "{uid("pcb"+ref)}") (at {pos(centre)}) {props} (path "/{uid("sym"+ref)}") (attr smd dnp) {fab} '
+            + " ".join(pads)
         )
-        if spiral:
-            draw("Front triple spiral", spiral, ["F.Cu"], safe)
-            # Same 12 micrometre inset as the selected B preview.
-            draw("Front triple spiral", [spiral[0].buffer(-0.012)], ["F.Mask"], safe)
-    mirror = np.array([[-1.0, 0.0, 80.9], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])
-    light = ["B.Cu", "B.Mask"] if rear_gold else ["B.SilkS"]
-    muted = ["B.Cu"] if rear_gold else ["User.1" if separate else "B.SilkS"]
-    clip = safe if rear_gold else safeink
-    for g in rear[4:-1]:
-        key = g.get("id")
-        parts, spiral = split_field(g, mirror, "rear-three-spirals")
-        if plain_ends and key == "surrounds":
-            parts.extend(end_caps())
-        draw("Rear " + key, parts, muted if key == "shoulder" else light, clip)
-        if spiral:
-            draw("Rear triple spiral", spiral, light, clip)
-    if rear_gold:
-        assert (
-            unary_union(layers["B.Mask"]).difference(unary_union(layers["B.Cu"])).area
-            < 1e-6
+        shapes.append(f'(footprint "K1:{name}" {body})')
+        directory = path.parent / "K1.pretty"
+        directory.mkdir(exist_ok=True)
+        lib = body[body.index("(attr") :]
+        lib = re.sub(r'\(net \d+ "[^"]+"\)', "", lib)
+        lib = lib.replace(" dnp)", " )")
+        (directory / (name + ".kicad_mod")).write_text(
+            f'(footprint "{name}" (version 20240108) (generator "pcbnew") (layer "{side}.Cu") {lib})\n'
         )
+
+    def custom(num, n, poly, anchor, origin, side):
+        coords = " ".join(
+            f"(xy {local(pt,anchor)})" for pt in list(poly.exterior.coords)[:-1]
+        )
+        mask = '"B.Mask"' if side == "B" else ""
+        return f'(pad "{num}" smd custom (at {local(anchor,origin)}) (size 0.45 0.45) (layers "{side}.Cu" {mask}) {net(n)} (options (clearance outline) (anchor circle)) (primitives (gr_poly (pts {coords}) (width 0) (fill yes))))'
+
+    footprint("TP1", "K1", via, [custom(1, "P01", stone, via, via, "F")], "F")
+    shapes.append(
+        f'(via (at {pos(via)}) (size 0.6) (drill 0.25) (layers "F.Cu" "B.Cu") (net 4) (uuid "{uid("spiral-via")}"))'
+    )
+    circuit = get(r, "rear-sensor-and-touch")
+    for index, line in enumerate(circuit):
+        if not line.tag.endswith("polyline"):
+            continue
+        pts = points(line)
+        for j, (a, b) in enumerate(pairwise(pts)):
+            shapes.append(
+                f'(segment (start {pos(a)}) (end {pos(b)}) (width 0.2) (layer "B.Cu") (net {nets[line.get("data-net")]}) (uuid "{uid(f"track{index}-{j}")}"))'
+            )
+    for ref, value, centre, number in [
+        ("U1", "APDS-9006-020", (x, y), 4),
+        ("C1", "100nF_0805", rear_xy(44, 56.48), 2),
+    ]:
+        pads = []
+        for i in range(1, number + 1):
+            node = get(circuit, f"{ref}-{i}")
+            a, b, w, h = [float(node.get(k)) for k in ["x", "y", "width", "height"]]
+            n = node.get("data-net")
+            if n == "NC":
+                n = "unconnected-(U1-NC-Pad4)"
+            loc = local(rear_xy(a + w / 2, b + h / 2), centre)
+            pads.append(
+                f'(pad "{i}" smd roundrect (at {loc}) (size {w} {h}) (layers "B.Cu" "B.Mask") (roundrect_rratio {.04/min(w,h)}) {net(n)})'
+            )
+        mark = (
+            '(fp_circle (center 1.15 -1.7) (end 1.29 -1.7) (stroke (width 0.1) (type solid)) (fill solid) (layer "B.Fab"))'
+            if ref == "U1"
+            else ""
+        )
+        footprint(ref, value, centre, pads, fab=mark)
+    harness = []
+    origin = rear_xy(43.9, 54.48)
+    for node in circuit:
+        if node.tag.endswith("polygon"):
+            poly = Polygon(points(node))
+            harness.append(
+                custom(
+                    len(harness) + 1,
+                    node.get("data-net"),
+                    poly,
+                    poly.centroid.coords[0],
+                    origin,
+                    "B",
+                )
+            )
+    assert len(harness) == 4
+    footprint("J1", "Wire_pads", origin, harness)
     for name, ids in groups.items():
         members = " ".join(f'"{id}"' for id in ids)
         shapes.append(f'(group "{name}" (uuid "{uid(name)}") (members {members}))')
     header = """(kicad_pcb (version 20240108) (generator "pcbnew")
  (general (thickness 1.6)) (paper "A4")
- (title_block (title "Glór na Sí | Simple Touch 2") (rev "FIT REVIEW") (comment 1 "Provisional thickness and lower mounts. Do not fabricate."))
+ (title_block (title "Glór na Sí | Simple Touch 2") (rev "K1.1 | BARE FACEPLATE") (comment 1 "Unpopulated. Check mechanical fit and optional parts on sample before batch."))
  (layers (0 "F.Cu" signal) (31 "B.Cu" signal)
  (34 "B.Paste" user) (35 "F.Paste" user)
  (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen")
  (38 "B.Mask" user) (39 "F.Mask" user) (44 "Edge.Cuts" user)
- (50 "User.1" user "Rear-muted-ink") (51 "User.2" user "Open-DXF-references") (52 "User.3" user "Hardware-assumptions"))
+ (48 "B.Fab" user) (49 "F.Fab" user) (50 "User.1" user "Rear-muted-ink") (51 "User.2" user "Open-DXF-references") (52 "User.3" user "Hardware-assumptions"))
  (setup
  (stackup
  (layer "F.SilkS" (type "Top Silk Screen") (color "White"))
@@ -297,37 +429,13 @@ def build(separate=False, rear_gold=False, plain_ends=False):
  (pad_to_mask_clearance 0) (aux_axis_origin 108 70) (grid_origin 108 70))
  (net 0 "")
 """
-    if rear_gold:
-        header = header.replace("FIT REVIEW", "B REAR ENIG STUDY").replace(
-            "Provisional thickness and lower mounts.",
-            "Rear metal clearance unverified.",
-        )
-    if plain_ends:
-        header = header.replace("B REAR ENIG STUDY", "NO FADER HOLES STUDY").replace(
-            "FIT REVIEW", "NO FADER HOLES STUDY"
-        )
+    header += "".join(f'(net {idx} "{n}")\n' for n, idx in nets.items())
     path.write_text(header + "\n".join(shapes) + "\n)\n")
-    for name, parts in layers.items():
-        g = unary_union(parts)
-        print(
-            name,
-            len(parts),
-            round(g.area, 4),
-            "edge clearance",
-            round(plate.boundary.distance(g), 4),
-        )
-        if name == "F.Mask":
-            assert g.difference(unary_union(layers["F.Cu"])).area < 1e-6
-        if not separate and "--audit" in sys.argv:
-            (base / "Review" / (name + ".wkb")).write_bytes(g.wkb)
+    for side in "FB":
+        cu, mask = (unary_union(layers[side + "." + k]) for k in ["Cu", "Mask"])
+        assert mask.difference(cu.buffer(0.003)).area < 0.0001
+        print(side, "Artwork to route", round(plate.boundary.distance(cu), 4))
 
 
 if __name__ == "__main__":
-    (base / "Review").mkdir(exist_ok=True)
-    if "--separate" in sys.argv and "--rear-gold" in sys.argv:
-        raise SystemExit("Select only one rear finish")
-    if "--plain-ends" in sys.argv and "--separate" in sys.argv:
-        raise SystemExit("Fader study does not produce ink separations")
-    build(
-        "--separate" in sys.argv, "--rear-gold" in sys.argv, "--plain-ends" in sys.argv
-    )
+    build()

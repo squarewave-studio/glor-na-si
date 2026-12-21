@@ -1,0 +1,1 @@
+(footprint "C_100nF_0805" (version 20240108) (generator "pcbnew") (layer "B.Cu") (attr smd )  (pad "1" smd roundrect (at 0.950000 0.000000) (size 1.0 1.24) (layers "B.Cu" "B.Mask") (roundrect_rratio 0.04) ) (pad "2" smd roundrect (at -0.950000 0.000000) (size 1.0 1.24) (layers "B.Cu" "B.Mask") (roundrect_rratio 0.04) ))

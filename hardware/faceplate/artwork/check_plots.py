@@ -139,6 +139,11 @@ def check():
             unary_union([region(p) for p in objects(side + "_" + key)])
             for key in ["Cu", "Mask"]
         ]
+        # A missing masked fill can leave the artwork looking correct.
+        coverage = 100 * cu.area / board.area
+        expected = 55.39 if side == "F" else 51.48
+        assert abs(coverage - expected) < 0.1, (side, "coverage", coverage)
+        print(side, "copper coverage (%)", round(coverage, 2))
         assert board.contains(cu)
         print(
             side,
@@ -170,6 +175,8 @@ def check():
             assert v == pad(41, 53.555) == pad(41, 56.845) == pad(43.05, 56.48)
             assert out == pad(39.9, 53.555) and gnd == pad(44.95, 56.48)
             assert pad(39.9, 56.845) not in [v, out, gnd, touch]
+        expected_area = 74.164 if side == "F" else 6.650
+        assert abs(island.area - expected_area) < 0.01, (side, "P01", island.area)
         print("P01 area", round(island.area, 3))
 
 

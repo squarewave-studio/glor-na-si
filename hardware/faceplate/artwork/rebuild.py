@@ -5,7 +5,7 @@ import xml.etree.ElementTree as E
 from collections import defaultdict
 from itertools import pairwise
 from pathlib import Path
-from uuid import NAMESPACE_URL, uuid5
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 import numpy as np
 from shapely import box, LineString, Point, Polygon, get_parts, make_valid, unary_union
@@ -408,7 +408,7 @@ def build():
         shapes.append(f'(group "{name}" (uuid "{uid(name)}") (members {members}))')
     header = """(kicad_pcb (version 20240108) (generator "pcbnew")
  (general (thickness 1.6)) (paper "A4")
- (title_block (title "Glór na Sí | Simple Touch 2") (rev "K1.1 | BARE FACEPLATE") (comment 1 "Unpopulated. Check mechanical fit and optional parts on sample before batch."))
+ (title_block (title "Glór na Sí | Simple Touch 2") (rev "K1.2 | BARE FACEPLATE") (comment 1 "Unpopulated. Check mechanical fit and optional parts on sample before batch."))
  (layers (0 "F.Cu" signal) (31 "B.Cu" signal)
  (34 "B.Paste" user) (35 "F.Paste" user)
  (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen")
@@ -430,6 +430,25 @@ def build():
  (net 0 "")
 """
     header += "".join(f'(net {idx} "{n}")\n' for n, idx in nets.items())
+    # Fixed, floating copper in board coordinates on both faces. Keep the
+    # rear in board view and preserve the bridges across internal voids.
+    # check_plots.py verifies the combined artwork and fill after plotting.
+    identifiers = set(re.findall(r'\(uuid "([^"]+)"', "\n".join(shapes)))
+    for side in "FB":
+        fill = E.parse(src / f"K1-Fill-{side}.svg").getroot()
+        for polygon in fill.findall("{*}polygon"):
+            ident = str(UUID(polygon.get("id", "").removeprefix("fill-")))
+            if ident in identifiers:
+                raise ValueError(f"Duplicate copper polygon ID {ident}")
+            identifiers.add(ident)
+            coords = polygon.get("points").split()
+            if len(coords) < 6 or len(coords) % 2:
+                raise ValueError(f"Invalid copper polygon {ident}")
+            pts = " ".join(f"(xy {x} {y})" for x, y in zip(coords[::2], coords[1::2]))
+            shapes.append(
+                f'(gr_poly (pts {pts}) (stroke (width 0) (type solid)) '
+                f'(fill yes) (layer "{side}.Cu") (uuid "{ident}"))'
+            )
     path.write_text(header + "\n".join(shapes) + "\n)\n")
     for side in "FB":
         cu, mask = (unary_union(layers[side + "." + k]) for k in ["Cu", "Mask"])

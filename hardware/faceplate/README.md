@@ -1,4 +1,4 @@
-# Glór na Sí | K1.1 Faceplate
+# Glór na Sí | K1.2 Faceplate
 
 [KiCad project](kicad/Glor-na-Si.kicad_pro) · [A4 fit proof](Fit-Proof.pdf) · [Review archive](Glor-na-Si-Faceplate-Review.zip)
 
@@ -7,6 +7,12 @@
 | Front | Rear as seen from behind |
 | --- | --- |
 | [![Front](svg/Glor-na-Si-Front.svg)](svg/Glor-na-Si-Front.svg) | [![Rear](svg/Glor-na-Si-Rear.svg)](svg/Glor-na-Si-Rear.svg) |
+
+## What Changed in K1.2
+
+The spirals around In and Out are gold on both faces. The three mounting holes stay plain. Extra copper under the black mask covers the open areas for a more even finish. Total copper coverage is about 55% on the front and 51% on the rear.
+
+The additional copper consists of fixed, electrically isolated polygons. The nearest new copper on the front is 8.18 mm from the entrance stone. On the rear it stays 1.95 mm from the P01 connection and clear of the sensor circuit. Check for missed touches and false triggers on a sample, both with and without P01 wired.
 
 ## What to Check
 
@@ -30,9 +36,9 @@ For a bench trial, put the 10 kΩ load and 1 µF capacitor in parallel from OUT 
 
 ## Checks and Regeneration
 
-KiCad 10.0.8 reported zero ERC and DRC violations, unconnected items or schematic parity issues. The plotted clearance is about 0.28 mm to the nearest routed edge and 0.30 mm at the roof box. Distinct copper and mask regions are at least 0.15 mm apart. KLayout checked opposing edges on all four plots at 0.102 mm width, 0.102 mm copper spacing and 0.13 mm black mask spacing. Four shared corners where tracks meet their own pads have zero separation by design. A second check erodes each region and its inverse to detect narrow necks. These checks cover nominal artwork, not fabrication tolerances. The K1.1 plots round the tips and widen ten small counters in the back lettering. The drill reader flags KiCad’s G90 after the header but reads and verifies the single plated hit.
+KiCad 10.0.8 reported zero ERC and DRC violations, unconnected items or schematic parity issues. The plotted clearance is about 0.28 mm to the nearest routed edge and 0.30 mm at the roof box. Distinct copper and mask regions are at least 0.15 mm apart. KLayout checked opposing edges on all four plots at 0.102 mm width, 0.102 mm copper spacing and 0.13 mm black mask spacing. Four shared corners where tracks meet their own pads have zero separation by design. A second check erodes each region and its inverse to detect narrow necks. These checks cover nominal artwork, not fabrication tolerances. The plots round the tips and widen ten small counters in the back lettering. The drill reader flags KiCad’s G90 after the header but reads and verifies the single plated hit.
 
-The [SVG masters](svg/) supply the artwork and wiring. The [original drawings](artwork/Sources/) supply the template and hardware guides. The generator trims the artwork for clearance. Use the actual plots for fabrication review.
+The [SVG masters](svg/) supply the artwork and wiring. The [original drawings](artwork/Sources/) supply the template and hardware guides. The generator trims the artwork for clearance. The two K1-Fill SVG files use KiCad board coordinates. Both faces are drawn from the front. Refilling zones in KiCad leaves these fixed polygons in place. If you move any artwork or wiring, check the fill again before plotting. Use the actual plots for fabrication review.
 
 Run from this directory in a disposable copy with a Python 3.13 virtual environment and KiCad 10.0.8.
 

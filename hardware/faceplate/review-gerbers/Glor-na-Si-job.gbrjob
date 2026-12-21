@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-21T13:38:11+00:00"
+    "CreationDate": "2026-12-21T15:14:22+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "Glor-na-Si",
       "GUID": "476c6f72-2d6e-4612-9d53-692e6b696361",
-      "Revision": "K1.1 | BARE FACEPLATE"
+      "Revision": "K1.2 | BARE FACEPLATE"
     },
     "Size": {
       "X": 80.95,

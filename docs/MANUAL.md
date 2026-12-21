@@ -17,9 +17,9 @@ Voice of the Mound by Joe Holland. This guide covers **v0.9.0** on the Synthux S
 
 Choose **Voice** with the right switch in the middle. Move **Source** up towards the chamber and hold **P05 Aah**, the centre sound pad. Move **Listen** down towards the entrance while the note sounds. The note stays where you placed it. Loops remember where each sound started, so you can walk past sounds recorded at different points in the passage.
 
-## K1.1 Faceplate
+## K1.2 Faceplate
 
-Every feature in v0.9.0 works with nothing soldered to the faceplate. Use the original touch pads as usual. The entrance stone below the name can be wired to P01. Both places then play the same sound. In Voice, try P05 followed by P01 to hear Aah a fifth higher.
+Look for the gold spirals around the In and Out jacks on the left. Every feature in v0.9.0 works with nothing soldered to the faceplate. Use the original touch pads as usual. The entrance stone below the name can be wired to P01. Both places then play the same sound. In Voice, try P05 followed by P01 to hear Aah a fifth higher.
 
 The opening above the door is for an optional light sensor. Firmware support is in development. The idea is to change the sound by shading the opening with your hand.
 
@@ -27,7 +27,7 @@ The opening above the door is for an optional light sensor. Firmware support is 
 
 ## Knobs, Faders and Switches
 
-<img src="../web/plate-front.png" width="460" alt="K1.1 faceplate with Pitch, Time, Character and Level above Motion and Speed">
+<img src="../web/plate-front.png" width="460" alt="K1.2 faceplate with Pitch, Time, Character and Level above Motion and Speed">
 
 | Where | Control | What It Does |
 | --- | --- | --- |
